@@ -104,7 +104,6 @@
     .msg-ko { padding: 12px; font-weight: 500; white-space: pre-wrap; }
     .large-font .msg-ko { font-size: 18px; line-height: 1.5; }
     .msg-es { padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; white-space: pre-wrap; }
-    .msg-nuances { padding: 7px 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 5px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
     .cal-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; font-size: 13px; cursor: pointer; }
     .cal-cell.today { background: var(--teal-soft); font-weight: 700; }
@@ -117,6 +116,13 @@
     img.chat-photo { width: 100%; max-height: 220px; object-fit: cover; display: block; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); }
+    .paste-zone {
+      border: 2px dashed var(--teal); background: var(--teal-soft); color: var(--teal-dark);
+      border-radius: 14px; padding: 18px 14px; text-align: center; font-weight: 700;
+      font-size: 13.5px; min-height: 86px; outline: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .paste-zone:focus { background: #D7F0E9; border-style: solid; }
   </style>
 </head>
 <body>
@@ -125,8 +131,8 @@
     <div class="hero">
       <img src="./icon-180.png" alt="와츠번역" onerror="this.style.display='none'" />
       <h1>💬 와츠번역 (WhatsKR)</h1>
-      <p>스페인어 와츠앱 번역 · 3단 핵심 요약 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.3.1 · 갤럭시 &amp; 아이폰 통합 설치</span>
+      <p>스페인어 와츠앱 번역 · 사진 복사 붙여넣기 · 부부 공유 달력</p>
+      <span class="ver-pill">v1.4 · 갤럭시 &amp; 아이폰 통합 설치</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -143,7 +149,7 @@
       <button id="btnIphone" class="os-card" onclick="selectOS('iphone')">
         <span style="font-size:28px;">🍎</span>
         <strong style="font-size:15px;">아이폰 (iPhone)</strong>
-        <span class="muted">iOS (프로파일 / 웹앱)</span>
+        <span class="muted">iOS (Safari 5초 설치)</span>
       </button>
     </div>
 
@@ -178,25 +184,22 @@
     <!-- IPHONE SECTION -->
     <div id="panelIphone" class="hidden">
       <div class="p-card">
-        <h2 style="color:var(--ios);">🍎 아이폰용 앱 설치 (iOS)</h2>
-        <p class="muted" style="margin:0 0 12px;">반드시 아이폰 기본 <strong>Safari(사파리)</strong>에서 열어 설치해 주세요! 홈 화면 아이콘을 누르면 바로 앱으로 열립니다.</p>
-        <a class="p-btn p-btn-iphone" href="./WhatsKR-iPhone.mobileconfig">⬇️ 아이폰 설치 파일 다운로드 (.mobileconfig)</a>
-        <button class="p-btn p-btn-outline" onclick="openWebApp()">🚀 아이폰 웹앱 바로 실행하기 (Safari 홈 화면 추가)</button>
+        <h2 style="color:var(--ios);">🍎 아이폰용 와츠번역 설치 (5초)</h2>
+        <p class="muted" style="margin:0 0 12px;">반드시 아이폰 기본 <strong>Safari(사파리)</strong>에서 아래 버튼을 누른 뒤 홈 화면에 추가해 주세요. 일반 앱처럼 전체 화면으로 열립니다!</p>
+        <button class="p-btn p-btn-iphone" onclick="openWebApp()">🚀 아이폰 와츠번역 앱 열기</button>
+        <div class="p-tip">
+          <strong>📌 홈 화면에 앱 아이콘 만들기 (딱 3번 터치):</strong><br/>
+          1) 위 <strong>[🚀 아이폰 와츠번역 앱 열기]</strong> 터치<br/>
+          2) Safari 맨 아래 가운데 <strong>공유 버튼(⬆️)</strong> 터치<br/>
+          3) <strong>[홈 화면에 추가] → [추가]</strong> 누르면 끝!
+        </div>
       </div>
       <div class="p-card">
-        <h2 style="color:var(--ios);">방법 A: 다운로드 파일(.mobileconfig)로 설치</h2>
+        <h2 style="color:var(--ios);">📸 사진 저장 없이 복사 → 붙여넣기 번역</h2>
         <ol>
-          <li>Safari에서 위 <strong>[⬇️ 아이폰 설치 파일 다운로드]</strong> 클릭 → <strong>허용 → 닫기</strong>.</li>
-          <li>아이폰 <strong>설정</strong> 앱 맨 위 <strong>[프로파일이 다운로드됨]</strong> 클릭 (또는 설정 → 일반 → VPN 및 기기 관리).</li>
-          <li><strong>와츠번역</strong> 선택 → 우측 상단 <strong>설치</strong> → 암호 입력 → <strong>설치</strong> 완료!</li>
-          <li>홈 화면에 초록색 <strong>와츠번역</strong> 아이콘이 생기면 눌러서 바로 사용하세요.</li>
-        </ol>
-      </div>
-      <div class="p-card">
-        <h2 style="color:var(--ios);">방법 B: 다운로드 없이 5초 설치</h2>
-        <ol>
-          <li>위 <strong>[🚀 아이폰 웹앱 바로 실행하기]</strong> 버튼 클릭.</li>
-          <li>Safari 아래 가운데 <strong>공유(⬆️) → 홈 화면에 추가 → 추가</strong> 클릭!</li>
+          <li>와츠앱에서 스페인어 공지 사진을 길게 눌러 <strong>[복사]</strong>합니다. (사진첩에 저장 안 해도 됩니다!)</li>
+          <li><strong>와츠번역</strong> 앱 상단의 <strong>[📸 사진 붙여넣기]</strong> 버튼을 누릅니다.</li>
+          <li><strong>[📋 복사한 사진 바로 붙여넣기]</strong>를 누르면 즉시 한국어로 번역·요약됩니다!</li>
         </ol>
       </div>
     </div>
@@ -229,7 +232,7 @@
         ],
         messages: [
           { id: 'm1', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: 'Hola mamis! Les recuerdo q mañana es el paseo al museo. Porfa manden $150 pesos y su lunch. Llegar puntual a las 8:00 am xq el camión sale 8:15 en punto.', translatedText: '어머님들 안녕하세요! 내일 박물관 견학 있는 거 잊지 마세요. 회비 150페소랑 도시락 챙겨 보내주세요. 버스가 8시 15분 정각에 출발하니 8시까지 꼭 맞춰 와주세요.', nuances: [{ es: 'q / xq', ko: 'que / porque' }, { es: 'camión', ko: '(멕시코) 버스' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base },
-          { id: 'm_img', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: '📷 사진 (박물관 견학 공식 안내 포스터)', translatedText: '🖼️ 공지 이미지가 올라왔습니다. 눌러서 사진을 올린 뒤 클릭하면 한국어로 번역됩니다.', nuances: [], urgency: 'important', mediaType: 'IMAGE', imageDataUrl: null, timestampMs: base + 90000 },
+          { id: 'm_img', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: '📷 사진 (박물관 견학 공식 안내 포스터)', translatedText: '🖼️ 와츠앱에서 사진을 복사한 뒤 아래 카드를 눌러 붙여넣으면 저장 없이 바로 한국어로 번역됩니다.', nuances: [], urgency: 'important', mediaType: 'IMAGE', imageDataUrl: null, timestampMs: base + 90000 },
           { id: 'm3', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: 'Deportivo xfa! Y gorra x el sol ☀️', translatedText: '체육복으로 부탁드려요! 햇볕이 강하니 모자도 챙겨주세요 ☀️', nuances: [{ es: 'xfa', ko: 'por favor' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base + 240000 },
           { id: 'c1', roomId: 'Torre B Vecinos (콘도 주민방)', sender: 'Administración', rawText: 'Buenas tardes vecinos. Hoy de 2:00 a 4:00 pm se suspenderá el agua por limpieza de cisterna.', translatedText: '입주민 여러분, 오늘 오후 2~4시 물탱크 청소로 단수됩니다.', nuances: [{ es: 'cisterna', ko: '지하 물탱크' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base - 600000 }
         ],
@@ -237,10 +240,16 @@
       };
     }
     const store = (() => { try { const r = localStorage.getItem(STORAGE_KEY); return r ? { ...createInitialState(), ...JSON.parse(r) } : createInitialState(); } catch { return createInitialState(); } })();
-    const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    const ui = { tab: 'chats', activeRoomId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDayKey: toDayKey(Date.now()), showAllEvents: false, replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.', replyTone: 'polite', replyLoading: false, replyOptions: [], syncing: false, simCount: 0 };
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }
+      catch {
+        const trimmed = { ...store, messages: store.messages.map((m, i) => i < store.messages.length - 5 ? { ...m, imageDataUrl: null } : m) };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed)); } catch {}
+      }
+    }
+    const ui = { tab: 'chats', activeRoomId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDayKey: toDayKey(Date.now()), showAllEvents: false, replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.', replyTone: 'polite', replyLoading: false, replyOptions: [], syncing: false };
 
-    function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2500); }
+    function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2600); }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function toDayKey(ms) { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     function toDatetimeLocalValue(ms) { const d = new Date(ms), p = (n) => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
@@ -250,7 +259,6 @@
     const isSyncReady = () => store.settings.syncUrl.trim().startsWith('https://') && store.settings.familyCode.trim().length > 0;
     function copyText(text, msg = '복사되었습니다!') { navigator.clipboard?.writeText(text).catch(() => {}); showToast(msg); }
 
-    /* Portal vs App switching */
     function selectOS(os) {
       document.getElementById('btnGalaxy').className = 'os-card' + (os === 'galaxy' ? ' active-galaxy' : '');
       document.getElementById('btnIphone').className = 'os-card' + (os === 'iphone' ? ' active-iphone' : '');
@@ -271,6 +279,156 @@
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
       selectOS(isIOS ? 'iphone' : 'galaxy');
     }
+
+    function resizeImageBlobToJpegDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxEdge = 1568;
+            let w = img.width, h = img.height;
+            if (Math.max(w, h) > maxEdge) {
+              const scale = maxEdge / Math.max(w, h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            URL.revokeObjectURL(url);
+            resolve(dataUrl);
+          } catch (e) { URL.revokeObjectURL(url); reject(e); }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 읽을 수 없습니다.')); };
+        img.src = url;
+      });
+    }
+
+    async function handleIncomingImageDataUrl(dataUrl, targetMsgId) {
+      let msg;
+      if (targetMsgId) {
+        msg = store.messages.find((m) => m.id === targetMsgId);
+        if (msg) msg.imageDataUrl = dataUrl;
+      }
+      if (!msg) {
+        const roomId = ui.activeRoomId || store.rooms[0]?.roomId || '📸 사진 번역함';
+        if (!store.rooms.find((r) => r.roomId === roomId)) {
+          store.rooms.unshift({ roomId, lastTimestampMs: Date.now(), lastPreview: '📸 붙여넣은 사진 번역' });
+        }
+        msg = {
+          id: 'img_' + Date.now(), roomId, sender: '붙여넣은 사진',
+          rawText: '📷 복사·붙여넣기한 이미지', translatedText: '⏳ 이미지를 분석 중입니다...',
+          nuances: [], urgency: 'important', mediaType: 'IMAGE', imageDataUrl: dataUrl, timestampMs: Date.now()
+        };
+        store.messages.push(msg);
+        ui.activeRoomId = roomId;
+      }
+      persist(); render();
+      await openImageTranslateModal(msg.id);
+    }
+
+    function openImagePasteModal(targetMsgId = null) {
+      window._pasteTargetMsgId = targetMsgId;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-sheet">
+            <div class="row-between">
+              <strong style="font-size:16px">📸 사진 저장 없이 바로 붙여넣기</strong>
+              <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
+            </div>
+            <p class="muted" style="margin:0">와츠앱에서 사진을 길게 눌러 <strong>[복사]</strong>한 뒤 아래 버튼을 누르면 폰 사진첩에 저장하지 않고 바로 한국어로 번역됩니다!</p>
+            <button class="btn btn-primary btn-block" onclick="pasteImageFromClipboardButton()">📋 복사한 사진 바로 붙여넣기</button>
+            <div id="imgPasteZone" class="paste-zone" contenteditable="true" onpaste="onPasteEvent(event)">
+              <span>👆 위 버튼이 안 되면 여기를 한 번 터치한 뒤</span>
+              <span style="font-size:12px; font-weight:600; opacity:0.85;">길게 눌러 [붙여넣기] 해주세요</span>
+            </div>
+            <button class="btn btn-outline btn-block btn-sm" onclick="pickImageForMessage('${targetMsgId || ''}')">📂 (선택) 사진 보관함에서 고르기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function pasteImageFromClipboardButton() {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        showToast('아래 점선 박스를 길게 눌러 [붙여넣기] 해주세요!');
+        document.getElementById('imgPasteZone')?.focus();
+        return;
+      }
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const imgType = item.types.find((t) => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            showToast('📸 복사한 사진을 불러왔습니다! 번역 중...');
+            const dataUrl = await resizeImageBlobToJpegDataUrl(blob);
+            closeModal();
+            await handleIncomingImageDataUrl(dataUrl, window._pasteTargetMsgId);
+            return;
+          }
+        }
+        showToast('클립보드에 복사된 사진이 없습니다. 와츠앱에서 사진을 먼저 [복사]해 주세요!');
+      } catch (e) {
+        showToast('아래 점선 박스를 길게 눌러 [붙여넣기] 해주세요!');
+        document.getElementById('imgPasteZone')?.focus();
+      }
+    }
+
+    async function onPasteEvent(e) {
+      const items = e.clipboardData?.items;
+      if (items) {
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/')) {
+            e.preventDefault();
+            const blob = items[i].getAsFile();
+            if (blob) {
+              showToast('📸 사진 붙여넣기 완료! 번역 중...');
+              const dataUrl = await resizeImageBlobToJpegDataUrl(blob);
+              closeModal();
+              await handleIncomingImageDataUrl(dataUrl, window._pasteTargetMsgId);
+              return;
+            }
+          }
+        }
+      }
+      setTimeout(async () => {
+        const zone = document.getElementById('imgPasteZone');
+        const pastedImg = zone?.querySelector('img');
+        if (pastedImg && pastedImg.src) {
+          try {
+            const resp = await fetch(pastedImg.src);
+            const blob = await resp.blob();
+            const dataUrl = await resizeImageBlobToJpegDataUrl(blob);
+            closeModal();
+            await handleIncomingImageDataUrl(dataUrl, window._pasteTargetMsgId);
+          } catch {
+            showToast('사진을 읽지 못했습니다. [복사한 사진 바로 붙여넣기] 버튼을 눌러주세요.');
+          }
+        }
+      }, 120);
+    }
+
+    window.addEventListener('paste', async (e) => {
+      if (document.getElementById('app').classList.contains('hidden')) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          e.preventDefault();
+          const blob = items[i].getAsFile();
+          if (blob) {
+            const dataUrl = await resizeImageBlobToJpegDataUrl(blob);
+            closeModal();
+            await handleIncomingImageDataUrl(dataUrl, window._pasteTargetMsgId || null);
+            return;
+          }
+        }
+      }
+    });
 
     async function callClaude({ model, effort, maxTokens, systemPrompt, userContent }) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -295,19 +453,18 @@
         return { title: `${roomId} 요약 (${msgs.length}건)`, whats_happening: '내일 박물관 견학 일정과 준비물이 안내된 상황입니다.', discussion_summary: '학부모들이 체육복 착용 여부와 회비 납부 방법을 확인했습니다.', action_summary: '내일 8시 전까지 체육복, 모자, 도시락, 150페소를 준비해 보내세요.', checklist: ['회비 150페소 준비', '체육복·모자·도시락 챙기기'], extracted_events: [{ title: '3학년 B반 박물관 견학', date: tk, time: '08:00', note: '회비 150페소, 체육복, 도시락' }] };
       }
       const sys = '대화를 3단 요약하고 일정이 있으면 추출해 순수 JSON만 출력하세요. {"title":"제목","whats_happening":"무슨 일인지","discussion_summary":"사람들이 무슨 얘기 중인지","action_summary":"내가 무엇을 해야 하는지","checklist":["할 일"],"extracted_events":[{"title":"일정","date":"YYYY-MM-DD","time":"HH:mm","note":"메모"}]}';
-      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: sys, userContent: `오늘:${toDayKey(Date.now())}\n방:${roomId}\n구간:${rangeLabel}\n${msgs.map(m => m.sender + ': ' + m.rawText).join('\n')}` }));
+      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: sys, userContent: `오늘:${toDayKey(Date.now())}\n방:${roomId}\n구간:${rangeLabel}\n${msgs.map(m => m.sender + ': ' + (m.mediaType==='IMAGE'?(m.translatedText||m.rawText):m.rawText)).join('\n')}` }));
     }
     async function aiTranslateImage(dataUrl) {
-      if (!isLiveApi()) return { title: '박물관 견학 안내문 (데모)', key_points: ['금요일 8:00 등원 / 버스 8:15 출발', '회비 150페소', '체육복·모자·도시락'], full_translation: '설정에서 Claude API 키를 입력하면 어떤 사진이든 실제 Claude Vision이 읽어 번역합니다.' };
+      if (!isLiveApi()) return { title: '붙여넣은 사진 번역 (데모 모드)', key_points: ['사진첩 저장 없이 클립보드에서 바로 불러왔습니다!', '설정 탭에서 Claude API 키를 입력하면 실제 사진 속 스페인어를 실시간 번역합니다.'], full_translation: '현재 데모 모드가 켜져 있습니다.\n\n하단 [⚙️ 설정] 탭에서 Anthropic Claude API 키를 입력하고 데모 모드를 끄면, 방금 붙여넣으신 사진 속 스페인어 안내문이나 대화를 Claude Vision이 실제로 읽어 한국어로 번역·요약해 드립니다!' };
       const base64 = dataUrl.split(',')[1], mime = (dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);/) || [, 'image/jpeg'])[1];
-      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: '이미지 속 스페인어 안내문을 한국어로 번역·요약해 순수 JSON만 출력: {"title":"제목","key_points":["핵심"],"full_translation":"전체 번역"}', userContent: [{ type: 'image', source: { type: 'base64', media_type: mime, data: base64 } }, { type: 'text', text: '한국어로 번역해 주세요.' }] }));
+      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: '이미지 속 스페인어 안내문/대화 내용을 읽고 한국어로 보기 쉽게 번역·요약해 순수 JSON만 출력하세요. 날짜·시간·금액·장소가 있으면 빠뜨리지 마세요. {"title":"제목","key_points":["핵심1","핵심2"],"full_translation":"전체 한국어 번역"}', userContent: [{ type: 'image', source: { type: 'base64', media_type: mime, data: base64 } }, { type: 'text', text: '이 이미지 속 내용을 한국어로 번역하고 핵심만 정리해 주세요.' }] }));
     }
     async function aiDraftReplies(korean, tone) {
       if (!isLiveApi()) return [{ tag: '멕시코 표준 정중체', es_text: '¡Muchas gracias, maestra! Enterada. Mañana sin falta antes de las 8:00 am. 😊', back_ko: '감사합니다 선생님! 확인했습니다. 내일 8시 전에 꼭 보낼게요.' }];
       return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 1024, systemPrompt: '한국어 의도를 멕시코 스페인어 답장 2가지와 역번역으로 순수 JSON만 출력: {"options":[{"tag":"태그","es_text":"스페인어","back_ko":"역번역"}]}', userContent: `말투:${tone}\n내용:${korean}` })).options || [];
     }
 
-    /* Firebase Sync */
     const cleanCode = (c) => c.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
     const syncBaseUrl = () => `${store.settings.syncUrl.trim().replace(/\/+$/, '')}/whatskr/${cleanCode(store.settings.familyCode)}/events`;
     async function pushEventToCloud(ev, deleted = false) {
@@ -368,17 +525,27 @@
       catch (e) { msg.translatedText = '⚠️ ' + e.message; persist(); render(); }
     }
     function pickImageForMessage(msgId) {
+      closeModal();
       const input = document.getElementById('imageFileInput'); input.value = '';
-      input.onchange = () => { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const m = store.messages.find(x => x.id === msgId); if (m) { m.imageDataUrl = r.result; persist(); render(); showToast('사진을 가져왔습니다! 클릭하면 번역됩니다.'); } }; r.readAsDataURL(f); };
+      input.onchange = async () => {
+        const f = input.files?.[0]; if (!f) return;
+        const dataUrl = await resizeImageBlobToJpegDataUrl(f);
+        await handleIncomingImageDataUrl(dataUrl, msgId || null);
+      };
       input.click();
     }
     async function openImageTranslateModal(msgId) {
-      const m = store.messages.find(x => x.id === msgId); if (!m || !m.imageDataUrl) return pickImageForMessage(msgId);
-      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal-sheet"><strong>📸 이미지 번역 중...</strong><img src="${m.imageDataUrl}" class="chat-photo" /></div></div>`;
+      const m = store.messages.find(x => x.id === msgId);
+      if (!m || !m.imageDataUrl) return openImagePasteModal(msgId);
+      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal-sheet"><strong>📸 이미지 한국어 번역 중...</strong><img src="${m.imageDataUrl}" class="chat-photo" style="border-radius:10px;object-fit:contain;max-height:190px;background:#f5f7f6" /><p class="muted">Claude가 사진 속 스페인어를 읽고 있습니다...</p></div></div>`;
       try {
         const r = await aiTranslateImage(m.imageDataUrl);
-        m.translatedText = `📸 ${r.title}\n` + (r.key_points || []).map(p => '• ' + p).join('\n'); persist(); render();
-        document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>📸 ${esc(r.title)}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><img src="${m.imageDataUrl}" class="chat-photo" style="object-fit:contain;max-height:180px" /><div class="card soft">${(r.key_points||[]).map(p=>`<div>• ${esc(p)}</div>`).join('')}</div><div style="white-space:pre-wrap">${esc(r.full_translation)}</div><button class="btn btn-primary btn-block" onclick="closeModal()">확인</button></div></div>`;
+        m.translatedText = `📸 ${r.title}\n` + (r.key_points || []).map(p => '• ' + p).join('\n');
+        const rm = store.rooms.find((x) => x.roomId === m.roomId);
+        if (rm) { rm.lastTimestampMs = Date.now(); rm.lastPreview = `📸 ${r.title}`; }
+        persist(); render();
+        window._lastImgTrans = `📸 ${r.title}\n` + (r.key_points||[]).map(p=>'• '+p).join('\n') + `\n\n${r.full_translation}`;
+        document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>📸 ${esc(r.title)}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><img src="${m.imageDataUrl}" class="chat-photo" style="border-radius:10px;object-fit:contain;max-height:180px;background:#f5f7f6" /><div class="card soft"><strong style="color:var(--teal-dark)">핵심 정리</strong>${(r.key_points||[]).map(p=>`<div style="margin-top:4px">• ${esc(p)}</div>`).join('')}</div><div style="white-space:pre-wrap;font-size:14px">${esc(r.full_translation)}</div><div class="row"><button class="btn btn-outline" style="flex:1" onclick="copyText(window._lastImgTrans,'이미지 번역 복사됨!')">📋 복사</button><button class="btn btn-dark" style="flex:1" onclick="shareTxt(window._lastImgTrans)">📤 공유</button><button class="btn btn-primary" onclick="closeModal()">확인</button></div></div></div>`;
       } catch (e) { closeModal(); showToast('번역 실패: ' + e.message); }
     }
     function openSummaryModal(roomId) {
@@ -402,7 +569,7 @@
       };
       draw();
     }
-    async function shareTxt(t) { if (navigator.share) { try { await navigator.share({ text: t }); return; } catch {} } copyText(t, '요약이 복사되었습니다!'); }
+    async function shareTxt(t) { if (navigator.share) { try { await navigator.share({ text: t }); return; } catch {} } copyText(t, '내용이 복사되었습니다!'); }
     function openEvFromExt(i, r) { const x = (window._lex||[])[i]; if (!x) return; const ms = new Date(`${x.date}T${x.time||'09:00'}`).getTime() || defaultTomorrowMs(9,0); openEventEditor({ syncKey:'', title:x.title, eventTimeMs:ms, notes:x.note||'', sourceRoom:r, reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
     function openEventEditor(ev) {
       window._eev = { ...ev }; const isEdit = !!ev.syncKey && store.events.some(e => e.syncKey === ev.syncKey);
@@ -421,9 +588,9 @@
     async function delEv(k) { const t = store.events.find(e => e.syncKey === k); store.events = store.events.filter(e => e.syncKey !== k); persist(); closeModal(); render(); showToast('삭제되었습니다.'); if (t && isSyncReady()) pushEventToCloud(t, true).catch(() => {}); }
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div><div class="topbar-title">와츠번역 · iPhone</div><div class="topbar-sub">${isLiveApi()?'Claude 연결됨':'데모 모드'}</div></div><div class="topbar-actions"><button class="topbar-btn white" onclick="openPasteDialog()">+ 붙여넣기</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div><div class="topbar-title">와츠번역 · iPhone</div><div class="topbar-sub">${isLiveApi()?'Claude 연결됨':'데모 모드'}</div></div><div class="topbar-actions"><button class="topbar-btn white" onclick="openImagePasteModal(null)">📸 사진 붙여넣기</button><button class="topbar-btn" onclick="openPasteDialog()">+ 글</button></div></div><div class="content"><div class="card soft row-between" style="cursor:pointer" onclick="openImagePasteModal(null)"><div><strong style="color:var(--teal-dark)">📸 와츠앱 사진 복사 → 바로 붙여넣기</strong><div class="muted">사진첩에 저장하지 않고 바로 한국어로 번역해요!</div></div><strong style="color:var(--teal-dark)">붙여넣기 →</strong></div>${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
-      return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn white" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 붙여넣기</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div style="background:var(--teal-dark);color:#fff;padding:7px 12px;font-size:12px;font-weight:700">✨ 클릭해서 이미지 한국어 번역</div></div>`:`<div class="card soft" style="margin:10px;cursor:pointer" onclick="pickImageForMessage('${m.id}')"><strong>🖼️ 사진 올리기 (눌러서 선택) →</strong></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
+      return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn white" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><div class="row"><button class="btn btn-primary btn-sm" onclick="openImagePasteModal(null)">📸 사진 붙여넣기</button><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 글</button></div></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div style="background:var(--teal-dark);color:#fff;padding:7px 12px;font-size:12px;font-weight:700">✨ 클릭해서 이미지 한국어 번역</div></div>`:`<div class="card soft" style="margin:10px;cursor:pointer" onclick="openImagePasteModal('${m.id}')"><strong>📸 복사한 사진 붙여넣기 (저장 불필요) →</strong></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
     function renderCalendar() {
       const evDays = new Set(store.events.map(e => toDayKey(e.eventTimeMs))), fDow = new Date(ui.calYear, ui.calMonth, 1).getDay(), dim = new Date(ui.calYear, ui.calMonth + 1, 0).getDate(), tk = toDayKey(Date.now());
