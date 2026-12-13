@@ -161,8 +161,8 @@
         </g>
       </svg>
       <h1>와츠번역 · San Roberto</h1>
-      <p>Claude · ChatGPT 선택 번역 · 대화 속 사진 붙여넣기 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.6 · San Roberto 공식 로고 에디션</span>
+      <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
+      <span class="ver-pill">v1.7 · San Roberto 공식 로고 + 원클릭 업데이트</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -186,15 +186,15 @@
     <!-- GALAXY SECTION -->
     <div id="panelGalaxy" class="hidden">
       <div class="p-card">
-        <h2>📱 갤럭시용 앱 다운로드 (v1.6.0)</h2>
-        <p class="muted" style="margin:0 0 12px;">기존 앱을 삭제하지 않고 그대로 설치하면 <strong>저장된 API 키·대화·달력이 100% 유지</strong>된 채 최신 기능으로 업데이트됩니다!</p>
-        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.6.0.apk" download="WhatsKR-v1.6.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.6.0.apk · 1.2MB)</a>
+        <h2>📱 갤럭시용 앱 다운로드 (v1.7.0)</h2>
+        <p class="muted" style="margin:0 0 12px;">v1.7부터는 앱 안의 <strong>[⚙️ 설정 → 🔄 앱 업데이트]</strong> 단추만 누르면 바로 새 버전을 받아 업그레이드됩니다! 기존 API 키·대화·달력은 100% 유지됩니다.</p>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.7.0.apk" download="WhatsKR-v1.7.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.7.0.apk · 1.2MB)</a>
         <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
       </div>
       <div class="p-card">
         <h2>1단계: 갤럭시에 설치 / 업데이트하기</h2>
         <ol>
-          <li>위 버튼을 눌러 <code>WhatsKR-v1.6.0.apk</code> 파일을 받습니다.</li>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.7.0.apk</code> 파일을 받습니다.</li>
           <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치(업데이트)</strong>합니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
         </ol>
@@ -250,6 +250,9 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
+    const APP_VERSION_CODE = 8;
+    const APP_VERSION_NAME = '1.7.0';
+    const UPDATE_JSON_URL = './version.json';
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
     function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
     function createInitialState() {
@@ -290,7 +293,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed)); } catch {}
       }
     }
-    const ui = { tab: 'chats', activeRoomId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDayKey: toDayKey(Date.now()), showAllEvents: false, replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.', replyTone: 'polite', replyLoading: false, replyOptions: [], syncing: false, testingAi: false, aiTestMsg: '' };
+    const ui = { tab: 'chats', activeRoomId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDayKey: toDayKey(Date.now()), showAllEvents: false, replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.', replyTone: 'polite', replyLoading: false, replyOptions: [], syncing: false, testingAi: false, aiTestMsg: '', checkingUpdate: false, updatingApp: false, remoteVer: null, updateMsg: '' };
 
     function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2600); }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -748,7 +751,7 @@
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.6</div><div class="topbar-sub">${isLiveApi()?`San Roberto · ${activeProviderLabel()} 연결됨`:'San Roberto · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.7</div><div class="topbar-sub">${isLiveApi()?`San Roberto · ${activeProviderLabel()} 연결됨`:'San Roberto · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
       return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--teal-dark);color:#fff;padding:7px 12px;font-size:12px;font-weight:700"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
@@ -765,8 +768,42 @@
     }
     async function runReply() { ui.replyLoading = true; render(); try { ui.replyOptions = await aiDraftReplies(ui.replyInput, ui.replyTone); } catch (e) { showToast(e.message); } ui.replyLoading = false; render(); }
     function renderSettings() {
-      const s = store.settings, isOai = isUsingOpenAi();
-      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · San Roberto v1.6</div></div><div class="content"><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--teal-dark)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--teal-dark)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--teal-dark)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||'gpt-5-mini')}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||'gpt-5')}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">☁️ 부부 공유 달력 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
+      const s = store.settings, isOai = isUsingOpenAi(), rv = ui.remoteVer, hasNewer = rv && rv.versionCode > APP_VERSION_CODE;
+      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · San Roberto v${APP_VERSION_NAME}</div></div><div class="content"><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><div class="row-between"><strong style="color:var(--teal-dark)">🔄 앱 업데이트</strong><span class="badge badge-teal">현재 v${APP_VERSION_NAME}</span></div><div class="muted">평소에는 파일을 수시로 받지 않으며, 아래 [앱 업데이트] 단추를 누를 때만 새 버전을 받아 기존 API 키·대화·달력을 유지한 채 업그레이드합니다.</div>${hasNewer?`<div class="p-tip" style="margin:0"><strong>🆕 새 버전 발견: v${esc(rv.versionName)}</strong>${rv.releaseNotes?`<div style="margin-top:3px">${esc(rv.releaseNotes)}</div>`:''}</div>`:''}<div class="row"><button class="btn ${hasNewer?'btn-gold':'btn-dark'}" style="flex:1" ${ui.checkingUpdate||ui.updatingApp?'disabled':''} onclick="${hasNewer?'applyAppUpdate()':'checkAppUpdate()'}">${ui.checkingUpdate?'확인 중...':(ui.updatingApp?'업데이트 받는 중...':(hasNewer?`⬇️ v${esc(rv.versionName)} 받아서 업그레이드`:'🔄 앱 업데이트 확인'))}</button>${!hasNewer?`<button class="btn btn-outline btn-sm" ${ui.updatingApp?'disabled':''} onclick="applyAppUpdate()">최신 다시받기</button>`:''}</div>${ui.updateMsg?`<div class="p-tip" style="margin:0">${esc(ui.updateMsg)}</div>`:''}</div><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--teal-dark)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--teal-dark)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--teal-dark)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||'gpt-5-mini')}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||'gpt-5')}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">☁️ 부부 공유 달력 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
+    }
+    async function checkAppUpdate() {
+      ui.checkingUpdate = true; ui.updateMsg = '🔍 새 버전이 있는지 확인 중...'; render();
+      try {
+        const res = await fetch(`${UPDATE_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        ui.remoteVer = data;
+        if ((data.versionCode || 0) > APP_VERSION_CODE) {
+          ui.updateMsg = `🎉 새 버전 v${data.versionName}이 있습니다! 위 노란 버튼을 누르면 바로 받아 업그레이드됩니다.`;
+        } else {
+          ui.updateMsg = `✅ 현재 최신 버전입니다! (v${APP_VERSION_NAME})`;
+        }
+      } catch (e) { ui.updateMsg = `❌ 업데이트 확인 실패: ${e.message}`; }
+      ui.checkingUpdate = false; render();
+    }
+    async function applyAppUpdate() {
+      ui.updatingApp = true; ui.updateMsg = '⬇️ 새 버전 파일을 받아 적용하는 중... (기존 설정·대화·달력은 100% 유지됩니다)'; render();
+      try {
+        persist();
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update().catch(() => {})));
+        }
+        await fetch(`./index.html?t=${Date.now()}`, { cache: 'no-store' }).catch(() => {});
+        showToast('✅ 새 버전을 받았습니다! 앱을 새로 엽니다...');
+        setTimeout(() => { location.replace(`./index.html?v=${Date.now()}#app`); }, 400);
+      } catch (e) {
+        ui.updatingApp = false; ui.updateMsg = `❌ 업데이트 적용 실패: ${e.message}`; render();
+      }
     }
     function setAiProvider(p) { store.settings.aiProvider = p; persist(); render(); showToast(p === 'openai' ? '🟢 ChatGPT (OpenAI)로 전환되었습니다!' : '🟣 Claude AI로 전환되었습니다!'); }
     function saveAiAll() {
