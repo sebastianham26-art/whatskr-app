@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>와츠번역 아이폰 설치 페이지</title>
+  <style>
+    :root {
+      --teal: #0D7C66;
+      --teal-dark: #075E54;
+      --teal-soft: #E6F4F0;
+      --bg: #F5F7F6;
+      --card: #FFFFFF;
+      --border: #E0E6E4;
+      --text: #1A2220;
+      --muted: #5F6E6A;
+      --warn-bg: #FFF3E0;
+      --warn-text: #B45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.6; font-size: 15px;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 18px 16px 48px; }
+    .hero {
+      background: var(--teal-dark); color: #fff; border-radius: 20px;
+      padding: 22px 18px; text-align: center; margin-bottom: 16px;
+    }
+    .hero img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; }
+    .hero p { margin: 0 0 16px; font-size: 14px; opacity: 0.9; }
+    .btn {
+      display: block; width: 100%; text-decoration: none; font-weight: 800; font-size: 15px;
+      padding: 14px 16px; border-radius: 14px; text-align: center; margin-bottom: 10px;
+    }
+    .btn-white { background: #fff; color: var(--teal-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.16); }
+    .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.35); margin-bottom: 0; }
+    .sub-note { font-size: 12px; opacity: 0.85; margin-top: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; color: var(--teal-dark); }
+    ol { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .tip {
+      background: var(--teal-soft); border-radius: 12px; padding: 12px;
+      font-size: 13.5px; color: var(--teal-dark); margin-top: 10px;
+    }
+    .warn {
+      background: var(--warn-bg); border-radius: 12px; padding: 12px;
+      font-size: 13px; color: var(--warn-text); margin-top: 10px;
+    }
+    .footer-link {
+      display: block; text-align: center; margin-top: 8px;
+      color: var(--teal-dark); font-weight: 700; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img src="./icon-180.png" alt="와츠번역 아이콘" />
+      <h1>🍎 아이폰용 와츠번역 설치</h1>
+      <p>아내 갤럭시와 부부 달력을 실시간으로 공유하고,<br/>스페인어 번역·요약·답장까지 아이폰에서 바로 쓰세요!</p>
+      <a class="btn btn-white" href="./WhatsKR-iPhone.mobileconfig">⬇️ 아이폰 설치 파일 다운로드 (.mobileconfig)</a>
+      <a class="btn btn-outline" href="./index.html">🚀 바로 앱 열기 (Safari 홈 화면에 추가)</a>
+      <div class="sub-note">※ 반드시 아이폰 기본 <strong>Safari(사파리)</strong> 브라우저에서 열어주세요!</div>
+    </div>
+
+    <div class="card">
+      <h2>📥 방법 1: 다운로드 파일(.mobileconfig)로 설치하기</h2>
+      <ol>
+        <li>아이폰 <strong>Safari</strong>에서 위 <strong>[⬇️ 아이폰 설치 파일 다운로드]</strong> 버튼을 누릅니다.</li>
+        <li>"이 웹 사이트에서 구성 프로파일을 다운로드하려고 합니다" 창이 뜨면 <strong>허용</strong> → <strong>닫기</strong>를 누릅니다.</li>
+        <li>아이폰 <strong>설정</strong> 앱을 열면 맨 위에 <strong>[프로파일이 다운로드됨]</strong>이 보입니다. (안 보이면 <code>설정 → 일반 → VPN 및 기기 관리</code>)</li>
+        <li><strong>와츠번역 (WhatsKR)</strong> 선택 → 오른쪽 위 <strong>설치</strong> → 아이폰 비밀번호 입력 → <strong>설치</strong>를 누릅니다.</li>
+        <li>홈 화면에 초록색 <strong>와츠번역</strong> 앱 아이콘이 바로 생성됩니다!</li>
+      </ol>
+      <div class="warn">
+        <strong>💡 "서명되지 않음" 안내가 떠도 정상입니다</strong><br/>
+        애플 앱스토어를 거치지 않고 직접 만든 가족용 홈 화면 아이콘 프로파일이라 뜨는 기본 문구이며, 아이폰 시스템에 전혀 영향을 주지 않습니다. (삭제도 일반 앱처럼 길게 눌러 1초 만에 가능)
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ 방법 2: 다운로드 없이 5초 만에 설치 (가장 간단!)</h2>
+      <ol>
+        <li>위 <strong>[🚀 바로 앱 열기]</strong> 버튼을 눌러 <strong>와츠번역</strong> 화면을 엽니다.</li>
+        <li>Safari 화면 맨 아래 가운데의 <strong>공유 버튼(⬆️)</strong>을 누릅니다.</li>
+        <li><strong>홈 화면에 추가</strong> → <strong>추가</strong>를 누르면 끝!</li>
+      </ol>
+      <div class="tip">
+        <strong>📅 부부 공유 달력 연결</strong><br/>
+        앱 설치 후 아래 <strong>⚙️ 설정</strong> 탭에서 아내 갤럭시와 똑같은 <strong>Firebase 주소 + 가족 코드</strong>를 입력하면, 아내가 단톡방에서 저장한 일정이 내 아이폰 달력에도 실시간으로 뜹니다!
+      </div>
+    </div>
+
+    <a class="footer-link" href="./guide.html">📱 아내 갤럭시 설치 페이지 보기 →</a>
+  </div>
+</body>
+</html>

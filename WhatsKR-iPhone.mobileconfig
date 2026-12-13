@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key>
+      <true/>
+      <key>Icon</key>
+      <data>
+iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACi0lEQVR42u3dy20CQRRFwU6ANImC
+3AcRAAt+Yvq8utLZW9NlBIwN63K7HlKl5SIIaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgJaAFtAS0
+BLQEtAS0gJaAloCWgJaAFtAS0BLQEtAS0AJaAloCWgJaAlpA660ecx2APj3SX831BXprwIADnQYM
+ONB5xHADnYYMNtA5xHADfUwa0DBDDTTIYAMNMthAwwz1ONA2F/aC2YCGGWqgYYYaaJihngXaoM6A
+NqgzoA3qDGiDOgPaoM6ANqiBNqBhtl1RL5ithBpoAxpmqIEGGujpoA1qoDc8CKAHgJ50EB6lgQYa
+6H1ATzsEz6WBBhpooIEGOne4QLevKdBAA+1wDWiYoQbagAbagAbagAbagAYaaKDj70O7Aws00EAD
+DTTQuefPQLevrUdooD1CAw000EADDTTQQANtbqwAbUADbUADDTTQBrT/KbSJd1+BNqD9vYFfeqDd
+AEiC9slJQAMNNNBA+3xooAe+HgEaaKB9xwrQvmMFaKB9T6EbLW6kAG1AQ22Np2xAG9BQwww01DAD
+DTTQYdBQw5wDDTXMOdBQw5wDDTXMOdBQw+xFoWUxe1FoKcxAWwoz0JbCDLTlPgPb+9AgAw00zEAD
+DTLQQIPs1rcNxQw0yEAXQVd+OSZ/ZR3QTxCADPS2qHd+SgMv0B+DABjoU4L2OdZAZ0D/8+cEDuiv
+onbgQGdAO2ygM6AdNNAZ0A4Z6AxqBww00AL6jKAdLtAZ0A4W6Axqhwq0CyGgJaAloCWgBbQEtAS0
+BLQEtICWgJaAloCWgBbQEtAS0BLQEtACWgJaAloCWgJaQEtAS0BLQEtAC2gJaAloCWgJaAEtAS0B
+Lb3WHSEoXPmfJ0YqAAAAAElFTkSuQmCC
+      </data>
+      <key>IgnoreManifestScope</key>
+      <false/>
+      <key>IsRemovable</key>
+      <true/>
+      <key>Label</key>
+      <string>와츠번역</string>
+      <key>PayloadDescription</key>
+      <string>와츠번역 아이폰 앱 (부부 공유 달력 포함)</string>
+      <key>PayloadDisplayName</key>
+      <string>와츠번역 앱 아이콘</string>
+      <key>PayloadIdentifier</key>
+      <string>com.whatskr.app.webclip</string>
+      <key>PayloadType</key>
+      <string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key>
+      <string>DF3F03C0-4E3A-449E-A5FF-D5AF6FB25243</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>Precomposed</key>
+      <true/>
+      <key>URL</key>
+      <string>https://sebastianham26-art.github.io/whatskr-app/</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>아이폰 홈 화면에 와츠번역 앱을 설치합니다.</string>
+  <key>PayloadDisplayName</key>
+  <string>와츠번역 (WhatsKR)</string>
+  <key>PayloadIdentifier</key>
+  <string>com.whatskr.app.profile</string>
+  <key>PayloadOrganization</key>
+  <string>WhatsKR</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>A1585560-5812-49F3-9F7A-1BA3E40A7481</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>

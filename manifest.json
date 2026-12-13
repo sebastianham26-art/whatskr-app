@@ -1,0 +1,23 @@
+{
+  "name": "와츠번역 (WhatsKR)",
+  "short_name": "와츠번역",
+  "description": "와츠앱 스페인어 단톡방 번역 · 3단 핵심 요약 · 부부 공유 일정표",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F7F6",
+  "theme_color": "#075E54",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
