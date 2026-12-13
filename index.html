@@ -4,141 +4,145 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="와츠번역" />
-  <meta name="theme-color" content="#003256" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="manifest" href="./manifest.json?v=17" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=17" />
-  <title>와츠번역 · San Roberto (갤럭시 & 아이폰)</title>
+  <title>와츠번역 · ISR × IKEA UX (갤럭시 & 아이폰)</title>
   <style>
     :root {
-      --teal: #00528A; --teal-dark: #003256; --teal-soft: #EBF2F8;
-      --gold: #FDC300; --gold-soft: #FFF8DC;
-      --bg: #F5F7FA; --card: #FFFFFF; --border: #D9E2EC;
-      --text: #0F2133; --muted: #56687A; --ios: #003256;
-      --urgent-bg: #FFF8DC; --urgent-text: #8A5A00; --danger: #DC2626;
+      --teal: #0058A3; --teal-dark: #003256; --teal-soft: #EAF2FA;
+      --gold: #FFDA1A; --gold-soft: #FFF9D6;
+      --ink: #111111; --bg: #F5F5F5; --card: #FFFFFF; --border: #DFDFDF;
+      --text: #111111; --muted: #484848; --ios: #0058A3;
+      --urgent-bg: #FFF9D6; --urgent-text: #111111; --danger: #CC0008;
       --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100%;
       background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      font-size: 14px; line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 14px; line-height: 1.55; letter-spacing: -0.15px;
     }
     body.in-app { height: 100%; overflow: hidden; }
     .hidden { display: none !important; }
 
-    /* Portal View */
-    .portal-wrap { max-width: 560px; margin: 0 auto; padding: calc(18px + var(--safe-top)) 16px 56px; }
+    /* IKEA x ISR Portal View */
+    .portal-wrap { max-width: 560px; margin: 0 auto; padding: calc(18px + var(--safe-top)) 16px 60px; }
     .hero {
-      background: linear-gradient(150deg, #00233D, #003256 60%, #00528A); color: #fff;
-      border-radius: 24px; padding: 24px 18px; text-align: center;
-      box-shadow: 0 12px 28px rgba(0,50,86,0.22); margin-bottom: 16px;
-      border-bottom: 4px solid var(--gold);
+      background: var(--teal); color: #fff;
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      margin-bottom: 16px; border-bottom: 6px solid var(--gold);
     }
-    .hero .sr-icon { width: 68px; height: 68px; border-radius: 18px; margin: 0 auto 10px; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.24); display: block; }
-    .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
-    .hero p { margin: 0; font-size: 13.5px; opacity: 0.92; }
-    .ver-pill { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--teal-dark); font-size: 12px; font-weight: 800; }
-    .os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px; }
+    .hero .sr-icon { width: 72px; height: 72px; border-radius: 16px; margin: 0 auto 12px; background: #fff; border: 2px solid rgba(255,255,255,0.25); display: block; }
+    .hero h1 { margin: 0 0 6px; font-size: 23px; font-weight: 900; letter-spacing: -0.5px; }
+    .hero p { margin: 0; font-size: 13.5px; opacity: 0.94; }
+    .ver-pill { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 800; }
+    .os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 16px; }
     .os-card {
-      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
-      padding: 15px 10px; text-align: center; cursor: pointer; font-family: inherit;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 16px 12px; text-align: center; cursor: pointer; font-family: inherit;
       display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text);
     }
-    .os-card.active-galaxy { border-color: var(--teal-dark); background: var(--teal-soft); }
-    .os-card.active-iphone { border-color: var(--teal-dark); background: var(--gold-soft); }
-    .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
-    .p-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--teal-dark); }
-    .p-card ol { margin: 0; padding-left: 20px; }
-    .p-card li { margin-bottom: 7px; font-size: 13.5px; }
+    .os-card.active-galaxy { border-color: var(--ink); border-width: 2px; background: var(--card); }
+    .os-card.active-iphone { border-color: var(--ink); border-width: 2px; background: var(--gold-soft); }
+    .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; margin-bottom: 12px; }
+    .p-card h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+    .p-card ol { margin: 0; padding-left: 0; list-style: none; counter-reset: ikea-step; }
+    .p-card li { counter-increment: ikea-step; display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13.5px; }
+    .p-card li::before {
+      content: counter(ikea-step); flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--ink); color: #fff; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
     .p-btn {
       display: block; width: 100%; text-decoration: none; text-align: center;
-      font-weight: 800; font-size: 15px; padding: 13px 14px; border-radius: 13px;
-      border: none; cursor: pointer; font-family: inherit; margin-bottom: 9px;
+      font-weight: 800; font-size: 14.5px; padding: 14px 18px; border-radius: 999px;
+      border: none; cursor: pointer; font-family: inherit; margin-bottom: 10px;
     }
-    .p-btn-galaxy { background: var(--teal-dark); color: #fff; }
-    .p-btn-iphone { background: var(--gold); color: var(--teal-dark); }
-    .p-btn-outline { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .p-tip { background: var(--teal-soft); color: var(--teal-dark); border-radius: 12px; padding: 11px; font-size: 13px; margin-top: 8px; }
-    .p-warn { background: var(--urgent-bg); color: var(--urgent-text); border-radius: 12px; padding: 11px; font-size: 13px; margin-top: 8px; }
+    .p-btn-galaxy { background: var(--teal); color: #fff; }
+    .p-btn-iphone { background: var(--gold); color: var(--ink); }
+    .p-btn-outline { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); }
+    .p-tip { background: var(--teal-soft); color: var(--teal-dark); border-radius: 10px; padding: 12px; font-size: 13px; margin-top: 8px; }
+    .p-warn { background: var(--gold-soft); color: var(--ink); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px; font-size: 13px; margin-top: 8px; }
 
-    /* App View */
+    /* IKEA App View */
     .app-shell { display: flex; flex-direction: column; height: 100dvh; max-width: 560px; margin: 0 auto; background: var(--bg); position: relative; }
     .topbar {
-      background: var(--teal-dark); color: #fff; padding: calc(12px + var(--safe-top)) 14px 12px;
+      background: var(--card); color: var(--ink); padding: calc(12px + var(--safe-top)) 16px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 1px solid var(--border);
     }
-    .topbar-title { font-weight: 800; font-size: 17px; letter-spacing: -0.2px; }
-    .topbar-sub { font-size: 11.5px; color: var(--gold); font-weight: 600; }
+    .topbar-title { font-weight: 900; font-size: 18px; letter-spacing: -0.4px; color: var(--ink); }
+    .topbar-sub { font-size: 11.5px; color: var(--teal); font-weight: 700; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
-    .topbar-btn { background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .topbar-btn.white { background: #fff; color: var(--teal-dark); }
-    .topbar-btn.gold { background: var(--gold); color: var(--teal-dark); font-weight: 800; }
-    .sr-mini { width: 32px; height: 32px; border-radius: 8px; background: #fff; flex-shrink: 0; }
-    .content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom); flex-shrink: 0; }
-    .nav-btn { border: none; background: transparent; padding: 9px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
-    .nav-btn.active { color: var(--teal-dark); font-weight: 800; }
+    .topbar-btn { background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .topbar-btn.white { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); }
+    .topbar-btn.gold { background: var(--gold); color: var(--ink); border: none; font-weight: 800; }
+    .sr-mini { width: 36px; height: 36px; border-radius: 10px; background: #fff; border: 1px solid var(--border); flex-shrink: 0; }
+    .content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--border); padding: 4px 8px var(--safe-bottom); flex-shrink: 0; }
+    .nav-btn { border: none; background: transparent; padding: 8px 4px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .nav-btn.active { color: var(--ink); font-weight: 900; background: var(--bg); }
     .nav-icon { font-size: 18px; line-height: 1.1; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
-    .card.soft { background: var(--teal-soft); border-color: #C3D5E8; }
-    .card.gold-border { border-color: var(--gold); border-width: 1.5px; }
-    .card.urgent { background: var(--urgent-bg); border-color: var(--gold); }
-    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+    .card.soft { background: var(--teal-soft); border-color: #C7DCF0; }
+    .card.gold-border { border-color: var(--ink); border-width: 1.5px; }
+    .card.urgent { background: var(--gold-soft); border-color: var(--gold); }
+    .btn { border: none; border-radius: 999px; padding: 11px 16px; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
     .btn-primary { background: var(--teal); color: #fff; }
-    .btn-dark { background: var(--teal-dark); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--teal-dark); }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: #FEE2E2; color: var(--danger); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-outline { background: var(--card); color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-danger { background: #FDE8E8; color: var(--danger); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
     .btn-block { width: 100%; }
     .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .seg-btn { border: 1px solid var(--border); border-radius: 11px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--bg); color: var(--muted); font-family: inherit; }
-    .seg-btn.active { background: var(--teal-dark); color: var(--gold); border-color: var(--teal-dark); }
+    .seg-btn { border: 1.5px solid var(--border); border-radius: 999px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--card); color: var(--muted); font-family: inherit; }
+    .seg-btn.active { background: var(--ink); color: var(--gold); border-color: var(--ink); }
     .row { display: flex; align-items: center; gap: 8px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .wrap { flex-wrap: wrap; }
-    .chip { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .chip.active { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-dark); font-weight: 800; }
-    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 800; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
-    .badge-gold { background: var(--gold); color: var(--teal-dark); }
-    .badge-urgent { background: var(--urgent-bg); color: var(--urgent-text); }
-    .input, .textarea { width: 100%; border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 14px; font-family: inherit; background: var(--card); color: var(--text); outline: none; }
-    .input:focus, .textarea:focus { border-color: var(--teal); }
+    .badge-gold { background: var(--gold); color: var(--ink); }
+    .badge-urgent { background: var(--gold-soft); color: var(--ink); }
+    .input, .textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 14px; font-family: inherit; background: var(--card); color: var(--text); outline: none; }
+    .input:focus, .textarea:focus { border-color: var(--ink); }
     .muted { color: var(--muted); font-size: 12px; }
-    .msg-bubble { background: var(--card); border: 1px solid var(--border); border-radius: 4px 16px 16px 16px; overflow: hidden; }
-    .msg-bubble.important { border-color: var(--gold); }
+    .msg-bubble { background: var(--card); border: 1px solid var(--border); border-radius: 4px 14px 14px 14px; overflow: hidden; }
+    .msg-bubble.important { border-color: var(--gold); border-width: 1.5px; }
     .msg-bubble.image { border-color: var(--teal); }
-    .msg-ko { padding: 12px; font-weight: 500; white-space: pre-wrap; }
+    .msg-ko { padding: 13px; font-weight: 500; white-space: pre-wrap; }
     .large-font .msg-ko { font-size: 18px; line-height: 1.5; }
-    .msg-es { padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; white-space: pre-wrap; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
-    .cal-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; font-size: 13px; cursor: pointer; }
-    .cal-cell.today { background: var(--teal-soft); font-weight: 700; }
-    .cal-cell.selected { background: var(--teal-dark); color: var(--gold); font-weight: 800; }
+    .msg-es { padding: 9px 13px; background: var(--bg); border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 999px; font-size: 13px; cursor: pointer; }
+    .cal-cell.today { background: var(--teal-soft); font-weight: 800; color: var(--teal); }
+    .cal-cell.selected { background: var(--ink); color: var(--gold); font-weight: 900; }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); margin-top: 2px; }
     .cal-cell.selected .cal-dot { background: var(--gold); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,20,38,0.52); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
-    .modal-sheet { width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto; background: var(--card); border-radius: 20px 20px 0 0; padding: 16px 16px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 11px; }
-    .toast { position: fixed; top: calc(14px + var(--safe-top)); left: 50%; transform: translateX(-50%); background: var(--teal-dark); color: #fff; border: 1px solid var(--gold); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 100; max-width: 90%; text-align: center; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,17,17,0.48); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+    .modal-sheet { width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto; background: var(--card); border-radius: 20px 20px 0 0; padding: 18px 16px calc(22px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 12px; }
+    .toast { position: fixed; top: calc(14px + var(--safe-top)); left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 100; max-width: 90%; text-align: center; }
     img.chat-photo { width: 100%; max-height: 220px; object-fit: cover; display: block; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal-dark); }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); }
     .paste-zone {
-      border: 2px dashed var(--teal); background: var(--teal-soft); color: var(--teal-dark);
-      border-radius: 14px; padding: 18px 14px; text-align: center; font-weight: 700;
+      border: 2px dashed var(--teal); background: var(--teal-soft); color: var(--ink);
+      border-radius: 12px; padding: 18px 14px; text-align: center; font-weight: 800;
       font-size: 13.5px; min-height: 86px; outline: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     }
-    .paste-zone:focus { background: #DCE8F4; border-style: solid; }
+    .paste-zone:focus { background: #DCEAF8; border-style: solid; }
     .ptr-indicator {
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      height: 0; overflow: hidden; opacity: 0; color: var(--teal-dark);
-      font-size: 12px; font-weight: 700; transition: height 0.15s ease, opacity 0.15s ease;
+      height: 0; overflow: hidden; opacity: 0; color: var(--ink);
+      font-size: 12px; font-weight: 800; transition: height 0.15s ease, opacity 0.15s ease;
       flex-shrink: 0;
     }
     .ptr-indicator.visible { opacity: 1; }
@@ -160,9 +164,9 @@
           <path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/>
         </g>
       </svg>
-      <h1>와츠번역 · San Roberto</h1>
+      <h1>와츠번역 · ISR</h1>
       <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.7 · San Roberto 공식 로고 + 원클릭 업데이트</span>
+      <span class="ver-pill">v1.7 · ISR 공식 로고 × IKEA UX</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -751,9 +755,9 @@
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.7</div><div class="topbar-sub">${isLiveApi()?`San Roberto · ${activeProviderLabel()} 연결됨`:'San Roberto · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.7</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
-      return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--teal-dark);color:#fff;padding:7px 12px;font-size:12px;font-weight:700"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
+      return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--ink);color:#fff;padding:8px 12px;font-size:12px;font-weight:800"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
     function renderCalendar() {
       const evDays = new Set(store.events.map(e => toDayKey(e.eventTimeMs))), fDow = new Date(ui.calYear, ui.calMonth, 1).getDay(), dim = new Date(ui.calYear, ui.calMonth + 1, 0).getDate(), tk = toDayKey(Date.now());
@@ -769,7 +773,7 @@
     async function runReply() { ui.replyLoading = true; render(); try { ui.replyOptions = await aiDraftReplies(ui.replyInput, ui.replyTone); } catch (e) { showToast(e.message); } ui.replyLoading = false; render(); }
     function renderSettings() {
       const s = store.settings, isOai = isUsingOpenAi(), rv = ui.remoteVer, hasNewer = rv && rv.versionCode > APP_VERSION_CODE;
-      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · San Roberto v${APP_VERSION_NAME}</div></div><div class="content"><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><div class="row-between"><strong style="color:var(--teal-dark)">🔄 앱 업데이트</strong><span class="badge badge-teal">현재 v${APP_VERSION_NAME}</span></div><div class="muted">평소에는 파일을 수시로 받지 않으며, 아래 [앱 업데이트] 단추를 누를 때만 새 버전을 받아 기존 API 키·대화·달력을 유지한 채 업그레이드합니다.</div>${hasNewer?`<div class="p-tip" style="margin:0"><strong>🆕 새 버전 발견: v${esc(rv.versionName)}</strong>${rv.releaseNotes?`<div style="margin-top:3px">${esc(rv.releaseNotes)}</div>`:''}</div>`:''}<div class="row"><button class="btn ${hasNewer?'btn-gold':'btn-dark'}" style="flex:1" ${ui.checkingUpdate||ui.updatingApp?'disabled':''} onclick="${hasNewer?'applyAppUpdate()':'checkAppUpdate()'}">${ui.checkingUpdate?'확인 중...':(ui.updatingApp?'업데이트 받는 중...':(hasNewer?`⬇️ v${esc(rv.versionName)} 받아서 업그레이드`:'🔄 앱 업데이트 확인'))}</button>${!hasNewer?`<button class="btn btn-outline btn-sm" ${ui.updatingApp?'disabled':''} onclick="applyAppUpdate()">최신 다시받기</button>`:''}</div>${ui.updateMsg?`<div class="p-tip" style="margin:0">${esc(ui.updateMsg)}</div>`:''}</div><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--teal-dark)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--teal-dark)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--teal-dark)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||'gpt-5-mini')}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||'gpt-5')}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">☁️ 부부 공유 달력 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
+      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · ISR v${APP_VERSION_NAME}</div></div><div class="content"><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><div class="row-between"><strong style="color:var(--ink)">🔄 앱 업데이트</strong><span class="badge badge-teal">현재 v${APP_VERSION_NAME}</span></div><div class="muted">평소에는 파일을 수시로 받지 않으며, 아래 [앱 업데이트] 단추를 누를 때만 새 버전을 받아 기존 API 키·대화·달력을 유지한 채 업그레이드합니다.</div>${hasNewer?`<div class="p-tip" style="margin:0"><strong>🆕 새 버전 발견: v${esc(rv.versionName)}</strong>${rv.releaseNotes?`<div style="margin-top:3px">${esc(rv.releaseNotes)}</div>`:''}</div>`:''}<div class="row"><button class="btn ${hasNewer?'btn-gold':'btn-dark'}" style="flex:1" ${ui.checkingUpdate||ui.updatingApp?'disabled':''} onclick="${hasNewer?'applyAppUpdate()':'checkAppUpdate()'}">${ui.checkingUpdate?'확인 중...':(ui.updatingApp?'업데이트 받는 중...':(hasNewer?`⬇️ v${esc(rv.versionName)} 받아서 업그레이드`:'🔄 앱 업데이트 확인'))}</button>${!hasNewer?`<button class="btn btn-outline btn-sm" ${ui.updatingApp?'disabled':''} onclick="applyAppUpdate()">최신 다시받기</button>`:''}</div>${ui.updateMsg?`<div class="p-tip" style="margin:0">${esc(ui.updateMsg)}</div>`:''}</div><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--ink)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--ink)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--ink)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||'gpt-5-mini')}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||'gpt-5')}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto(ISR) 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto(ISR) 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">☁️ 부부 공유 달력 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
     }
     async function checkAppUpdate() {
       ui.checkingUpdate = true; ui.updateMsg = '🔍 새 버전이 있는지 확인 중...'; render();
