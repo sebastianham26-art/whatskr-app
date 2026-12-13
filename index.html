@@ -9,77 +9,79 @@
   <meta name="theme-color" content="#075E54" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>와츠번역 (WhatsKR · iPhone)</title>
+  <title>와츠번역 (WhatsKR) · 갤럭시 & 아이폰</title>
   <style>
     :root {
-      --teal: #0D7C66;
-      --teal-dark: #075E54;
-      --teal-soft: #E6F4F0;
-      --bg: #F5F7F6;
-      --card: #FFFFFF;
-      --border: #E0E6E4;
-      --text: #1A2220;
-      --muted: #5F6E6A;
-      --urgent-bg: #FFF3E0;
-      --urgent-text: #B45309;
-      --danger: #DC2626;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --teal: #0D7C66; --teal-dark: #075E54; --teal-soft: #E6F4F0;
+      --bg: #F5F7F6; --card: #FFFFFF; --border: #E0E6E4;
+      --text: #1A2220; --muted: #5F6E6A; --ios: #111827;
+      --urgent-bg: #FFF3E0; --urgent-text: #B45309; --danger: #DC2626;
+      --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; height: 100%; width: 100%;
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      font-size: 14px; line-height: 1.45;
-      overflow: hidden;
+      font-size: 14px; line-height: 1.5;
     }
-    .app-shell {
-      display: flex; flex-direction: column; height: 100dvh; max-width: 560px;
-      margin: 0 auto; background: var(--bg); position: relative;
-      box-shadow: 0 0 32px rgba(0,0,0,0.06);
+    body.in-app { height: 100%; overflow: hidden; }
+    .hidden { display: none !important; }
+
+    /* Portal View */
+    .portal-wrap { max-width: 560px; margin: 0 auto; padding: calc(18px + var(--safe-top)) 16px 56px; }
+    .hero {
+      background: linear-gradient(150deg, var(--teal-dark), var(--teal)); color: #fff;
+      border-radius: 24px; padding: 24px 18px; text-align: center;
+      box-shadow: 0 10px 26px rgba(7,94,84,0.22); margin-bottom: 16px;
     }
+    .hero img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+    .ver-pill { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 12px; font-weight: 700; }
+    .os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px; }
+    .os-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 15px 10px; text-align: center; cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text);
+    }
+    .os-card.active-galaxy { border-color: var(--teal); background: var(--teal-soft); }
+    .os-card.active-iphone { border-color: var(--ios); background: #F1F5F9; }
+    .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+    .p-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--teal-dark); }
+    .p-card ol { margin: 0; padding-left: 20px; }
+    .p-card li { margin-bottom: 7px; font-size: 13.5px; }
+    .p-btn {
+      display: block; width: 100%; text-decoration: none; text-align: center;
+      font-weight: 800; font-size: 15px; padding: 13px 14px; border-radius: 13px;
+      border: none; cursor: pointer; font-family: inherit; margin-bottom: 9px;
+    }
+    .p-btn-galaxy { background: var(--teal); color: #fff; }
+    .p-btn-iphone { background: var(--ios); color: #fff; }
+    .p-btn-outline { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .p-tip { background: var(--teal-soft); color: var(--teal-dark); border-radius: 12px; padding: 11px; font-size: 13px; margin-top: 8px; }
+    .p-warn { background: var(--urgent-bg); color: var(--urgent-text); border-radius: 12px; padding: 11px; font-size: 13px; margin-top: 8px; }
+
+    /* App View */
+    .app-shell { display: flex; flex-direction: column; height: 100dvh; max-width: 560px; margin: 0 auto; background: var(--bg); position: relative; }
     .topbar {
-      background: var(--teal-dark); color: #fff;
-      padding: calc(12px + var(--safe-top)) 14px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      flex-shrink: 0;
+      background: var(--teal-dark); color: #fff; padding: calc(12px + var(--safe-top)) 14px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
     .topbar-title { font-weight: 700; font-size: 17px; }
     .topbar-sub { font-size: 12px; opacity: 0.85; }
     .topbar-actions { display: flex; align-items: center; gap: 6px; }
-    .topbar-btn {
-      background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px;
-      padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .topbar-btn { background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .topbar-btn.white { background: #fff; color: var(--teal-dark); }
-    .content {
-      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 12px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .bottom-nav {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: var(--card); border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom); flex-shrink: 0;
-    }
-    .nav-btn {
-      border: none; background: transparent; padding: 9px 4px 8px;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
-    }
+    .content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom); flex-shrink: 0; }
+    .nav-btn { border: none; background: transparent; padding: 9px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
     .nav-btn.active { color: var(--teal); font-weight: 700; }
     .nav-icon { font-size: 18px; line-height: 1.1; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 13px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
     .card.soft { background: var(--teal-soft); border-color: #BDE3D8; }
     .card.urgent { background: var(--urgent-bg); border-color: #F59E0B; }
-    .btn {
-      border: none; border-radius: 11px; padding: 10px 14px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
     .btn-primary { background: var(--teal); color: #fff; }
     .btn-dark { background: var(--teal-dark); color: #fff; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
@@ -89,1320 +91,381 @@
     .row { display: flex; align-items: center; gap: 8px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .wrap { flex-wrap: wrap; }
-    .chip {
-      display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      font-size: 12px; font-weight: 600; cursor: pointer;
-    }
+    .chip { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
     .chip.active { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal); font-weight: 700; }
-    .badge {
-      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
     .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
     .badge-urgent { background: var(--urgent-bg); color: var(--urgent-text); }
-    .input, .textarea {
-      width: 100%; border: 1px solid var(--border); border-radius: 11px;
-      padding: 10px 12px; font-size: 14px; font-family: inherit;
-      background: var(--card); color: var(--text); outline: none;
-    }
-    .input:focus, .textarea:focus { border-color: var(--teal); }
+    .input, .textarea { width: 100%; border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 14px; font-family: inherit; background: var(--card); color: var(--text); outline: none; }
     .muted { color: var(--muted); font-size: 12px; }
-    .msg-bubble {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 4px 16px 16px 16px; overflow: hidden;
-    }
+    .msg-bubble { background: var(--card); border: 1px solid var(--border); border-radius: 4px 16px 16px 16px; overflow: hidden; }
     .msg-bubble.important { border-color: #F59E0B; }
     .msg-bubble.image { border-color: var(--teal); }
     .msg-ko { padding: 12px; font-weight: 500; white-space: pre-wrap; }
     .large-font .msg-ko { font-size: 18px; line-height: 1.5; }
-    .msg-es {
-      padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 12px; white-space: pre-wrap;
-    }
-    .msg-nuances {
-      padding: 7px 10px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 5px;
-    }
+    .msg-es { padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+    .msg-nuances { padding: 7px 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 5px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
-    .cal-cell {
-      aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border-radius: 10px; font-size: 13px; cursor: pointer; position: relative;
-    }
+    .cal-cell { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; font-size: 13px; cursor: pointer; }
     .cal-cell.today { background: var(--teal-soft); font-weight: 700; }
     .cal-cell.selected { background: var(--teal); color: #fff; font-weight: 700; }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); margin-top: 2px; }
     .cal-cell.selected .cal-dot { background: #fff; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 50;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .modal-sheet {
-      width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto;
-      background: var(--card); border-radius: 20px 20px 0 0;
-      padding: 16px 16px calc(20px + var(--safe-bottom));
-      display: flex; flex-direction: column; gap: 11px;
-    }
-    .toast {
-      position: fixed; top: calc(14px + var(--safe-top)); left: 50%; transform: translateX(-50%);
-      background: #1A2220; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; z-index: 100; max-width: 90%; text-align: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-    }
-    .hidden { display: none !important; }
-    img.chat-photo {
-      width: 100%; max-height: 220px; object-fit: cover; display: block;
-    }
-    .switch-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+    .modal-sheet { width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto; background: var(--card); border-radius: 20px 20px 0 0; padding: 16px 16px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 11px; }
+    .toast { position: fixed; top: calc(14px + var(--safe-top)); left: 50%; transform: translateX(-50%); background: #1A2220; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 100; max-width: 90%; text-align: center; }
+    img.chat-photo { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); }
   </style>
 </head>
 <body>
-  <div id="app" class="app-shell"></div>
+  <!-- UNIFIED DOWNLOAD PORTAL (Galaxy / iPhone Selector) -->
+  <div id="portalView" class="portal-wrap hidden">
+    <div class="hero">
+      <img src="./icon-180.png" alt="와츠번역" onerror="this.style.display='none'" />
+      <h1>💬 와츠번역 (WhatsKR)</h1>
+      <p>스페인어 와츠앱 번역 · 3단 핵심 요약 · 부부 공유 달력</p>
+      <span class="ver-pill">v1.3.1 · 갤럭시 &amp; 아이폰 통합 설치</span>
+    </div>
+
+    <div class="row-between" style="padding:0 4px;">
+      <strong style="font-size:13px; color:var(--muted);">사용 중인 휴대폰을 선택하세요</strong>
+      <span id="detectedHint" style="font-size:12px; font-weight:700; color:var(--teal-dark);"></span>
+    </div>
+
+    <div class="os-grid">
+      <button id="btnGalaxy" class="os-card" onclick="selectOS('galaxy')">
+        <span style="font-size:28px;">📱</span>
+        <strong style="font-size:15px;">삼성 갤럭시</strong>
+        <span class="muted">Android (.apk 설치)</span>
+      </button>
+      <button id="btnIphone" class="os-card" onclick="selectOS('iphone')">
+        <span style="font-size:28px;">🍎</span>
+        <strong style="font-size:15px;">아이폰 (iPhone)</strong>
+        <span class="muted">iOS (프로파일 / 웹앱)</span>
+      </button>
+    </div>
+
+    <!-- GALAXY SECTION -->
+    <div id="panelGalaxy" class="hidden">
+      <div class="p-card">
+        <h2>📱 갤럭시용 앱 다운로드 (Android)</h2>
+        <p class="muted" style="margin:0 0 12px;">와츠앱 단톡방 메시지가 올 때마다 <strong>자동으로 한국어 번역</strong>되어 쌓이고, 사진 번역·3단 요약·부부 달력까지 작동합니다.</p>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.3.0.apk" download="WhatsKR-v1.3.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.3.0.apk · 1.2MB)</a>
+        <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
+      </div>
+      <div class="p-card">
+        <h2>1단계: 갤럭시에 설치하기 (2분)</h2>
+        <ol>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.3.0.apk</code> 파일을 받습니다.</li>
+          <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치</strong>합니다.</li>
+          <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
+        </ol>
+        <div class="p-warn"><strong>💡 "보안 위험 자동 차단" 안내가 뜨면?</strong><br/>갤럭시 <strong>설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</strong>을 잠깐 끄고 설치한 뒤 다시 켜면 됩니다.</div>
+      </div>
+      <div class="p-card">
+        <h2>2단계: 와츠앱 알림 연결하기 (딱 1번)</h2>
+        <ol>
+          <li><strong>갤럭시 설정 → 애플리케이션 → 와츠번역</strong> → 오른쪽 위 <strong>⋮ → 제한된 설정 허용</strong> 클릭.</li>
+          <li>앱 하단 <strong>⚙️ 설정 → [알림 접근 권한 켜러 가기]</strong> → <strong>와츠번역</strong> 스위치 ON.</li>
+          <li>같은 설정 화면에 <strong>Claude API 키</strong>와 <strong>부부 달력 주소·가족 코드</strong> 저장 후 맨 아래 <strong>[전체 비우기]</strong> 클릭!</li>
+        </ol>
+        <div class="p-tip"><strong>⭐ 꿀팁:</strong> 와츠앱 단톡방은 알림 끄기 대신 <strong>소리만 '무음(Silent)'</strong>으로 두면 조용하면서 모든 메시지가 자동 번역됩니다.</div>
+      </div>
+    </div>
+
+    <!-- IPHONE SECTION -->
+    <div id="panelIphone" class="hidden">
+      <div class="p-card">
+        <h2 style="color:var(--ios);">🍎 아이폰용 앱 설치 (iOS)</h2>
+        <p class="muted" style="margin:0 0 12px;">반드시 아이폰 기본 <strong>Safari(사파리)</strong>에서 열어 설치해 주세요! 홈 화면 아이콘을 누르면 바로 앱으로 열립니다.</p>
+        <a class="p-btn p-btn-iphone" href="./WhatsKR-iPhone.mobileconfig">⬇️ 아이폰 설치 파일 다운로드 (.mobileconfig)</a>
+        <button class="p-btn p-btn-outline" onclick="openWebApp()">🚀 아이폰 웹앱 바로 실행하기 (Safari 홈 화면 추가)</button>
+      </div>
+      <div class="p-card">
+        <h2 style="color:var(--ios);">방법 A: 다운로드 파일(.mobileconfig)로 설치</h2>
+        <ol>
+          <li>Safari에서 위 <strong>[⬇️ 아이폰 설치 파일 다운로드]</strong> 클릭 → <strong>허용 → 닫기</strong>.</li>
+          <li>아이폰 <strong>설정</strong> 앱 맨 위 <strong>[프로파일이 다운로드됨]</strong> 클릭 (또는 설정 → 일반 → VPN 및 기기 관리).</li>
+          <li><strong>와츠번역</strong> 선택 → 우측 상단 <strong>설치</strong> → 암호 입력 → <strong>설치</strong> 완료!</li>
+          <li>홈 화면에 초록색 <strong>와츠번역</strong> 아이콘이 생기면 눌러서 바로 사용하세요.</li>
+        </ol>
+      </div>
+      <div class="p-card">
+        <h2 style="color:var(--ios);">방법 B: 다운로드 없이 5초 설치</h2>
+        <ol>
+          <li>위 <strong>[🚀 아이폰 웹앱 바로 실행하기]</strong> 버튼 클릭.</li>
+          <li>Safari 아래 가운데 <strong>공유(⬆️) → 홈 화면에 추가 → 추가</strong> 클릭!</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <h2>☁️ 부부 공유 달력 연결 안내</h2>
+      <p class="muted" style="margin:0 0 10px;">남편 아이폰 앱과 아내 갤럭시 앱의 <strong>⚙️ 설정 → 부부 공유 달력</strong>에 똑같은 Firebase 주소와 가족 코드를 넣으면 일정·메모가 실시간 동기화됩니다.</p>
+      <button class="p-btn p-btn-outline" style="margin:0; font-size:13px;" onclick="copyText('https://sebastianham26-art.github.io/whatskr-app/', '📋 통합 설치 링크가 복사되었습니다!')">📋 통합 설치 링크 복사하기</button>
+    </div>
+  </div>
+
+  <!-- FULL IPHONE WEB APP -->
+  <div id="app" class="app-shell hidden"></div>
   <div id="modalRoot"></div>
   <div id="toast" class="toast hidden"></div>
   <input id="imageFileInput" type="file" accept="image/*" class="hidden" />
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
-
-    function defaultTomorrowMs(hour = 8, min = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + 1);
-      d.setHours(hour, min, 0, 0);
-      return d.getTime();
-    }
-
+    function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
     function createInitialState() {
-      const now = Date.now();
-      const base = now - 30 * 60000;
-      const tomorrow8 = defaultTomorrowMs(8, 0);
+      const now = Date.now(), base = now - 30 * 60000, t8 = defaultTomorrowMs(8, 0);
       return {
-        settings: {
-          apiKey: '',
-          demoMode: true,
-          fastModel: 'claude-haiku-5-5',
-          smartModel: 'claude-sonnet-5-5',
-          showOriginal: true,
-          largeFont: false,
-          syncUrl: '',
-          familyCode: ''
-        },
+        settings: { apiKey: '', demoMode: true, fastModel: 'claude-haiku-5-5', smartModel: 'claude-sonnet-5-5', showOriginal: true, largeFont: false, syncUrl: '', familyCode: '' },
         rooms: [
-          {
-            roomId: '3°B Primaria (3학년 학부모방)',
-            lastTimestampMs: base + 360000,
-            lastPreview: '좋네요! 곧 150페소 이체해 드릴게요...'
-          },
-          {
-            roomId: 'Torre B Vecinos (콘도 주민방)',
-            lastTimestampMs: base - 600000,
-            lastPreview: '오늘 오후 2~4시 물탱크 청소로 단수됩니다...'
-          }
+          { roomId: '3°B Primaria (3학년 학부모방)', lastTimestampMs: base + 240000, lastPreview: '체육복으로 부탁드려요! 모자도 챙겨주세요' },
+          { roomId: 'Torre B Vecinos (콘도 주민방)', lastTimestampMs: base - 600000, lastPreview: '오늘 오후 2~4시 단수 예정입니다' }
         ],
         messages: [
-          {
-            id: 'm1', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)',
-            rawText: 'Hola mamis! Les recuerdo q mañana es el paseo al museo. Porfa manden $150 pesos y su lunch. Llegar puntual a las 8:00 am xq el camión sale 8:15 en punto.',
-            translatedText: '어머님들 안녕하세요! 내일 박물관 견학 있는 거 잊지 마세요. 회비 150페소랑 도시락 챙겨 보내주세요. 버스가 8시 15분 정각에 출발하니 8시까지 꼭 맞춰 와주세요.',
-            nuances: [{ es: 'q / xq', ko: 'que / porque(~때문에)' }, { es: 'camión', ko: '(멕시코) 버스' }],
-            urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base
-          },
-          {
-            id: 'm_img', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)',
-            rawText: '📷 사진 (박물관 견학 공식 안내 포스터)',
-            translatedText: '🖼️ 공지 이미지가 올라왔습니다. 아래 카드를 눌러 사진을 올린 뒤 클릭하면 한국어로 번역됩니다.',
-            nuances: [], urgency: 'important', mediaType: 'IMAGE', imageDataUrl: null, timestampMs: base + 90000
-          },
-          {
-            id: 'm2', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Mamá de Mateo',
-            rawText: 'Maestra, ¿tienen q llevar uniforme de gala o el deportivo? Ntp si contesta más tarde 🙏',
-            translatedText: '선생님, 정장 교복을 입어야 하나요 아니면 체육복인가요? 나중에 답장 주셔도 괜찮아요 🙏',
-            nuances: [{ es: 'Ntp', ko: '괜찮아요 (No te preocupes)' }],
-            urgency: 'normal', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base + 180000
-          },
-          {
-            id: 'm3', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)',
-            rawText: 'Deportivo xfa! Y gorra x el sol ☀️',
-            translatedText: '체육복으로 부탁드려요! 햇볕이 강하니 모자도 챙겨주세요 ☀️',
-            nuances: [{ es: 'xfa', ko: 'por favor' }],
-            urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base + 240000
-          },
-          {
-            id: 'c1', roomId: 'Torre B Vecinos (콘도 주민방)', sender: 'Administración (관리사무소)',
-            rawText: 'Buenas tardes vecinos. Hoy de 2:00 a 4:00 pm se suspenderá el agua por limpieza de cisterna.',
-            translatedText: '입주민 여러분 안녕하세요. 오늘 오후 2시부터 4시까지 물탱크 청소로 단수됩니다.',
-            nuances: [{ es: 'cisterna', ko: '지하 물탱크' }],
-            urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base - 600000
-          }
+          { id: 'm1', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: 'Hola mamis! Les recuerdo q mañana es el paseo al museo. Porfa manden $150 pesos y su lunch. Llegar puntual a las 8:00 am xq el camión sale 8:15 en punto.', translatedText: '어머님들 안녕하세요! 내일 박물관 견학 있는 거 잊지 마세요. 회비 150페소랑 도시락 챙겨 보내주세요. 버스가 8시 15분 정각에 출발하니 8시까지 꼭 맞춰 와주세요.', nuances: [{ es: 'q / xq', ko: 'que / porque' }, { es: 'camión', ko: '(멕시코) 버스' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base },
+          { id: 'm_img', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: '📷 사진 (박물관 견학 공식 안내 포스터)', translatedText: '🖼️ 공지 이미지가 올라왔습니다. 눌러서 사진을 올린 뒤 클릭하면 한국어로 번역됩니다.', nuances: [], urgency: 'important', mediaType: 'IMAGE', imageDataUrl: null, timestampMs: base + 90000 },
+          { id: 'm3', roomId: '3°B Primaria (3학년 학부모방)', sender: 'Maestra Lupita (담임)', rawText: 'Deportivo xfa! Y gorra x el sol ☀️', translatedText: '체육복으로 부탁드려요! 햇볕이 강하니 모자도 챙겨주세요 ☀️', nuances: [{ es: 'xfa', ko: 'por favor' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base + 240000 },
+          { id: 'c1', roomId: 'Torre B Vecinos (콘도 주민방)', sender: 'Administración', rawText: 'Buenas tardes vecinos. Hoy de 2:00 a 4:00 pm se suspenderá el agua por limpieza de cisterna.', translatedText: '입주민 여러분, 오늘 오후 2~4시 물탱크 청소로 단수됩니다.', nuances: [{ es: 'cisterna', ko: '지하 물탱크' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base - 600000 }
         ],
-        events: [
-          {
-            syncKey: 'seed_school_trip_1',
-            title: '3학년 B반 박물관 견학',
-            eventTimeMs: tomorrow8,
-            notes: '회비 150페소(현금/이체), 체육복(Deportivo), 모자, 도시락 챙기기. 버스 8:15 정각 출발!',
-            sourceRoom: '3°B Primaria (3학년 학부모방)',
-            reminderEnabled: true,
-            reminderTimeMs: tomorrow8 - 3600000,
-            createdAtMs: now,
-            updatedAtMs: now
-          }
-        ]
+        events: [{ syncKey: 'seed_school_trip_1', title: '3학년 B반 박물관 견학', eventTimeMs: t8, notes: '회비 150페소, 체육복, 모자, 도시락 챙기기. 버스 8:15 출발!', sourceRoom: '3°B Primaria (3학년 학부모방)', reminderEnabled: true, reminderTimeMs: t8 - 3600000, createdAtMs: now, updatedAtMs: now }]
       };
     }
+    const store = (() => { try { const r = localStorage.getItem(STORAGE_KEY); return r ? { ...createInitialState(), ...JSON.parse(r) } : createInitialState(); } catch { return createInitialState(); } })();
+    const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    const ui = { tab: 'chats', activeRoomId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDayKey: toDayKey(Date.now()), showAllEvents: false, replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.', replyTone: 'polite', replyLoading: false, replyOptions: [], syncing: false, simCount: 0 };
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        return { ...createInitialState(), ...parsed };
-      } catch {
-        return createInitialState();
-      }
+    function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2500); }
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function toDayKey(ms) { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function toDatetimeLocalValue(ms) { const d = new Date(ms), p = (n) => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+    function fmtTime(ms) { return new Date(ms).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }); }
+    function fmtDateTime(ms) { const d = new Date(ms); return `${d.getMonth()+1}월 ${d.getDate()}일 (${['일','월','화','수','목','금','토'][d.getDay()]}) ${fmtTime(ms)}`; }
+    const isLiveApi = () => !store.settings.demoMode && store.settings.apiKey.trim().length > 5;
+    const isSyncReady = () => store.settings.syncUrl.trim().startsWith('https://') && store.settings.familyCode.trim().length > 0;
+    function copyText(text, msg = '복사되었습니다!') { navigator.clipboard?.writeText(text).catch(() => {}); showToast(msg); }
+
+    /* Portal vs App switching */
+    function selectOS(os) {
+      document.getElementById('btnGalaxy').className = 'os-card' + (os === 'galaxy' ? ' active-galaxy' : '');
+      document.getElementById('btnIphone').className = 'os-card' + (os === 'iphone' ? ' active-iphone' : '');
+      document.getElementById('panelGalaxy').classList.toggle('hidden', os !== 'galaxy');
+      document.getElementById('panelIphone').classList.toggle('hidden', os !== 'iphone');
+    }
+    function openWebApp() {
+      document.body.classList.add('in-app');
+      document.getElementById('portalView').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      render();
+      if (isSyncReady()) syncFamilyCalendar(true);
+    }
+    function openDownloadPortal() {
+      document.body.classList.remove('in-app');
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('portalView').classList.remove('hidden');
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      selectOS(isIOS ? 'iphone' : 'galaxy');
     }
 
-    const store = loadState();
-    function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    }
-
-    const ui = {
-      tab: 'chats', // 'chats' | 'calendar' | 'reply' | 'settings'
-      activeRoomId: null,
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(),
-      selectedDayKey: toDayKey(Date.now()),
-      showAllEvents: false,
-      replyInput: '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.',
-      replyTone: 'polite',
-      replyLoading: false,
-      replyOptions: [],
-      syncing: false,
-      simCount: 0
-    };
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function esc(s) {
-      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function toDayKey(ms) {
-      const d = new Date(ms);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function toDatetimeLocalValue(ms) {
-      const d = new Date(ms);
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function fmtTime(ms) {
-      const d = new Date(ms);
-      return d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
-    }
-
-    function fmtDateTime(ms) {
-      const d = new Date(ms);
-      return `${d.getMonth() + 1}월 ${d.getDate()}일 (${['일','월','화','수','목','금','토'][d.getDay()]}) ${fmtTime(ms)}`;
-    }
-
-    function isLiveApi() {
-      return !store.settings.demoMode && store.settings.apiKey.trim().length > 5;
-    }
-
-    function isSyncReady() {
-      return store.settings.syncUrl.trim().startsWith('https://') && store.settings.familyCode.trim().length > 0;
-    }
-
-    // ---------- Claude 5.5 Direct Browser API ----------
     async function callClaude({ model, effort, maxTokens, systemPrompt, userContent }) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
-        headers: {
-          'x-api-key': store.settings.apiKey.trim(),
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-          'content-type': 'application/json'
-        },
-        body: JSON.stringify({
-          model,
-          max_tokens: maxTokens,
-          output_config: { effort },
-          system: [{ type: 'text', text: systemPrompt }],
-          messages: [{ role: 'user', content: userContent }]
-        })
+        headers: { 'x-api-key': store.settings.apiKey.trim(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' },
+        body: JSON.stringify({ model, max_tokens: maxTokens, output_config: { effort }, system: [{ type: 'text', text: systemPrompt }], messages: [{ role: 'user', content: userContent }] })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
-      const textBlock = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
-      return textBlock.trim();
+      return (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
     }
-
-    function extractJson(raw) {
-      const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
-      return JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw);
-    }
+    function extractJson(raw) { const s = raw.indexOf('{'), e = raw.lastIndexOf('}'); return JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw); }
 
     async function aiTranslateMessage(roomId, sender, rawText) {
-      if (!isLiveApi()) {
-        await new Promise((r) => setTimeout(r, 400));
-        return {
-          ko_text: `[데모 번역] "${rawText}" (설정에서 Claude API 키를 입력하면 실시간 AI 번역이 작동합니다)`,
-          nuances: [{ es: '데모 모드', ko: 'API 키 연결 시 실시간 번역' }],
-          urgency: 'normal'
-        };
-      }
-      const sys = '당신은 멕시코 거주 한국인 가족을 돕는 와츠앱 통역사입니다. 줄임말(q, xq, xfa, ntp)과 멕시코 구어체를 자연스러운 한국어로 번역하고 반드시 순수 JSON만 출력하세요. 스키마: {"ko_text":"번역","nuances":[{"es":"표현","ko":"설명"}],"urgency":"normal|important"}';
-      const raw = await callClaude({
-        model: store.settings.fastModel || 'claude-haiku-5-5',
-        effort: 'low',
-        maxTokens: 1024,
-        systemPrompt: sys,
-        userContent: `채팅방: ${roomId}\n보낸 사람: ${sender}\n원문: ${rawText}`
-      });
-      return extractJson(raw);
+      if (!isLiveApi()) return { ko_text: `[데모 번역] "${rawText}"`, nuances: [], urgency: 'normal' };
+      const sys = '멕시코 스페인어 단톡방 줄임말·구어체를 자연스러운 한국어로 번역해 순수 JSON만 출력하세요. {"ko_text":"번역","nuances":[{"es":"표현","ko":"설명"}],"urgency":"normal|important"}';
+      return extractJson(await callClaude({ model: store.settings.fastModel || 'claude-haiku-5-5', effort: 'low', maxTokens: 1024, systemPrompt: sys, userContent: `방: ${roomId}\n보낸사람: ${sender}\n원문: ${rawText}` }));
     }
-
     async function aiSummarizeRange(roomId, msgs, rangeLabel) {
       if (!isLiveApi()) {
-        await new Promise((r) => setTimeout(r, 550));
-        const tomorrowKey = toDayKey(defaultTomorrowMs(8, 0));
-        return {
-          title: `${roomId} 요약 (${msgs.length}건)`,
-          whats_happening: '내일 3학년 B반 박물관 견학 일정에 대해 담임 선생님이 최종 시간·회비·복장 공지를 올린 상황입니다.',
-          discussion_summary: '학부모들이 체육복과 정장 교복 중 무엇을 입히는지, 회비 납부 방법을 질문했고 선생님이 체육복+모자 착용과 현금/이체 모두 가능하다고 안내했습니다.',
-          action_summary: '내일 오전 8시 전까지 아이에게 체육복과 모자를 입히고, 도시락과 회비 150페소를 챙겨 보내시면 됩니다.',
-          checklist: ['회비 150페소 준비 (현금 또는 계좌이체)', '체육복과 모자 챙기기', '도시락 준비 후 오전 8시 전 도착'],
-          key_details: ['일시: 내일 오전 8:00 (버스 8:15 정각 출발)', '회비: 150페소'],
-          extracted_events: [
-            { title: '3학년 B반 박물관 견학', date: tomorrowKey, time: '08:00', note: '회비 150페소, 체육복, 모자, 도시락 챙기기' }
-          ]
-        };
+        const tk = toDayKey(defaultTomorrowMs(8, 0));
+        return { title: `${roomId} 요약 (${msgs.length}건)`, whats_happening: '내일 박물관 견학 일정과 준비물이 안내된 상황입니다.', discussion_summary: '학부모들이 체육복 착용 여부와 회비 납부 방법을 확인했습니다.', action_summary: '내일 8시 전까지 체육복, 모자, 도시락, 150페소를 준비해 보내세요.', checklist: ['회비 150페소 준비', '체육복·모자·도시락 챙기기'], extracted_events: [{ title: '3학년 B반 박물관 견학', date: tk, time: '08:00', note: '회비 150페소, 체육복, 도시락' }] };
       }
-      const todayStr = toDayKey(Date.now());
-      const transcript = msgs.map((m) => `${m.sender}: ${m.rawText}`).join('\n');
-      const sys = '당신은 외국어 단톡방을 쉽게 이해시켜 주는 친절한 한국인 비서입니다. 대화 묶음을 읽고 3가지 질문에 답하고 일정이 있으면 추출해 순수 JSON만 출력하세요. 스키마: {"title":"제목","whats_happening":"지금 무슨 일이 일어나고 있는지","discussion_summary":"사람들이 무엇을 위해 어떤 이야기를 나누고 결론이 어떻게 났는지","action_summary":"내가 무엇을 해야 하는지 (없으면 지금은 따로 하실 일이 없습니다)","checklist":["할 일"],"key_details":["핵심 팩트"],"extracted_events":[{"title":"일정","date":"YYYY-MM-DD","time":"HH:mm","note":"메모"}]}';
-      const raw = await callClaude({
-        model: store.settings.smartModel || 'claude-sonnet-5-5',
-        effort: 'medium',
-        maxTokens: 2048,
-        systemPrompt: sys,
-        userContent: `오늘 날짜: ${todayStr}\n채팅방: ${roomId}\n구간: ${rangeLabel}\n\n[대화]\n${transcript}`
-      });
-      return extractJson(raw);
+      const sys = '대화를 3단 요약하고 일정이 있으면 추출해 순수 JSON만 출력하세요. {"title":"제목","whats_happening":"무슨 일인지","discussion_summary":"사람들이 무슨 얘기 중인지","action_summary":"내가 무엇을 해야 하는지","checklist":["할 일"],"extracted_events":[{"title":"일정","date":"YYYY-MM-DD","time":"HH:mm","note":"메모"}]}';
+      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: sys, userContent: `오늘:${toDayKey(Date.now())}\n방:${roomId}\n구간:${rangeLabel}\n${msgs.map(m => m.sender + ': ' + m.rawText).join('\n')}` }));
     }
-
     async function aiTranslateImage(dataUrl) {
-      if (!isLiveApi()) {
-        await new Promise((r) => setTimeout(r, 550));
-        return {
-          title: '3학년 B반 박물관 견학 안내문 (데모 번역)',
-          key_points: ['일시: 12월 18일(금) 오전 8:00 등원 / 버스 8:15 출발', '하원: 오후 2:00 정문', '회비: 150페소 (현금/이체)', '준비물: 체육복, 모자, 도시락, 동의서'],
-          full_translation: '[중요 공지] 3학년 B반 파팔로테 박물관 견학 안내\n• 일시: 금요일 오전 8:00 등원 (버스 8:15 정각 출발)\n• 회비: 150페소\n• 복장: 체육복 및 모자\n• 준비물: 도시락, 물, 서명된 동의서\n\n(설정에서 Claude API 키를 입력하면 어떤 사진이든 실제 Claude Vision이 읽어 번역합니다.)'
-        };
-      }
-      const base64 = dataUrl.split(',')[1];
-      const mime = (dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);/) || [, 'image/jpeg'])[1];
-      const sys = '이미지 속 스페인어 안내문/공지사항을 읽고 한국어로 번역·요약해 순수 JSON만 출력하세요. 스키마: {"title":"제목","key_points":["핵심1","핵심2"],"full_translation":"전체 한국어 번역"}';
-      const raw = await callClaude({
-        model: store.settings.smartModel || 'claude-sonnet-5-5',
-        effort: 'medium',
-        maxTokens: 2048,
-        systemPrompt: sys,
-        userContent: [
-          { type: 'image', source: { type: 'base64', media_type: mime, data: base64 } },
-          { type: 'text', text: '이 공지 이미지를 한국어로 번역하고 핵심만 정리해 주세요.' }
-        ]
-      });
-      return extractJson(raw);
+      if (!isLiveApi()) return { title: '박물관 견학 안내문 (데모)', key_points: ['금요일 8:00 등원 / 버스 8:15 출발', '회비 150페소', '체육복·모자·도시락'], full_translation: '설정에서 Claude API 키를 입력하면 어떤 사진이든 실제 Claude Vision이 읽어 번역합니다.' };
+      const base64 = dataUrl.split(',')[1], mime = (dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);/) || [, 'image/jpeg'])[1];
+      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 2048, systemPrompt: '이미지 속 스페인어 안내문을 한국어로 번역·요약해 순수 JSON만 출력: {"title":"제목","key_points":["핵심"],"full_translation":"전체 번역"}', userContent: [{ type: 'image', source: { type: 'base64', media_type: mime, data: base64 } }, { type: 'text', text: '한국어로 번역해 주세요.' }] }));
     }
-
     async function aiDraftReplies(korean, tone) {
-      if (!isLiveApi()) {
-        await new Promise((r) => setTimeout(r, 450));
-        const presets = {
-          polite: [
-            { tag: '멕시코 학부모 표준 정중체', es_text: '¡Muchas gracias, maestra! Enterada. Mañana sin falta se lo mando todo antes de las 8:00 am. 😊', back_ko: '감사합니다 선생님! 잘 확인했습니다. 내일 빠짐없이 8시 전에 다 챙겨 보낼게요. 😊' },
-            { tag: '깔끔하고 예의 바른 표현', es_text: 'Perfecto, maestra, mil gracias por avisar. Mañana llegamos puntuales antes de las 8.', back_ko: '알겠습니다 선생님, 알려주셔서 감사해요. 내일 8시 전에 맞춰 갈게요.' }
-          ],
-          friendly: [
-            { tag: '부드럽고 친근한 톤', es_text: '¡Súper, gracias por avisar! Mañana antes de las 8 ahí estamos con todo listo 🙌', back_ko: '좋아요, 알려주셔서 감사해요! 내일 8시 전에 다 준비해서 갈게요 🙌' }
-          ],
-          short: [
-            { tag: '짧고 핵심만', es_text: '¡Enterada, muchas gracias! 👍', back_ko: '확인했습니다, 감사합니다! 👍' }
-          ]
-        };
-        return presets[tone] || presets.polite;
-      }
-      const sys = '한국어 답장 의도를 요청된 말투(polite/friendly/short)의 자연스러운 멕시코 스페인어 답장 2가지와 한국어 역번역으로 작성해 순수 JSON만 출력하세요. 스키마: {"options":[{"tag":"태그","es_text":"스페인어","back_ko":"한국어 역번역"}]}';
-      const raw = await callClaude({
-        model: store.settings.smartModel || 'claude-sonnet-5-5',
-        effort: 'medium',
-        maxTokens: 1024,
-        systemPrompt: sys,
-        userContent: `말투: ${tone}\n한국어 내용: ${korean}`
-      });
-      return extractJson(raw).options || [];
+      if (!isLiveApi()) return [{ tag: '멕시코 표준 정중체', es_text: '¡Muchas gracias, maestra! Enterada. Mañana sin falta antes de las 8:00 am. 😊', back_ko: '감사합니다 선생님! 확인했습니다. 내일 8시 전에 꼭 보낼게요.' }];
+      return extractJson(await callClaude({ model: store.settings.smartModel || 'claude-sonnet-5-5', effort: 'medium', maxTokens: 1024, systemPrompt: '한국어 의도를 멕시코 스페인어 답장 2가지와 역번역으로 순수 JSON만 출력: {"options":[{"tag":"태그","es_text":"스페인어","back_ko":"역번역"}]}', userContent: `말투:${tone}\n내용:${korean}` })).options || [];
     }
 
-    // ---------- Shared Family Calendar Sync (Firebase Realtime DB REST) ----------
-    function cleanCode(c) { return c.trim().replace(/[^a-zA-Z0-9_-]/g, '_'); }
-    function syncBaseUrl() {
-      return `${store.settings.syncUrl.trim().replace(/\/+$/, '')}/whatskr/${cleanCode(store.settings.familyCode)}/events`;
-    }
-
+    /* Firebase Sync */
+    const cleanCode = (c) => c.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+    const syncBaseUrl = () => `${store.settings.syncUrl.trim().replace(/\/+$/, '')}/whatskr/${cleanCode(store.settings.familyCode)}/events`;
     async function pushEventToCloud(ev, deleted = false) {
       if (!isSyncReady() || !ev.syncKey) return;
-      const body = deleted
-        ? { syncKey: ev.syncKey, deleted: true, updatedAtMs: Date.now() }
-        : {
-            syncKey: ev.syncKey, title: ev.title, eventTimeMs: ev.eventTimeMs,
-            notes: ev.notes || '', sourceRoom: ev.sourceRoom || '',
-            createdAtMs: ev.createdAtMs || Date.now(), updatedAtMs: ev.updatedAtMs || Date.now(),
-            deleted: false
-          };
-      await fetch(`${syncBaseUrl()}/${cleanCode(ev.syncKey)}.json`, {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body)
-      });
+      const body = deleted ? { syncKey: ev.syncKey, deleted: true, updatedAtMs: Date.now() } : { syncKey: ev.syncKey, title: ev.title, eventTimeMs: ev.eventTimeMs, notes: ev.notes || '', sourceRoom: ev.sourceRoom || '', createdAtMs: ev.createdAtMs || Date.now(), updatedAtMs: ev.updatedAtMs || Date.now(), deleted: false };
+      await fetch(`${syncBaseUrl()}/${cleanCode(ev.syncKey)}.json`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     }
-
     async function syncFamilyCalendar(silent = false) {
-      if (!isSyncReady()) {
-        if (!silent) showToast('설정 탭에서 부부 공유 달력 URL과 가족 코드를 입력해 주세요.');
-        return;
-      }
+      if (!isSyncReady()) { if (!silent) showToast('설정에서 Firebase 주소와 가족 코드를 입력해 주세요.'); return; }
       ui.syncing = true; render();
       try {
         const res = await fetch(`${syncBaseUrl()}.json`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const remoteMap = (await res.json()) || {};
-        const localByKey = {};
+        const nextEvents = [], seen = new Set();
         for (const ev of store.events) {
           if (!ev.syncKey) ev.syncKey = `evt_${ev.createdAtMs || Date.now()}_${Math.floor(Math.random()*9000+1000)}`;
-          localByKey[ev.syncKey] = ev;
-        }
-
-        // Merge local vs remote
-        const nextEvents = [];
-        const seen = new Set();
-        for (const ev of store.events) {
           seen.add(ev.syncKey);
           const r = remoteMap[ev.syncKey];
-          if (!r) {
-            await pushEventToCloud(ev, false);
-            nextEvents.push(ev);
-          } else if (r.deleted && (r.updatedAtMs || 0) >= (ev.updatedAtMs || 0)) {
-            // deleted on partner phone
-          } else if ((r.updatedAtMs || 0) > (ev.updatedAtMs || 0)) {
-            nextEvents.push({
-              ...ev, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '',
-              sourceRoom: r.sourceRoom || '', updatedAtMs: r.updatedAtMs
-            });
-          } else {
-            if ((ev.updatedAtMs || 0) > (r.updatedAtMs || 0)) await pushEventToCloud(ev, false);
-            nextEvents.push(ev);
-          }
+          if (!r) { await pushEventToCloud(ev, false); nextEvents.push(ev); }
+          else if (r.deleted && (r.updatedAtMs || 0) >= (ev.updatedAtMs || 0)) {}
+          else if ((r.updatedAtMs || 0) > (ev.updatedAtMs || 0)) nextEvents.push({ ...ev, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', updatedAtMs: r.updatedAtMs });
+          else { if ((ev.updatedAtMs || 0) > (r.updatedAtMs || 0)) await pushEventToCloud(ev, false); nextEvents.push(ev); }
         }
-
-        for (const [key, r] of Object.entries(remoteMap)) {
-          if (!seen.has(key) && r && !r.deleted && r.title) {
-            nextEvents.push({
-              syncKey: r.syncKey || key,
-              title: r.title,
-              eventTimeMs: r.eventTimeMs,
-              notes: r.notes || '',
-              sourceRoom: r.sourceRoom || '',
-              reminderEnabled: true,
-              reminderTimeMs: r.eventTimeMs - 3600000,
-              createdAtMs: r.createdAtMs || Date.now(),
-              updatedAtMs: r.updatedAtMs || Date.now()
-            });
-          }
+        for (const [k, r] of Object.entries(remoteMap)) {
+          if (!seen.has(k) && r && !r.deleted && r.title) nextEvents.push({ syncKey: r.syncKey || k, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderEnabled: true, reminderTimeMs: r.eventTimeMs - 3600000, createdAtMs: r.createdAtMs || Date.now(), updatedAtMs: r.updatedAtMs || Date.now() });
         }
-
         nextEvents.sort((a, b) => a.eventTimeMs - b.eventTimeMs);
-        store.events = nextEvents;
-        persist();
+        store.events = nextEvents; persist();
         if (!silent) showToast(`✅ 부부 달력 동기화 완료! (총 ${store.events.length}건)`);
-      } catch (e) {
-        if (!silent) showToast(`❌ 동기화 실패: ${e.message}`);
-      } finally {
-        ui.syncing = false; render();
-      }
+      } catch (e) { if (!silent) showToast(`❌ 동기화 실패: ${e.message}`); }
+      finally { ui.syncing = false; render(); }
     }
 
-    // ---------- iPhone Native Calendar (.ics with VALARM) ----------
     function downloadIcsForEvent(ev) {
-      const fmtUtc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-      const start = fmtUtc(ev.eventTimeMs);
-      const end = fmtUtc(ev.eventTimeMs + 3600000);
-      const escapeIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-      const alarmTrigger = ev.reminderEnabled && ev.reminderTimeMs > 0
-        ? `TRIGGER;VALUE=DATE-TIME:${fmtUtc(ev.reminderTimeMs)}`
-        : 'TRIGGER:-PT60M';
-
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//WhatsKR//FamilyCalendar//KO',
-        'BEGIN:VEVENT',
-        `UID:${ev.syncKey || Date.now()}@whatskr.app`,
-        `DTSTAMP:${fmtUtc(Date.now())}`,
-        `DTSTART:${start}`,
-        `DTEND:${end}`,
-        `SUMMARY:${escapeIcs(ev.title)}`,
-        `DESCRIPTION:${escapeIcs((ev.notes || '') + (ev.sourceRoom ? '\n출처: ' + ev.sourceRoom : ''))}`,
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        `DESCRIPTION:${escapeIcs(ev.title)}`,
-        alarmTrigger,
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${(ev.title || 'event').replace(/[^a-zA-Z0-9가-힣_-]/g, '_')}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+      const e = (s) => String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+      const trig = ev.reminderEnabled && ev.reminderTimeMs > 0 ? `TRIGGER;VALUE=DATE-TIME:${f(ev.reminderTimeMs)}` : 'TRIGGER:-PT60M';
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WhatsKR//KO','BEGIN:VEVENT',`UID:${ev.syncKey||Date.now()}@whatskr`,`DTSTAMP:${f(Date.now())}`,`DTSTART:${f(ev.eventTimeMs)}`,`DTEND:${f(ev.eventTimeMs+3600000)}`,`SUMMARY:${e(ev.title)}`,`DESCRIPTION:${e(ev.notes)}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${e(ev.title)}`,trig,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'event.ics'; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('🍎 아이폰 캘린더 파일(.ics)을 열었습니다! 추가를 누르면 알림이 등록됩니다.');
+      showToast('🍎 아이폰 캘린더 알림(.ics)을 열었습니다!');
     }
 
-    // ---------- Sample Spanish Flyer Canvas Generator ----------
-    function generateSampleFlyerDataUrl() {
-      const c = document.createElement('canvas');
-      c.width = 720; c.height = 880;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#FFFDF7'; ctx.fillRect(0, 0, 720, 880);
-      ctx.fillStyle = '#0D7C66'; ctx.fillRect(0, 0, 720, 175);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 42px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('AVISO IMPORTANTE', 360, 82);
-      ctx.fillStyle = '#D8F3EC'; ctx.font = '26px sans-serif';
-      ctx.fillText('Primaria 3°B · Paseo al Museo Papalote', 360, 132);
-      ctx.textAlign = 'left';
-      const rows = [
-        ['FECHA Y HORA:', 'Viernes 18 de diciembre · 8:00 AM'],
-        ['SALIDA DEL CAMIÓN:', '8:15 AM en punto'],
-        ['REGRESO:', '2:00 PM en la puerta principal'],
-        ['CUOTA:', '$150 MXN (efectivo o transferencia)'],
-        ['UNIFORME:', 'Uniforme deportivo y gorra'],
-        ['LLEVAR:', 'Lunch ligero, agua y permiso firmado']
-      ];
-      let y = 250;
-      for (const [k, v] of rows) {
-        ctx.fillStyle = '#075E54'; ctx.font = 'bold 26px sans-serif'; ctx.fillText(k, 56, y);
-        ctx.fillStyle = '#1F2937'; ctx.font = '24px sans-serif'; ctx.fillText(v, 56, y + 34);
-        y += 84;
-      }
-      ctx.fillStyle = '#B45309'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('* Confirmar asistencia por WhatsApp antes del jueves *', 360, 800);
-      return c.toDataURL('image/jpeg', 0.85);
-    }
-
-    // ---------- Modals ----------
     function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
-
     function openPasteDialog() {
-      const roomDefault = ui.activeRoomId || store.rooms[0]?.roomId || '새 스페인어 단톡방';
-      document.getElementById('modalRoot').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-          <div class="modal-sheet">
-            <div class="row-between">
-              <strong style="font-size:16px">📥 스페인어 대화 붙여넣기 / 번역</strong>
-              <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-            </div>
-            <p class="muted" style="margin:0">아이폰 와츠앱에서 복사한 스페인어 메시지나 [대화 내보내기] 텍스트를 붙여넣으면 바로 한국어로 번역해 저장합니다.</p>
-            <input id="pasteRoom" class="input" value="${esc(roomDefault)}" placeholder="채팅방 이름" />
-            <input id="pasteSender" class="input" value="와츠앱 멤버" placeholder="보낸 사람" />
-            <textarea id="pasteText" class="textarea" rows="4" placeholder="스페인어 대화를 여기에 붙여넣으세요..."></textarea>
-            <button class="btn btn-primary btn-block" onclick="submitPastedMessage()">✨ 번역해서 채팅방에 추가</button>
-          </div>
-        </div>
-      `;
+      const r = ui.activeRoomId || store.rooms[0]?.roomId || '와츠앱 단톡방';
+      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>📥 스페인어 대화 붙여넣기</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><input id="pasteRoom" class="input" value="${esc(r)}" /><input id="pasteSender" class="input" value="와츠앱 멤버" /><textarea id="pasteText" class="textarea" rows="4" placeholder="스페인어 메시지를 붙여넣으세요..."></textarea><button class="btn btn-primary btn-block" onclick="submitPasted()">✨ 번역해서 추가</button></div></div>`;
     }
-
-    async function submitPastedMessage() {
-      const roomId = document.getElementById('pasteRoom').value.trim() || '와츠앱 단톡방';
-      const sender = document.getElementById('pasteSender').value.trim() || '멤버';
-      const rawText = document.getElementById('pasteText').value.trim();
-      if (!rawText) return showToast('번역할 스페인어 내용을 입력해 주세요.');
-      closeModal();
-
-      if (!store.rooms.find((r) => r.roomId === roomId)) {
-        store.rooms.unshift({ roomId, lastTimestampMs: Date.now(), lastPreview: rawText });
-      }
-      const msg = {
-        id: 'm_' + Date.now(), roomId, sender, rawText,
-        translatedText: '⏳ Claude가 번역 중입니다...', nuances: [], urgency: 'normal',
-        mediaType: 'TEXT', imageDataUrl: null, timestampMs: Date.now()
-      };
-      store.messages.push(msg);
-      ui.activeRoomId = roomId;
-      persist(); render();
-
-      try {
-        const res = await aiTranslateMessage(roomId, sender, rawText);
-        msg.translatedText = res.ko_text || rawText;
-        msg.nuances = res.nuances || [];
-        msg.urgency = res.urgency || 'normal';
-        const rm = store.rooms.find((r) => r.roomId === roomId);
-        if (rm) { rm.lastTimestampMs = msg.timestampMs; rm.lastPreview = msg.translatedText; }
-        persist(); render();
-      } catch (e) {
-        msg.translatedText = `⚠️ 번역 실패: ${e.message}`;
-        persist(); render();
-      }
+    async function submitPasted() {
+      const roomId = document.getElementById('pasteRoom').value.trim() || '단톡방', sender = document.getElementById('pasteSender').value.trim() || '멤버', rawText = document.getElementById('pasteText').value.trim();
+      if (!rawText) return; closeModal();
+      if (!store.rooms.find(r => r.roomId === roomId)) store.rooms.unshift({ roomId, lastTimestampMs: Date.now(), lastPreview: rawText });
+      const msg = { id: 'm_' + Date.now(), roomId, sender, rawText, translatedText: '⏳ 번역 중...', nuances: [], urgency: 'normal', mediaType: 'TEXT', imageDataUrl: null, timestampMs: Date.now() };
+      store.messages.push(msg); ui.activeRoomId = roomId; persist(); render();
+      try { const res = await aiTranslateMessage(roomId, sender, rawText); msg.translatedText = res.ko_text || rawText; msg.nuances = res.nuances || []; msg.urgency = res.urgency || 'normal'; persist(); render(); }
+      catch (e) { msg.translatedText = '⚠️ ' + e.message; persist(); render(); }
     }
-
-    function openImageFetchModal(msgId) {
-      document.getElementById('modalRoot').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-          <div class="modal-sheet">
-            <div class="row-between">
-              <strong style="font-size:16px">🖼️ 와츠앱 사진 가져오기</strong>
-              <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-            </div>
-            <p class="muted" style="margin:0">아이폰 사진 보관함(와츠앱에서 저장된 공지 이미지·스크린샷)을 선택하면 바로 클릭해 번역할 수 있어요.</p>
-            <button class="btn btn-primary btn-block" onclick="pickImageForMessage('${msgId}')">📂 아이폰 사진 보관함에서 선택</button>
-            <button class="btn btn-outline btn-block" onclick="attachSampleImage('${msgId}')">🧪 테스트용 스페인어 공지 포스터 넣기</button>
-          </div>
-        </div>
-      `;
-    }
-
     function pickImageForMessage(msgId) {
-      closeModal();
-      const input = document.getElementById('imageFileInput');
-      input.value = '';
-      input.onchange = () => {
-        const file = input.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const msg = store.messages.find((m) => m.id === msgId);
-          if (msg) {
-            msg.imageDataUrl = reader.result;
-            persist(); render();
-            showToast('사진을 가져왔습니다! 이미지를 누르면 한국어로 번역됩니다.');
-          }
-        };
-        reader.readAsDataURL(file);
-      };
+      const input = document.getElementById('imageFileInput'); input.value = '';
+      input.onchange = () => { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const m = store.messages.find(x => x.id === msgId); if (m) { m.imageDataUrl = r.result; persist(); render(); showToast('사진을 가져왔습니다! 클릭하면 번역됩니다.'); } }; r.readAsDataURL(f); };
       input.click();
     }
-
-    function attachSampleImage(msgId) {
-      closeModal();
-      const msg = store.messages.find((m) => m.id === msgId);
-      if (msg) {
-        msg.imageDataUrl = generateSampleFlyerDataUrl();
-        persist(); render();
-        showToast('샘플 공지 포스터를 넣었습니다! 이미지를 클릭해 번역해 보세요.');
-      }
-    }
-
     async function openImageTranslateModal(msgId) {
-      const msg = store.messages.find((m) => m.id === msgId);
-      if (!msg || !msg.imageDataUrl) return openImageFetchModal(msgId);
-
-      document.getElementById('modalRoot').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-          <div class="modal-sheet">
-            <strong style="font-size:16px">📸 이미지 한국어 번역 중...</strong>
-            <img src="${msg.imageDataUrl}" class="chat-photo" style="border-radius:10px" />
-            <p class="muted">Claude가 사진 속 스페인어 안내문을 읽고 있습니다...</p>
-          </div>
-        </div>
-      `;
-
+      const m = store.messages.find(x => x.id === msgId); if (!m || !m.imageDataUrl) return pickImageForMessage(msgId);
+      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal-sheet"><strong>📸 이미지 번역 중...</strong><img src="${m.imageDataUrl}" class="chat-photo" /></div></div>`;
       try {
-        const r = await aiTranslateImage(msg.imageDataUrl);
-        msg.translatedText = `📸 ${r.title}\n` + (r.key_points || []).map((p) => `• ${p}`).join('\n');
-        persist(); render();
-        document.getElementById('modalRoot').innerHTML = `
-          <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-            <div class="modal-sheet">
-              <div class="row-between">
-                <strong style="font-size:16px">📸 ${esc(r.title)}</strong>
-                <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-              </div>
-              <img src="${msg.imageDataUrl}" class="chat-photo" style="border-radius:10px; max-height:180px; object-fit:contain; background:#f5f7f6" />
-              ${(r.key_points || []).length ? `
-                <div class="card soft">
-                  <strong style="color:var(--teal-dark)">핵심 정리</strong>
-                  ${r.key_points.map((p) => `<div style="margin-top:4px">• ${esc(p)}</div>`).join('')}
-                </div>
-              ` : ''}
-              <div style="white-space:pre-wrap; font-size:14px">${esc(r.full_translation)}</div>
-              <div class="row">
-                <button class="btn btn-outline" style="flex:1" onclick="openImageFetchModal('${msgId}')">다른 사진 선택</button>
-                <button class="btn btn-primary" style="flex:1" onclick="closeModal()">확인</button>
-              </div>
-            </div>
-          </div>
-        `;
-      } catch (e) {
-        document.getElementById('modalRoot').innerHTML = `
-          <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-            <div class="modal-sheet">
-              <strong>⚠️ 이미지 번역 실패</strong>
-              <p class="muted">${esc(e.message)}</p>
-              <button class="btn btn-primary btn-block" onclick="closeModal()">닫기</button>
-            </div>
-          </div>
-        `;
-      }
+        const r = await aiTranslateImage(m.imageDataUrl);
+        m.translatedText = `📸 ${r.title}\n` + (r.key_points || []).map(p => '• ' + p).join('\n'); persist(); render();
+        document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>📸 ${esc(r.title)}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><img src="${m.imageDataUrl}" class="chat-photo" style="object-fit:contain;max-height:180px" /><div class="card soft">${(r.key_points||[]).map(p=>`<div>• ${esc(p)}</div>`).join('')}</div><div style="white-space:pre-wrap">${esc(r.full_translation)}</div><button class="btn btn-primary btn-block" onclick="closeModal()">확인</button></div></div>`;
+      } catch (e) { closeModal(); showToast('번역 실패: ' + e.message); }
     }
-
     function openSummaryModal(roomId) {
-      const now = Date.now();
-      const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
-      let startMs = startOfToday.getTime();
-      let endMs = now + 60000;
-
-      function renderRangePicker() {
-        const roomMsgs = store.messages.filter((m) => m.roomId === roomId);
-        const filtered = roomMsgs.filter((m) => m.timestampMs >= startMs && m.timestampMs <= endMs);
-        document.getElementById('modalRoot').innerHTML = `
-          <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-            <div class="modal-sheet">
-              <div class="row-between">
-                <strong style="font-size:17px; color:var(--teal-dark)">✨ 단톡방 핵심 요약</strong>
-                <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-              </div>
-              <p class="muted" style="margin:0">요약할 날짜와 시간 구간을 설정해 주세요.</p>
-              <div class="row wrap">
-                <button class="chip" onclick="window._setSumRange('today')">오늘</button>
-                <button class="chip" onclick="window._setSumRange('6h')">최근 6시간</button>
-                <button class="chip" onclick="window._setSumRange('24h')">최근 24시간</button>
-                <button class="chip" onclick="window._setSumRange('all')">전체 대화</button>
-              </div>
-              <div>
-                <div class="muted" style="margin-bottom:4px">시작 날짜 · 시간</div>
-                <input id="sumStart" type="datetime-local" class="input" value="${toDatetimeLocalValue(startMs)}" onchange="window._onSumInput()" />
-              </div>
-              <div>
-                <div class="muted" style="margin-bottom:4px">종료 날짜 · 시간</div>
-                <input id="sumEnd" type="datetime-local" class="input" value="${toDatetimeLocalValue(endMs)}" onchange="window._onSumInput()" />
-              </div>
-              <div class="card ${filtered.length ? 'soft' : 'urgent'}">
-                <strong>${filtered.length ? `선택 구간의 대화: ${filtered.length}건` : '선택한 구간에 대화가 없습니다 (0건)'}</strong>
-                <div class="muted">${fmtDateTime(startMs)} ~ ${fmtDateTime(endMs)}</div>
-              </div>
-              <button class="btn btn-primary btn-block" ${filtered.length ? '' : 'disabled'} onclick="window._runSummary()">
-                ✨ 선택한 구간 요약하기 (${filtered.length}건)
-              </button>
-            </div>
-          </div>
-        `;
+      const now = Date.now(), t = new Date(); t.setHours(0,0,0,0); let startMs = t.getTime(), endMs = now + 60000;
+      function draw() {
+        const filtered = store.messages.filter(m => m.roomId === roomId && m.timestampMs >= startMs && m.timestampMs <= endMs);
+        document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong style="color:var(--teal-dark)">✨ 단톡방 핵심 요약</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="row wrap"><button class="chip" onclick="window._sr('today')">오늘</button><button class="chip" onclick="window._sr('24h')">최근 24시간</button><button class="chip" onclick="window._sr('all')">전체</button></div><input id="sumS" type="datetime-local" class="input" value="${toDatetimeLocalValue(startMs)}" onchange="window._si()" /><input id="sumE" type="datetime-local" class="input" value="${toDatetimeLocalValue(endMs)}" onchange="window._si()" /><button class="btn btn-primary btn-block" ${filtered.length?'':'disabled'} onclick="window._sgo()">✨ 선택한 구간 요약하기 (${filtered.length}건)</button></div></div>`;
       }
-
-      window._setSumRange = (preset) => {
-        const n = Date.now();
-        endMs = n + 60000;
-        if (preset === 'today') { const t = new Date(); t.setHours(0,0,0,0); startMs = t.getTime(); }
-        else if (preset === '6h') startMs = n - 6 * 3600000;
-        else if (preset === '24h') startMs = n - 24 * 3600000;
-        else startMs = Math.min(...store.messages.filter((m) => m.roomId === roomId).map((m) => m.timestampMs), n - 86400000) - 60000;
-        renderRangePicker();
-      };
-      window._onSumInput = () => {
-        const s = new Date(document.getElementById('sumStart').value).getTime();
-        const e = new Date(document.getElementById('sumEnd').value).getTime();
-        if (!isNaN(s)) startMs = s;
-        if (!isNaN(e)) endMs = e;
-        renderRangePicker();
-      };
-      window._runSummary = async () => {
-        const filtered = store.messages.filter((m) => m.roomId === roomId && m.timestampMs >= startMs && m.timestampMs <= endMs);
-        const rangeLabel = `${fmtDateTime(startMs)} ~ ${fmtDateTime(endMs)}`;
-        document.getElementById('modalRoot').innerHTML = `
-          <div class="modal-backdrop"><div class="modal-sheet">
-            <strong>✨ 선택한 구간(${filtered.length}건) 분석 중...</strong>
-            <p class="muted">1) 무슨 일인지 2) 대화 흐름 3) 내가 할 일과 일정을 정리하고 있습니다.</p>
-          </div></div>
-        `;
+      window._sr = (p) => { const n = Date.now(); endMs = n + 60000; if (p==='today'){const d=new Date();d.setHours(0,0,0,0);startMs=d.getTime();} else if (p==='24h') startMs=n-86400000; else startMs=0; draw(); };
+      window._si = () => { startMs = new Date(document.getElementById('sumS').value).getTime() || startMs; endMs = new Date(document.getElementById('sumE').value).getTime() || endMs; draw(); };
+      window._sgo = async () => {
+        const filtered = store.messages.filter(m => m.roomId === roomId && m.timestampMs >= startMs && m.timestampMs <= endMs);
+        const rl = `${fmtDateTime(startMs)} ~ ${fmtDateTime(endMs)}`;
+        document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal-sheet"><strong>✨ 분석 중...</strong></div></div>`;
         try {
-          const s = await aiSummarizeRange(roomId, filtered, rangeLabel);
-          window._lastSummaryText = [
-            `📌 [${roomId}] 핵심 요약`,
-            `🗓 구간: ${rangeLabel}`,
-            '',
-            '1️⃣ 지금 무슨 일이 일어나고 있나요?',
-            s.whats_happening,
-            '',
-            '2️⃣ 사람들이 무슨 이야기를 나누고 있나요?',
-            s.discussion_summary,
-            '',
-            '3️⃣ 내가 무엇을 해야 하나요?',
-            s.action_summary,
-            ...(s.checklist || []).map((c) => `☑️ ${c}`)
-          ].join('\n');
-          window._lastExtracted = s.extracted_events || [];
-
-          document.getElementById('modalRoot').innerHTML = `
-            <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-              <div class="modal-sheet">
-                <div class="row-between">
-                  <strong style="font-size:16px; color:var(--teal-dark)">✨ ${esc(s.title)}</strong>
-                  <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-                </div>
-                <span class="badge badge-teal">🗓 ${esc(rangeLabel)} (${filtered.length}건)</span>
-                <div class="card"><strong style="color:var(--teal-dark)">1️⃣ 지금 무슨 일이 일어나고 있나요?</strong><div style="margin-top:4px">${esc(s.whats_happening)}</div></div>
-                <div class="card"><strong style="color:var(--teal-dark)">2️⃣ 사람들이 무슨 이야기를 나누고 있나요?</strong><div style="margin-top:4px">${esc(s.discussion_summary)}</div></div>
-                <div class="card soft"><strong style="color:var(--teal-dark)">3️⃣ 내가 무엇을 해야 하나요?</strong><div style="margin-top:4px">${esc(s.action_summary)}</div>
-                  ${(s.checklist || []).map((c) => `<label style="display:flex;gap:6px;margin-top:6px"><input type="checkbox"/><span>${esc(c)}</span></label>`).join('')}
-                </div>
-                ${(s.extracted_events || []).length ? `
-                  <div class="card urgent">
-                    <strong style="color:var(--urgent-text)">📅 대화에서 찾은 일정 (부부 달력에 바로 저장)</strong>
-                    ${s.extracted_events.map((ev, i) => `
-                      <div class="row-between" style="background:#fff; padding:9px; border-radius:10px; margin-top:6px">
-                        <div>
-                          <div style="font-weight:700">${esc(ev.title)}</div>
-                          <div class="muted">${esc(ev.date)} ${esc(ev.time || '09:00')}</div>
-                        </div>
-                        <button class="btn btn-primary btn-sm" onclick="openEventEditorFromExtracted(${i}, '${esc(roomId)}')">+ 달력 저장</button>
-                      </div>
-                    `).join('')}
-                  </div>
-                ` : ''}
-                <div class="row">
-                  <button class="btn btn-outline" style="flex:1" onclick="copyText(window._lastSummaryText, '요약 내용이 복사되었습니다!')">📋 요약 복사</button>
-                  <button class="btn btn-dark" style="flex:1" onclick="shareSummaryText(window._lastSummaryText, '${esc(roomId)}')">📤 카톡·와츠앱 공유</button>
-                </div>
-              </div>
-            </div>
-          `;
-        } catch (e) {
-          showToast('요약 실패: ' + e.message);
-          renderRangePicker();
-        }
+          const s = await aiSummarizeRange(roomId, filtered, rl);
+          window._lst = `📌 [${roomId}] 요약\n1️⃣ ${s.whats_happening}\n2️⃣ ${s.discussion_summary}\n3️⃣ ${s.action_summary}`;
+          window._lex = s.extracted_events || [];
+          document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>✨ ${esc(s.title)}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><div class="card"><strong>1️⃣ 무슨 일인가요?</strong><div>${esc(s.whats_happening)}</div></div><div class="card"><strong>2️⃣ 대화 흐름</strong><div>${esc(s.discussion_summary)}</div></div><div class="card soft"><strong>3️⃣ 내가 할 일</strong><div>${esc(s.action_summary)}</div></div>${(s.extracted_events||[]).map((ev,i)=>`<div class="card urgent row-between"><div><strong>📅 ${esc(ev.title)}</strong><div class="muted">${esc(ev.date)} ${esc(ev.time||'09:00')}</div></div><button class="btn btn-primary btn-sm" onclick="openEvFromExt(${i},'${esc(roomId)}')">+ 달력저장</button></div>`).join('')}<div class="row"><button class="btn btn-outline" style="flex:1" onclick="copyText(window._lst,'요약 복사됨!')">📋 복사</button><button class="btn btn-dark" style="flex:1" onclick="shareTxt(window._lst)">📤 카톡·와츠앱 공유</button></div></div></div>`;
+        } catch (e) { closeModal(); showToast('요약 실패: ' + e.message); }
       };
-
-      renderRangePicker();
+      draw();
     }
-
-    function openEventEditorFromExtracted(idx, roomId) {
-      const ext = (window._lastExtracted || [])[idx];
-      if (!ext) return;
-      const parsedMs = new Date(`${ext.date}T${ext.time || '09:00'}`).getTime();
-      const eventMs = isNaN(parsedMs) ? defaultTomorrowMs(9, 0) : parsedMs;
-      openEventEditor({
-        syncKey: '',
-        title: ext.title,
-        eventTimeMs: eventMs,
-        notes: ext.note || '',
-        sourceRoom: roomId,
-        reminderEnabled: true,
-        reminderTimeMs: eventMs - 3600000
-      });
-    }
-
+    async function shareTxt(t) { if (navigator.share) { try { await navigator.share({ text: t }); return; } catch {} } copyText(t, '요약이 복사되었습니다!'); }
+    function openEvFromExt(i, r) { const x = (window._lex||[])[i]; if (!x) return; const ms = new Date(`${x.date}T${x.time||'09:00'}`).getTime() || defaultTomorrowMs(9,0); openEventEditor({ syncKey:'', title:x.title, eventTimeMs:ms, notes:x.note||'', sourceRoom:r, reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
     function openEventEditor(ev) {
-      const isEdit = !!ev.syncKey && store.events.some((e) => e.syncKey === ev.syncKey);
-      const eventTimeVal = toDatetimeLocalValue(ev.eventTimeMs || defaultTomorrowMs(9, 0));
-      const remTimeVal = toDatetimeLocalValue(ev.reminderTimeMs || ((ev.eventTimeMs || defaultTomorrowMs(9, 0)) - 3600000));
-      window._editingEvent = { ...ev };
-
-      document.getElementById('modalRoot').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-          <div class="modal-sheet">
-            <div class="row-between">
-              <strong style="font-size:17px">📅 ${isEdit ? '일정 수정 / 메모 추가' : '부부 공유 달력에 일정 등록'}</strong>
-              <button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button>
-            </div>
-            <input id="evTitle" class="input" value="${esc(ev.title || '')}" placeholder="일정 제목 (예: 3학년 박물관 견학)" />
-            <div>
-              <div class="muted" style="margin-bottom:4px">일정 날짜 · 시간</div>
-              <input id="evTime" type="datetime-local" class="input" value="${eventTimeVal}" />
-            </div>
-            <textarea id="evNotes" class="textarea" rows="3" placeholder="준비물, 회비, 장소 등 추가로 기억할 메모...">${esc(ev.notes || '')}</textarea>
-            <label class="switch-row">
-              <span><strong>🔔 알림 시간 설정</strong><div class="muted">원하는 날짜·시간 지정 후 아이폰 캘린더 알림 등록</div></span>
-              <input id="evRemEnabled" type="checkbox" ${ev.reminderEnabled !== false ? 'checked' : ''} />
-            </label>
-            <input id="evRemTime" type="datetime-local" class="input" value="${remTimeVal}" />
-            <div class="row">
-              ${isEdit ? `<button class="btn btn-danger" onclick="deleteEditingEvent('${ev.syncKey}')">삭제</button>` : ''}
-              <button class="btn btn-outline" style="flex:1" onclick="saveAndExportIcs()">🍎 저장+아이폰알림(.ics)</button>
-              <button class="btn btn-primary" style="flex:1" onclick="saveEditingEvent(false)">저장하기</button>
-            </div>
-          </div>
-        </div>
-      `;
+      window._eev = { ...ev }; const isEdit = !!ev.syncKey && store.events.some(e => e.syncKey === ev.syncKey);
+      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal-sheet"><div class="row-between"><strong>📅 ${isEdit?'일정 수정':'일정 등록'}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">닫기</button></div><input id="evT" class="input" value="${esc(ev.title||'')}" placeholder="일정 제목" /><input id="evD" type="datetime-local" class="input" value="${toDatetimeLocalValue(ev.eventTimeMs||defaultTomorrowMs(9,0))}" /><textarea id="evN" class="textarea" rows="3" placeholder="준비물/메모">${esc(ev.notes||'')}</textarea><label class="switch-row"><strong>🔔 알림 시간</strong><input id="evRO" type="checkbox" ${ev.reminderEnabled!==false?'checked':''}/></label><input id="evRT" type="datetime-local" class="input" value="${toDatetimeLocalValue(ev.reminderTimeMs||((ev.eventTimeMs||defaultTomorrowMs(9,0))-3600000))}" /><div class="row">${isEdit?`<button class="btn btn-danger" onclick="delEv('${ev.syncKey}')">삭제</button>`:''}<button class="btn btn-outline" style="flex:1" onclick="saveEv(true)">🍎 저장+알림(.ics)</button><button class="btn btn-primary" style="flex:1" onclick="saveEv(false)">저장</button></div></div></div>`;
     }
-
-    async function saveEditingEvent(alsoDownloadIcs) {
-      const title = document.getElementById('evTitle').value.trim();
-      if (!title) return showToast('일정 제목을 입력해 주세요.');
-      const evMs = new Date(document.getElementById('evTime').value).getTime() || Date.now();
-      const notes = document.getElementById('evNotes').value.trim();
-      const remOn = document.getElementById('evRemEnabled').checked;
-      const remMs = new Date(document.getElementById('evRemTime').value).getTime() || (evMs - 3600000);
-      const now = Date.now();
-
-      const existingKey = window._editingEvent?.syncKey;
-      const key = existingKey || `evt_${now}_${Math.floor(Math.random()*9000+1000)}`;
-      const record = {
-        syncKey: key,
-        title,
-        eventTimeMs: evMs,
-        notes,
-        sourceRoom: window._editingEvent?.sourceRoom || '',
-        reminderEnabled: remOn,
-        reminderTimeMs: remOn ? remMs : 0,
-        createdAtMs: window._editingEvent?.createdAtMs || now,
-        updatedAtMs: now
-      };
-
-      const idx = store.events.findIndex((e) => e.syncKey === key);
-      if (idx >= 0) store.events[idx] = record;
-      else store.events.push(record);
-      store.events.sort((a, b) => a.eventTimeMs - b.eventTimeMs);
-      ui.selectedDayKey = toDayKey(evMs);
-      persist();
-      closeModal();
-      render();
-
-      if (alsoDownloadIcs) downloadIcsForEvent(record);
-      else showToast(isSyncReady() ? '📅 저장 및 부부 달력 동기화 완료!' : '📅 달력에 저장되었습니다!');
-
-      if (isSyncReady()) {
-        pushEventToCloud(record, false).catch(() => {});
-      }
+    async function saveEv(ics) {
+      const title = document.getElementById('evT').value.trim(); if (!title) return showToast('제목을 입력해 주세요.');
+      const evMs = new Date(document.getElementById('evD').value).getTime() || Date.now(), remOn = document.getElementById('evRO').checked, remMs = new Date(document.getElementById('evRT').value).getTime() || (evMs - 3600000), now = Date.now();
+      const key = window._eev?.syncKey || `evt_${now}_${Math.floor(Math.random()*9000+1000)}`;
+      const rec = { syncKey: key, title, eventTimeMs: evMs, notes: document.getElementById('evN').value.trim(), sourceRoom: window._eev?.sourceRoom || '', reminderEnabled: remOn, reminderTimeMs: remOn ? remMs : 0, createdAtMs: window._eev?.createdAtMs || now, updatedAtMs: now };
+      const idx = store.events.findIndex(e => e.syncKey === key); if (idx >= 0) store.events[idx] = rec; else store.events.push(rec);
+      store.events.sort((a,b) => a.eventTimeMs - b.eventTimeMs); ui.selectedDayKey = toDayKey(evMs); persist(); closeModal(); render();
+      if (ics) downloadIcsForEvent(rec); else showToast(isSyncReady() ? '📅 저장 및 부부 달력 동기화 완료!' : '📅 저장되었습니다!');
+      if (isSyncReady()) pushEventToCloud(rec, false).catch(() => {});
     }
+    async function delEv(k) { const t = store.events.find(e => e.syncKey === k); store.events = store.events.filter(e => e.syncKey !== k); persist(); closeModal(); render(); showToast('삭제되었습니다.'); if (t && isSyncReady()) pushEventToCloud(t, true).catch(() => {}); }
 
-    function saveAndExportIcs() { saveEditingEvent(true); }
-
-    async function deleteEditingEvent(syncKey) {
-      const target = store.events.find((e) => e.syncKey === syncKey);
-      store.events = store.events.filter((e) => e.syncKey !== syncKey);
-      persist(); closeModal(); render();
-      showToast('일정이 삭제되었습니다.');
-      if (target && isSyncReady()) pushEventToCloud(target, true).catch(() => {});
-    }
-
-    function copyText(text, msg = '복사되었습니다!') {
-      navigator.clipboard?.writeText(text).catch(() => {});
-      showToast(msg);
-    }
-
-    async function shareSummaryText(text, roomId) {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: `[${roomId}] 핵심 요약`, text });
-          return;
-        } catch {}
-      }
-      copyText(text, '요약이 복사되었습니다! 카톡이나 와츠앱에 붙여넣기 하세요.');
-    }
-
-    // ---------- Simulate message ----------
-    async function triggerSimMessage(roomId) {
-      const targetRoom = roomId || store.rooms[0]?.roomId || '3°B Primaria (3학년 학부모방)';
-      const samples = [
-        { sender: 'Maestra Lupita (담임)', rawText: '📷 Foto · Les comparto el aviso oficial del paseo', mediaType: 'IMAGE' },
-        { sender: 'Maestra Lupita (담임)', rawText: 'Claro q sí! Si alguien quiere pagar en efectivo mañana temprano, sin problema 👍', mediaType: 'TEXT' }
-      ];
-      const pick = samples[ui.simCount++ % samples.length];
-      const msg = {
-        id: 'sim_' + Date.now(), roomId: targetRoom, sender: pick.sender, rawText: pick.rawText,
-        translatedText: pick.mediaType === 'IMAGE'
-          ? '🖼️ 와츠앱에 공지 사진이 올라왔습니다. 눌러서 이미지를 가져온 뒤 클릭해 번역하세요.'
-          : '⏳ 번역 중...',
-        nuances: [], urgency: 'important', mediaType: pick.mediaType, imageDataUrl: null, timestampMs: Date.now()
-      };
-      store.messages.push(msg);
-      persist(); render();
-      if (pick.mediaType === 'TEXT') {
-        const res = await aiTranslateMessage(targetRoom, pick.sender, pick.rawText);
-        msg.translatedText = res.ko_text;
-        msg.nuances = res.nuances || [];
-        persist(); render();
-      }
-      showToast('📩 테스트 메시지가 도착했습니다!');
-    }
-
-    // ---------- Render Screens ----------
     function renderChats() {
-      if (!ui.activeRoomId) {
-        return `
-          <div class="topbar">
-            <div>
-              <div class="topbar-title">와츠번역 · iPhone</div>
-              <div class="topbar-sub">${isLiveApi() ? 'Claude 실시간 번역 활성화' : '데모 모드 · 홈 화면에 추가 가능'}</div>
-            </div>
-            <div class="topbar-actions">
-              <button class="topbar-btn white" onclick="openPasteDialog()">+ 붙여넣기</button>
-              <button class="topbar-btn" onclick="triggerSimMessage()">🧪 테스트</button>
-            </div>
-          </div>
-          <div class="content">
-            ${store.settings.demoMode ? `
-              <div class="card soft row-between" style="cursor:pointer" onclick="ui.tab='settings'; render()">
-                <div><strong style="color:var(--teal-dark)">현재 데모 모드입니다</strong><div class="muted">설정에서 Claude API 키와 부부 달력을 연결해 보세요.</div></div>
-                <strong style="color:var(--teal-dark)">설정 →</strong>
-              </div>
-            ` : ''}
-            ${store.rooms.map((r) => `
-              <div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()">
-                <div style="width:42px;height:42px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0">${esc(r.roomId.slice(0,1))}</div>
-                <div style="flex:1;min-width:0">
-                  <div class="row-between">
-                    <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.roomId)}</strong>
-                    <span class="muted">${fmtTime(r.lastTimestampMs)}</span>
-                  </div>
-                  <div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px">${esc(r.lastPreview)}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      const roomId = ui.activeRoomId;
-      const msgs = store.messages.filter((m) => m.roomId === roomId);
-      return `
-        <div class="topbar">
-          <div class="row" style="min-width:0">
-            <button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button>
-            <div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div>
-          </div>
-          <button class="topbar-btn white" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button>
-        </div>
-        <div class="row-between" style="background:#fff; padding:8px 12px; border-bottom:1px solid var(--border); flex-shrink:0">
-          <div class="row">
-            <button class="chip ${store.settings.showOriginal ? 'active' : ''}" onclick="store.settings.showOriginal=true; persist(); render()">원문+한국어</button>
-            <button class="chip ${!store.settings.showOriginal ? 'active' : ''}" onclick="store.settings.showOriginal=false; persist(); render()">한국어만</button>
-          </div>
-          <div class="row">
-            <button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 붙여넣기</button>
-            <button class="btn btn-outline btn-sm" onclick="triggerSimMessage('${esc(roomId)}')">+ 테스트</button>
-          </div>
-        </div>
-        <div class="content ${store.settings.largeFont ? 'large-font' : ''}">
-          ${msgs.map((m) => `
-            <div>
-              <div class="row-between" style="padding:0 4px 4px">
-                <div class="row" style="gap:5px">
-                  <strong style="font-size:12px">${esc(m.sender)}</strong>
-                  ${m.mediaType === 'IMAGE' ? '<span class="badge badge-teal">🖼️ 사진</span>' : ''}
-                  ${m.urgency === 'important' ? '<span class="badge badge-urgent">중요</span>' : ''}
-                </div>
-                <span class="muted" style="font-size:11px">${fmtDateTime(m.timestampMs)}</span>
-              </div>
-              <div class="msg-bubble ${m.mediaType === 'IMAGE' ? 'image' : (m.urgency === 'important' ? 'important' : '')}">
-                ${m.mediaType === 'IMAGE' ? (m.imageDataUrl ? `
-                  <div style="cursor:pointer" onclick="openImageTranslateModal('${m.id}')">
-                    <img src="${m.imageDataUrl}" class="chat-photo" />
-                    <div class="row-between" style="background:var(--teal-dark); color:#fff; padding:8px 12px; font-size:12px; font-weight:700">
-                      <span>✨ 이미지를 누르면 한국어로 번역합니다</span>
-                      <span style="color:#A7F3D0">번역하기 →</span>
-                    </div>
-                  </div>
-                ` : `
-                  <div class="card soft" style="margin:10px; cursor:pointer" onclick="openImageFetchModal('${m.id}')">
-                    <strong style="color:var(--teal-dark)">🖼️ 사진/이미지 파일이 올라왔어요</strong>
-                    <div style="font-size:12px; margin-top:3px">여기를 눌러 사진 가져오기 →</div>
-                  </div>
-                `) : ''}
-                <div class="msg-ko">${esc(m.translatedText || m.rawText)}</div>
-                ${store.settings.showOriginal && m.rawText !== m.translatedText ? `<div class="msg-es">ES  ${esc(m.rawText)}</div>` : ''}
-                ${store.settings.showOriginal && (m.nuances || []).length ? `
-                  <div class="msg-nuances">${m.nuances.map((n) => `<span class="badge badge-teal">${esc(n.es)} = ${esc(n.ko)}</span>`).join('')}</div>
-                ` : ''}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-        <div style="background:#fff; border-top:1px solid var(--border); padding:9px 12px calc(9px + var(--safe-bottom)); flex-shrink:0">
-          <button class="btn btn-outline btn-block" style="justify-content:space-between" onclick="ui.activeRoomId=null; ui.tab='reply'; render()">
-            <span class="muted">한국어로 답장 쓰기 (스페인어 자동 변환)...</span>
-            <strong style="color:var(--teal-dark)">✍️ 작성</strong>
-          </button>
-        </div>
-      `;
+      if (!ui.activeRoomId) return `<div class="topbar"><div><div class="topbar-title">와츠번역 · iPhone</div><div class="topbar-sub">${isLiveApi()?'Claude 연결됨':'데모 모드'}</div></div><div class="topbar-actions"><button class="topbar-btn white" onclick="openPasteDialog()">+ 붙여넣기</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:700">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
+      return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn white" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 붙여넣기</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div style="background:var(--teal-dark);color:#fff;padding:7px 12px;font-size:12px;font-weight:700">✨ 클릭해서 이미지 한국어 번역</div></div>`:`<div class="card soft" style="margin:10px;cursor:pointer" onclick="pickImageForMessage('${m.id}')"><strong>🖼️ 사진 올리기 (눌러서 선택) →</strong></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
-
     function renderCalendar() {
-      const eventDays = new Set(store.events.map((e) => toDayKey(e.eventTimeMs)));
-      const firstDow = new Date(ui.calYear, ui.calMonth, 1).getDay();
-      const daysInMonth = new Date(ui.calYear, ui.calMonth + 1, 0).getDate();
-      const todayKey = toDayKey(Date.now());
-      const cells = [];
-      for (let i = 0; i < firstDow; i++) cells.push(null);
-      for (let d = 1; d <= daysInMonth; d++) cells.push(d);
-
-      const shown = ui.showAllEvents
-        ? store.events
-        : store.events.filter((e) => toDayKey(e.eventTimeMs) === ui.selectedDayKey);
-
-      return `
-        <div class="topbar">
-          <div>
-            <div class="topbar-title">📅 부부 공유 일정표</div>
-            <div class="topbar-sub">${isSyncReady() ? '☁️ 아내 갤럭시와 실시간 연동 중' : '일정 관리 · 수정 · 아이폰 알림 등록'}</div>
-          </div>
-          <div class="topbar-actions">
-            <button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing ? '동기화...' : '🔄 동기화'}</button>
-            <button class="topbar-btn white" onclick="addEventOnSelectedDay()">+ 추가</button>
-          </div>
-        </div>
-        <div class="content">
-          <div class="card">
-            <div class="row-between" style="margin-bottom:8px">
-              <button class="btn btn-outline btn-sm" onclick="shiftMonth(-1)">◀ 이전달</button>
-              <strong style="font-size:15px">${ui.calYear}년 ${ui.calMonth + 1}월</strong>
-              <button class="btn btn-outline btn-sm" onclick="shiftMonth(1)">다음달 ▶</button>
-            </div>
-            <div class="cal-grid" style="margin-bottom:4px; font-size:12px; font-weight:700; color:var(--muted)">
-              <span style="color:#DC2626">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:#2563EB">토</span>
-            </div>
-            <div class="cal-grid">
-              ${cells.map((d) => {
-                if (!d) return '<div></div>';
-                const key = `${ui.calYear}-${String(ui.calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const cls = (!ui.showAllEvents && ui.selectedDayKey === key) ? 'selected' : (key === todayKey ? 'today' : '');
-                return `<div class="cal-cell ${cls}" onclick="ui.selectedDayKey='${key}'; ui.showAllEvents=false; render()">
-                  <span>${d}</span>
-                  ${eventDays.has(key) ? '<span class="cal-dot"></span>' : ''}
-                </div>`;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="row-between">
-            <div class="row">
-              <button class="chip ${!ui.showAllEvents ? 'active' : ''}" onclick="ui.showAllEvents=false; render()">선택일 (${ui.selectedDayKey})</button>
-              <button class="chip ${ui.showAllEvents ? 'active' : ''}" onclick="ui.showAllEvents=true; render()">전체 (${store.events.length})</button>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="addEventOnSelectedDay()">+ 일정 추가</button>
-          </div>
-
-          ${shown.length === 0 ? `
-            <div class="card" style="text-align:center; padding:22px">
-              <strong>등록된 일정이 없습니다</strong>
-              <p class="muted">단톡방 요약에서 일정을 저장하거나 직접 추가해 보세요.</p>
-              <button class="btn btn-primary btn-sm" onclick="addEventOnSelectedDay()">+ 이 날짜에 추가</button>
-            </div>
-          ` : shown.map((ev) => `
-            <div class="card" style="display:flex; flex-direction:column; gap:6px">
-              <div class="row-between">
-                <strong style="font-size:15px">${esc(ev.title)}</strong>
-                <button class="btn btn-outline btn-sm" onclick='openEventEditor(${JSON.stringify(ev).replace(/'/g, "&#39;")})'>수정·메모</button>
-              </div>
-              <div style="color:var(--teal-dark); font-weight:600; font-size:13px">🗓 ${fmtDateTime(ev.eventTimeMs)}</div>
-              ${ev.sourceRoom ? `<div class="muted">💬 출처: ${esc(ev.sourceRoom)}</div>` : ''}
-              ${ev.notes ? `<div style="background:var(--bg); padding:9px; border-radius:10px; font-size:13px; white-space:pre-wrap">${esc(ev.notes)}</div>` : ''}
-              <div class="row-between" style="margin-top:2px">
-                <span class="badge badge-teal">${ev.reminderEnabled && ev.reminderTimeMs ? '🔔 알림: ' + fmtDateTime(ev.reminderTimeMs) : '🔕 알림 꺼짐'}</span>
-                <button class="btn btn-outline btn-sm" onclick='downloadIcsForEvent(${JSON.stringify(ev).replace(/'/g, "&#39;")})'>🍎 아이폰 알림등록</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      const evDays = new Set(store.events.map(e => toDayKey(e.eventTimeMs))), fDow = new Date(ui.calYear, ui.calMonth, 1).getDay(), dim = new Date(ui.calYear, ui.calMonth + 1, 0).getDate(), tk = toDayKey(Date.now());
+      const cells = [...Array(fDow).fill(null), ...Array.from({length:dim}, (_,i)=>i+1)];
+      const shown = ui.showAllEvents ? store.events : store.events.filter(e => toDayKey(e.eventTimeMs) === ui.selectedDayKey);
+      return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub">${isSyncReady()?'☁️ 아내 갤럭시와 연동 중':'일정 관리 · 아이폰 알림'}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing?'동기화...':'🔄 동기화'}</button><button class="topbar-btn white" onclick="addEvDay()">+ 추가</button></div></div><div class="content"><div class="card"><div class="row-between" style="margin-bottom:8px"><button class="btn btn-outline btn-sm" onclick="shiftM(-1)">◀</button><strong>${ui.calYear}년 ${ui.calMonth+1}월</strong><button class="btn btn-outline btn-sm" onclick="shiftM(1)">▶</button></div><div class="cal-grid" style="font-size:12px;font-weight:700;color:var(--muted)"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal-grid">${cells.map(d=>{if(!d)return'<div></div>';const k=`${ui.calYear}-${String(ui.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const cls=(!ui.showAllEvents&&ui.selectedDayKey===k)?'selected':(k===tk?'today':'');return`<div class="cal-cell ${cls}" onclick="ui.selectedDayKey='${k}';ui.showAllEvents=false;render()"><span>${d}</span>${evDays.has(k)?'<span class="cal-dot"></span>':''}</div>`;}).join('')}</div></div><div class="row"><button class="chip ${!ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=false;render()">선택일 (${ui.selectedDayKey})</button><button class="chip ${ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>${shown.map(ev=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row-between"><strong>${esc(ev.title)}</strong><button class="btn btn-outline btn-sm" onclick='openEventEditor(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>수정·메모</button></div><div style="color:var(--teal-dark);font-weight:600;font-size:13px">🗓 ${fmtDateTime(ev.eventTimeMs)}</div>${ev.notes?`<div style="background:var(--bg);padding:8px;border-radius:8px;font-size:13px">${esc(ev.notes)}</div>`:''}<div class="row-between"><span class="badge badge-teal">${ev.reminderEnabled&&ev.reminderTimeMs?'🔔 '+fmtDateTime(ev.reminderTimeMs):'알림 꺼짐'}</span><button class="btn btn-outline btn-sm" onclick='downloadIcsForEvent(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>🍎 아이폰 알림등록</button></div></div>`).join('')||'<div class="card" style="text-align:center">일정이 없습니다</div>'}</div>`;
     }
-
-    function shiftMonth(delta) {
-      ui.calMonth += delta;
-      if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; }
-      if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; }
-      render();
-    }
-
-    function addEventOnSelectedDay() {
-      const [y, m, d] = ui.selectedDayKey.split('-').map(Number);
-      const ms = new Date(y, m - 1, d, 9, 0, 0, 0).getTime();
-      openEventEditor({ title: '', eventTimeMs: ms, notes: '', reminderEnabled: true, reminderTimeMs: ms - 3600000 });
-    }
-
+    function shiftM(d) { ui.calMonth += d; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; } if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; } render(); }
+    function addEvDay() { const [y,m,d] = ui.selectedDayKey.split('-').map(Number), ms = new Date(y,m-1,d,9,0,0,0).getTime(); openEventEditor({ title:'', eventTimeMs:ms, notes:'', reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
     function renderReply() {
-      const presets = [
-        '네, 확인했습니다! 내일 8시 전에 챙겨서 보낼게요.',
-        '선생님, 회비는 현금으로 보내도 되나요?',
-        '죄송해요, 내일 우리 아이가 감기 기운이 있어서 결석할 것 같아요.'
-      ];
-      return `
-        <div class="topbar">
-          <div>
-            <div class="topbar-title">✍️ 한국어 → 스페인어 답장</div>
-            <div class="topbar-sub">멕시코 현지 톤으로 자연스럽게 바꿔드려요</div>
-          </div>
-        </div>
-        <div class="content">
-          <div class="row wrap">
-            ${presets.map((p, i) => `<button class="chip ${ui.replyInput === p ? 'active' : ''}" onclick="ui.replyInput='${esc(p)}'; render()">예시 ${i + 1}</button>`).join('')}
-          </div>
-          <textarea id="replyBox" class="textarea" rows="3" oninput="ui.replyInput=this.value">${esc(ui.replyInput)}</textarea>
-          <div class="row wrap">
-            <button class="chip ${ui.replyTone === 'polite' ? 'active' : ''}" onclick="ui.replyTone='polite'; render()">정중하게 (선생님)</button>
-            <button class="chip ${ui.replyTone === 'friendly' ? 'active' : ''}" onclick="ui.replyTone='friendly'; render()">친근하게 (이웃)</button>
-            <button class="chip ${ui.replyTone === 'short' ? 'active' : ''}" onclick="ui.replyTone='short'; render()">짧고 간단히</button>
-          </div>
-          <button class="btn btn-primary btn-block" ${ui.replyLoading ? 'disabled' : ''} onclick="runDraftReply()">
-            ${ui.replyLoading ? '⏳ Claude 작성 중...' : '✨ 스페인어 답장 만들기'}
-          </button>
-          ${ui.replyOptions.map((o, i) => `
-            <div class="card" style="display:flex; flex-direction:column; gap:8px">
-              <div class="row-between">
-                <span class="badge badge-teal">${esc(o.tag)}</span>
-                <span class="muted">추천 ${i + 1}</span>
-              </div>
-              <strong style="font-size:15px">${esc(o.es_text)}</strong>
-              <div style="background:var(--bg); padding:9px; border-radius:10px; font-size:12px; color:var(--muted)">💬 뉘앙스: ${esc(o.back_ko)}</div>
-              <button class="btn btn-primary btn-block" onclick="copyText('${esc(o.es_text).replace(/'/g, "\\'")}', '스페인어 답장이 복사되었습니다!')">📋 복사하기</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      return `<div class="topbar"><div class="topbar-title">✍️ 한국어 → 스페인어 답장</div></div><div class="content"><textarea class="textarea" rows="3" oninput="ui.replyInput=this.value">${esc(ui.replyInput)}</textarea><div class="row wrap"><button class="chip ${ui.replyTone==='polite'?'active':''}" onclick="ui.replyTone='polite';render()">정중하게</button><button class="chip ${ui.replyTone==='friendly'?'active':''}" onclick="ui.replyTone='friendly';render()">친근하게</button><button class="chip ${ui.replyTone==='short'?'active':''}" onclick="ui.replyTone='short';render()">짧게</button></div><button class="btn btn-primary btn-block" onclick="runReply()">${ui.replyLoading?'작성 중...':'✨ 스페인어 답장 만들기'}</button>${ui.replyOptions.map(o=>`<div class="card"><span class="badge badge-teal">${esc(o.tag)}</span><div style="font-weight:700;margin:6px 0">${esc(o.es_text)}</div><div class="muted" style="margin-bottom:8px">💬 ${esc(o.back_ko)}</div><button class="btn btn-primary btn-block" onclick="copyText('${esc(o.es_text).replace(/'/g,"\\'")}')">📋 복사하기</button></div>`).join('')}</div>`;
     }
-
-    async function runDraftReply() {
-      if (!ui.replyInput.trim()) return;
-      ui.replyLoading = true; render();
-      try {
-        ui.replyOptions = await aiDraftReplies(ui.replyInput, ui.replyTone);
-      } catch (e) {
-        showToast('답장 생성 실패: ' + e.message);
-      } finally {
-        ui.replyLoading = false; render();
-      }
-    }
-
+    async function runReply() { ui.replyLoading = true; render(); try { ui.replyOptions = await aiDraftReplies(ui.replyInput, ui.replyTone); } catch (e) { showToast(e.message); } ui.replyLoading = false; render(); }
     function renderSettings() {
       const s = store.settings;
-      return `
-        <div class="topbar">
-          <div>
-            <div class="topbar-title">⚙️ 설정 · 부부 달력 연동</div>
-            <div class="topbar-sub">Claude API 키 및 아내 갤럭시 연동 설정</div>
-          </div>
-        </div>
-        <div class="content">
-          <div class="card" style="display:flex; flex-direction:column; gap:10px">
-            <strong>☁️ 부부 공유 달력 (아이폰 ↔ 아내 갤럭시)</strong>
-            <div class="muted">아내 갤럭시 앱과 똑같은 Firebase 주소와 가족 코드를 넣으면 달력이 실시간 공유됩니다.</div>
-            <input id="setSyncUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://프로젝트-default-rtdb.firebaseio.com" />
-            <input id="setFamilyCode" class="input" value="${esc(s.familyCode)}" placeholder="부부 공통 가족 코드 (예: ourfamily2026)" />
-            <div class="row">
-              <button class="btn btn-primary" style="flex:1" onclick="saveSyncSettings(false)">저장</button>
-              <button class="btn btn-outline" style="flex:1" onclick="saveSyncSettings(true)">🔄 저장 후 동기화</button>
-            </div>
-          </div>
-
-          <div class="card" style="display:flex; flex-direction:column; gap:10px">
-            <strong>Claude AI 설정</strong>
-            <label class="switch-row">
-              <span>데모 모드 (API 키 없이 체험)</span>
-              <input type="checkbox" ${s.demoMode ? 'checked' : ''} onchange="store.settings.demoMode=this.checked; persist(); render()" />
-            </label>
-            <input id="setApiKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic API 키 (sk-ant-...)" />
-            <div class="row">
-              <button class="btn btn-primary" style="flex:1" onclick="saveApiSettings()">API 키 저장</button>
-              <button class="btn btn-outline" style="flex:1" onclick="testClaudeKey()">🔗 연결 테스트</button>
-            </div>
-          </div>
-
-          <div class="card" style="display:flex; flex-direction:column; gap:10px">
-            <strong>화면 설정</strong>
-            <label class="switch-row">
-              <span>큰 글씨 모드</span>
-              <input type="checkbox" ${s.largeFont ? 'checked' : ''} onchange="store.settings.largeFont=this.checked; persist(); render()" />
-            </label>
-            <label class="switch-row">
-              <span>스페인어 원문 함께 보기</span>
-              <input type="checkbox" ${s.showOriginal ? 'checked' : ''} onchange="store.settings.showOriginal=this.checked; persist(); render()" />
-            </label>
-          </div>
-
-          <div class="card soft" style="display:flex; flex-direction:column; gap:8px">
-            <strong style="color:var(--teal-dark)">📲 아내 갤럭시용 APK 다운로드 링크</strong>
-            <div class="muted">해외에 있는 아내에게 이 링크만 카톡으로 보내면 갤럭시에서 바로 설치할 수 있어요!</div>
-            <a href="./WhatsKR-v1.3.0.apk" download class="btn btn-dark btn-block" style="text-decoration:none">⬇️ 갤럭시용 WhatsKR-v1.3.0.apk 받기</a>
-          </div>
-        </div>
-      `;
+      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · 부부 달력 연동</div></div><div class="content"><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong>☁️ 부부 공유 달력 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong>Claude AI 설정</strong><label class="switch-row"><span>데모 모드</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic API 키 (sk-ant-...)" /><button class="btn btn-primary btn-block" onclick="saveApi()">API 키 저장</button></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
     }
-
-    function saveSyncSettings(andSync) {
-      store.settings.syncUrl = document.getElementById('setSyncUrl').value.trim().replace(/\/+$/, '');
-      store.settings.familyCode = document.getElementById('setFamilyCode').value.trim();
-      persist();
-      if (andSync) syncFamilyCalendar(false);
-      else showToast('부부 달력 설정이 저장되었습니다.');
-    }
-
-    function saveApiSettings() {
-      const k = document.getElementById('setApiKey').value.trim();
-      store.settings.apiKey = k;
-      if (k.length > 5) store.settings.demoMode = false;
-      persist(); render();
-      showToast('Claude API 키가 저장되었습니다.');
-    }
-
-    async function testClaudeKey() {
-      const k = document.getElementById('setApiKey').value.trim();
-      if (!k) return showToast('API 키를 먼저 입력해 주세요.');
-      store.settings.apiKey = k;
-      try {
-        await callClaude({
-          model: store.settings.fastModel || 'claude-haiku-5-5',
-          effort: 'low', maxTokens: 32,
-          systemPrompt: '간단히 연결 성공이라고 답하세요.',
-          userContent: 'Hola'
-        });
-        showToast('✅ Claude API 연결 성공!');
-      } catch (e) {
-        showToast('❌ 연결 실패: ' + e.message);
-      }
-    }
-
+    function saveSync(go) { store.settings.syncUrl = document.getElementById('sUrl').value.trim().replace(/\/+$/,''); store.settings.familyCode = document.getElementById('sCode').value.trim(); persist(); if (go) syncFamilyCalendar(false); else showToast('저장되었습니다.'); }
+    function saveApi() { const k = document.getElementById('sKey').value.trim(); store.settings.apiKey = k; if (k.length > 5) store.settings.demoMode = false; persist(); render(); showToast('저장되었습니다.'); }
     function render() {
-      const app = document.getElementById('app');
-      let body = '';
-      if (ui.tab === 'chats') body = renderChats();
-      else if (ui.tab === 'calendar') body = renderCalendar();
-      else if (ui.tab === 'reply') body = renderReply();
-      else body = renderSettings();
-
+      const body = ui.tab === 'chats' ? renderChats() : (ui.tab === 'calendar' ? renderCalendar() : (ui.tab === 'reply' ? renderReply() : renderSettings()));
       const hideNav = ui.tab === 'chats' && ui.activeRoomId;
-      const nav = hideNav ? '' : `
-        <nav class="bottom-nav">
-          <button class="nav-btn ${ui.tab === 'chats' ? 'active' : ''}" onclick="ui.tab='chats'; render()"><span class="nav-icon">💬</span><span>단톡방</span></button>
-          <button class="nav-btn ${ui.tab === 'calendar' ? 'active' : ''}" onclick="ui.tab='calendar'; render()"><span class="nav-icon">📅</span><span>일정표</span></button>
-          <button class="nav-btn ${ui.tab === 'reply' ? 'active' : ''}" onclick="ui.tab='reply'; render()"><span class="nav-icon">✍️</span><span>답장</span></button>
-          <button class="nav-btn ${ui.tab === 'settings' ? 'active' : ''}" onclick="ui.tab='settings'; render()"><span class="nav-icon">⚙️</span><span>설정</span></button>
-        </nav>
-      `;
-      app.innerHTML = body + nav;
+      document.getElementById('app').innerHTML = body + (hideNav ? '' : `<nav class="bottom-nav"><button class="nav-btn ${ui.tab==='chats'?'active':''}" onclick="ui.tab='chats';render()"><span class="nav-icon">💬</span><span>단톡방</span></button><button class="nav-btn ${ui.tab==='calendar'?'active':''}" onclick="ui.tab='calendar';render()"><span class="nav-icon">📅</span><span>일정표</span></button><button class="nav-btn ${ui.tab==='reply'?'active':''}" onclick="ui.tab='reply';render()"><span class="nav-icon">✍️</span><span>답장</span></button><button class="nav-btn ${ui.tab==='settings'?'active':''}" onclick="ui.tab='settings';render()"><span class="nav-icon">⚙️</span><span>설정</span></button></nav>`);
     }
 
-    render();
-    if (isSyncReady()) syncFamilyCalendar(true);
+    (function boot() {
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const hash = (location.hash || '').toLowerCase();
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua), isAnd = /Android/i.test(ua);
+      if (isIOS) document.getElementById('detectedHint').textContent = '🍎 아이폰 자동 감지됨';
+      else if (isAnd) document.getElementById('detectedHint').textContent = '📱 안드로이드 자동 감지됨';
+
+      if (isStandalone || hash === '#app') {
+        openWebApp();
+      } else {
+        document.getElementById('portalView').classList.remove('hidden');
+        if (hash === '#iphone') selectOS('iphone');
+        else if (hash === '#galaxy') selectOS('galaxy');
+        else selectOS(isIOS ? 'iphone' : 'galaxy');
+      }
+    })();
   </script>
 </body>
 </html>
