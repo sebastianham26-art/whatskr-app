@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.11.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.11.0.apk",
-  "releaseNotes": "부부 달력 자동 동기화, 와츠앱 메시지를 한국어 알림으로(갤럭시), 알림음 선택(갤럭시), 같은 단톡방이 둘로 나뉘던 문제 해결 및 기존 방 합치기, 대화방별 고정·위치 이동·삭제(갤럭시) (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 13,
+  "versionName": "1.12.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.12.0.apk",
+  "releaseNotes": "와츠앱이 설치돼 있는데 없다고 나오던 오류 수정(갤럭시), 내 말풍선을 길게 눌러 삭제(갤럭시) (기존 API 키·대화·달력 100% 유지)"
 }
