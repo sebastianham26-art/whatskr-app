@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "1.12.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.12.0.apk",
-  "releaseNotes": "와츠앱이 설치돼 있는데 없다고 나오던 오류 수정(갤럭시), 내 말풍선을 길게 눌러 삭제(갤럭시) (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 14,
+  "versionName": "1.13.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.13.0.apk",
+  "releaseNotes": "스페인어 아래에 한글 발음 표시, 말풍선마다 발음 보기·감추기, 설정에서 기본값 선택(갤럭시) (기존 API 키·대화·달력 100% 유지)"
 }
