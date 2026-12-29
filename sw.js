@@ -1,4 +1,4 @@
-const CACHE_NAME = 'whatskr-pwa-v1.10.0';
+const CACHE_NAME = 'whatskr-pwa-v1.11.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -31,6 +31,7 @@ self.addEventListener('fetch', (event) => {
     url.includes('api.anthropic.com') ||
     url.includes('api.openai.com') ||
     url.includes('firebaseio.com') ||
+    url.includes('firebasedatabase.app') ||
     url.endsWith('.apk')
   ) {
     return;

@@ -166,7 +166,7 @@
       </svg>
       <h1>와츠번역 · ISR</h1>
       <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.10 · ISR 공식 로고 × IKEA UX</span>
+      <span class="ver-pill">v1.11 · ISR 공식 로고 × IKEA UX</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -190,15 +190,15 @@
     <!-- GALAXY SECTION -->
     <div id="panelGalaxy" class="hidden">
       <div class="p-card">
-        <h2>📱 갤럭시용 앱 다운로드 (v1.10.0)</h2>
+        <h2>📱 갤럭시용 앱 다운로드 (v1.11.0)</h2>
         <p class="muted" style="margin:0 0 12px;">v1.7부터는 앱 안의 <strong>[⚙️ 설정 → 🔄 앱 업데이트]</strong> 단추만 누르면 바로 새 버전을 받아 업그레이드됩니다! 기존 API 키·대화·달력은 100% 유지됩니다.</p>
-        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.10.0.apk" download="WhatsKR-v1.10.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.10.0.apk · 1.2MB)</a>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.11.0.apk" download="WhatsKR-v1.11.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.11.0.apk · 1.2MB)</a>
         <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
       </div>
       <div class="p-card">
         <h2>1단계: 갤럭시에 설치 / 업데이트하기</h2>
         <ol>
-          <li>위 버튼을 눌러 <code>WhatsKR-v1.10.0.apk</code> 파일을 받습니다.</li>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.11.0.apk</code> 파일을 받습니다.</li>
           <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치(업데이트)</strong>합니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
         </ol>
@@ -254,8 +254,8 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-    const APP_VERSION_CODE = 11;
-    const APP_VERSION_NAME = '1.10.0';
+    const APP_VERSION_CODE = 12;
+    const APP_VERSION_NAME = '1.11.0';
     const UPDATE_JSON_URL = './version.json';
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
     function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
@@ -282,7 +282,7 @@
           { id: 'm3', roomId: 'San Roberto 3°B (학부모방)', sender: 'Maestra Lupita (담임)', rawText: 'Deportivo xfa! Y gorra x el sol ☀️', translatedText: '체육복으로 부탁드려요! 햇볕이 강하니 모자도 챙겨주세요 ☀️', nuances: [{ es: 'xfa', ko: 'por favor' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base + 240000 },
           { id: 'c1', roomId: 'Torre B Vecinos (콘도 주민방)', sender: 'Administración', rawText: 'Buenas tardes vecinos. Hoy de 2:00 a 4:00 pm se suspenderá el agua por limpieza de cisterna.', translatedText: '입주민 여러분, 오늘 오후 2~4시 물탱크 청소로 단수됩니다.', nuances: [{ es: 'cisterna', ko: '지하 물탱크' }], urgency: 'important', mediaType: 'TEXT', imageDataUrl: null, timestampMs: base - 600000 }
         ],
-        events: [{ syncKey: 'seed_school_trip_1', title: 'San Roberto 박물관 견학', eventTimeMs: t8, notes: '회비 150페소, 체육복, 모자, 도시락 챙기기. 버스 8:15 출발!', sourceRoom: 'San Roberto 3°B (학부모방)', reminderEnabled: true, reminderTimeMs: t8 - 3600000, createdAtMs: now, updatedAtMs: now }]
+        events: [{ syncKey: 'seed_school_trip_1', title: 'San Roberto 박물관 견학', eventTimeMs: t8, notes: '회비 150페소, 체육복, 모자, 도시락 챙기기. 버스 8:15 출발!', sourceRoom: 'San Roberto 3°B (학부모방)', reminderEnabled: true, reminderTimeMs: t8 - 3600000, createdAtMs: now, updatedAtMs: 1 }]
       };
     }
     const store = (() => {
@@ -330,10 +330,11 @@
       document.getElementById('portalView').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
       render();
-      if (isSyncReady()) syncFamilyCalendar(true);
+      autoSync();
     }
     function openDownloadPortal() {
       document.body.classList.remove('in-app');
+      autoSync();
       document.getElementById('app').classList.add('hidden');
       document.getElementById('portalView').classList.remove('hidden');
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
@@ -597,37 +598,97 @@
     /* Firebase Sync */
     const cleanCode = (c) => c.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
     const syncBaseUrl = () => `${store.settings.syncUrl.trim().replace(/\/+$/, '')}/whatskr/${cleanCode(store.settings.familyCode)}/events`;
-    async function pushEventToCloud(ev, deleted = false) {
-      if (!isSyncReady() || !ev.syncKey) return;
-      const body = deleted ? { syncKey: ev.syncKey, deleted: true, updatedAtMs: Date.now() } : { syncKey: ev.syncKey, title: ev.title, eventTimeMs: ev.eventTimeMs, notes: ev.notes || '', sourceRoom: ev.sourceRoom || '', createdAtMs: ev.createdAtMs || Date.now(), updatedAtMs: ev.updatedAtMs || Date.now(), deleted: false };
-      await fetch(`${syncBaseUrl()}/${cleanCode(ev.syncKey)}.json`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    async function putCloudRecord(rec) {
+      const res = await fetch(`${syncBaseUrl()}/${cleanCode(rec.syncKey)}.json`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
     }
-    async function syncFamilyCalendar(silent = false) {
-      if (!isSyncReady()) { if (!silent) showToast('설정에서 Firebase 주소와 가족 코드를 입력해 주세요.'); return; }
-      ui.syncing = true; render();
-      try {
-        const res = await fetch(`${syncBaseUrl()}.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const remoteMap = (await res.json()) || {};
-        const nextEvents = [], seen = new Set();
-        for (const ev of store.events) {
-          if (!ev.syncKey) ev.syncKey = `evt_${ev.createdAtMs || Date.now()}_${Math.floor(Math.random()*9000+1000)}`;
-          seen.add(ev.syncKey);
-          const r = remoteMap[ev.syncKey];
-          if (!r) { await pushEventToCloud(ev, false); nextEvents.push(ev); }
-          else if (r.deleted && (r.updatedAtMs || 0) >= (ev.updatedAtMs || 0)) {}
-          else if ((r.updatedAtMs || 0) > (ev.updatedAtMs || 0)) nextEvents.push({ ...ev, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', updatedAtMs: r.updatedAtMs });
-          else { if ((ev.updatedAtMs || 0) > (r.updatedAtMs || 0)) await pushEventToCloud(ev, false); nextEvents.push(ev); }
-        }
-        for (const [k, r] of Object.entries(remoteMap)) {
-          if (!seen.has(k) && r && !r.deleted && r.title) nextEvents.push({ syncKey: r.syncKey || k, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderEnabled: true, reminderTimeMs: r.eventTimeMs - 3600000, createdAtMs: r.createdAtMs || Date.now(), updatedAtMs: r.updatedAtMs || Date.now() });
-        }
-        nextEvents.sort((a, b) => a.eventTimeMs - b.eventTimeMs);
-        store.events = nextEvents; persist();
-        if (!silent) showToast(`✅ 부부 달력 동기화 완료! (총 ${store.events.length}건)`);
-      } catch (e) { if (!silent) showToast(`❌ 동기화 실패: ${e.message}`); }
-      finally { ui.syncing = false; render(); }
+    const cloudRecordOf = (ev) => ({ syncKey: ev.syncKey, title: ev.title, eventTimeMs: ev.eventTimeMs, notes: ev.notes || '', sourceRoom: ev.sourceRoom || '', createdAtMs: ev.createdAtMs || Date.now(), updatedAtMs: ev.updatedAtMs || Date.now(), deleted: false });
+
+    /* Merges the shared calendar into this phone (newest change wins) and returns what to send. No awaits, so nothing the user does can slip in between. */
+    function mergeRemoteEvents(remoteMap) {
+      const pushes = [], nextEvents = [], seen = new Set(), pending = store.pendingDeletes || (store.pendingDeletes = {});
+      for (const [k, at] of Object.entries(pending)) {
+        const r = remoteMap[k];
+        if (!r || r.deleted || (r.updatedAtMs || 0) > at) delete pending[k];
+        else pushes.push({ syncKey: k, deleted: true, updatedAtMs: at });
+      }
+      for (const ev of store.events) {
+        if (!ev.syncKey) ev.syncKey = `evt_${ev.createdAtMs || Date.now()}_${Math.floor(Math.random()*9000+1000)}`;
+        seen.add(ev.syncKey);
+        const r = remoteMap[ev.syncKey], mine = ev.updatedAtMs || 0, theirs = r ? (r.updatedAtMs || 0) : -1;
+        if (!r || mine > theirs) { pushes.push(cloudRecordOf(ev)); nextEvents.push(ev); }
+        else if (r.deleted) continue;
+        else if (theirs > mine) nextEvents.push({ ...ev, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderTimeMs: ev.reminderTimeMs ? ev.reminderTimeMs + r.eventTimeMs - ev.eventTimeMs : 0, updatedAtMs: r.updatedAtMs });
+        else nextEvents.push(ev);
+      }
+      for (const [k, r] of Object.entries(remoteMap)) {
+        if (!seen.has(k) && !(k in pending) && r && !r.deleted && r.title) nextEvents.push({ syncKey: r.syncKey || k, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderEnabled: true, reminderTimeMs: r.eventTimeMs - 3600000, createdAtMs: r.createdAtMs || Date.now(), updatedAtMs: r.updatedAtMs || Date.now() });
+      }
+      nextEvents.sort((a, b) => a.eventTimeMs - b.eventTimeMs);
+      store.events = nextEvents; persist();
+      return pushes;
     }
+
+    /* One sync at a time; requests made meanwhile become one more run afterwards. */
+    const calSync = { running: null, again: false, retryTimer: null, retryMs: 5000, stream: null, streamUrl: '', lastOkMs: 0, failed: false };
+    function syncFamilyCalendar(silent = false) {
+      if (!isSyncReady()) { if (!silent) showToast('설정에서 Firebase 주소와 가족 코드를 입력해 주세요.'); return Promise.resolve(false); }
+      if (!silent) { ui.syncing = true; render(); }
+      if (calSync.running) { calSync.again = true; }
+      else calSync.running = (async () => {
+        let error = null;
+        do {
+          calSync.again = false; error = null;
+          try {
+            const res = await fetch(`${syncBaseUrl()}.json`, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const remoteMap = (await res.json()) || {};
+            const before = JSON.stringify(store.events), pushes = mergeRemoteEvents(remoteMap);
+            if (before !== JSON.stringify(store.events)) renderCalendarIfShown();
+            for (const rec of pushes) {
+              await putCloudRecord(rec);
+              if (rec.deleted && store.pendingDeletes[rec.syncKey] === rec.updatedAtMs) { delete store.pendingDeletes[rec.syncKey]; persist(); }
+            }
+          } catch (e) { error = e; }
+        } while (calSync.again && !error);
+        calSync.running = null;
+        clearTimeout(calSync.retryTimer);
+        if (error) { calSync.retryTimer = setTimeout(() => autoSync(), calSync.retryMs); calSync.retryMs = Math.min(calSync.retryMs * 2, 300000); }
+        else { calSync.retryMs = 5000; calSync.lastOkMs = Date.now(); }
+        calSync.failed = !!error;
+        const sub = document.getElementById('calSyncSub'); if (sub) sub.textContent = calSyncText();
+        return error;
+      })();
+      return calSync.running.then((error) => {
+        if (!silent) { ui.syncing = false; render(); showToast(error ? `❌ 동기화 실패: ${error.message}` : `✅ 부부 달력 동기화 완료! (총 ${store.events.length}건)`); }
+        return !error;
+      });
+    }
+    /* Only the calendar shows events; redrawing other tabs would wipe text being typed there. */
+    function renderCalendarIfShown() { if (ui.tab === 'calendar' && document.body.classList.contains('in-app')) render(); }
+    function calSyncText() {
+      if (!isSyncReady()) return '일정 관리 · 아이폰 알림';
+      if (calSync.failed) return '⚠️ 동기화 대기 중 · 연결되면 자동으로 맞춥니다';
+      return calSync.lastOkMs ? `☁️ 자동 동기화 켜짐 · ${fmtTime(calSync.lastOkMs)}` : '☁️ 자동 동기화 준비 중';
+    }
+
+    /* Listens for the other phone's changes while this app is on screen; iOS stops web apps in the background. */
+    function autoSync() {
+      const wanted = isSyncReady() && !document.hidden && document.body.classList.contains('in-app') ? `${syncBaseUrl()}.json` : '';
+      if (calSync.stream && (calSync.streamUrl !== wanted || calSync.stream.readyState === 2)) { calSync.stream.close(); calSync.stream = null; }
+      if (!wanted) return;
+      if (!calSync.stream && window.EventSource) {
+        calSync.streamUrl = wanted;
+        calSync.stream = new EventSource(wanted);
+        const changed = () => syncFamilyCalendar(true);
+        calSync.stream.addEventListener('put', changed);
+        calSync.stream.addEventListener('patch', changed);
+      }
+      syncFamilyCalendar(true);
+    }
+    document.addEventListener('visibilitychange', autoSync);
+    window.addEventListener('pageshow', (e) => { if (e.persisted) autoSync(); });
+    window.addEventListener('online', autoSync);
 
     function downloadIcsForEvent(ev) {
       const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
@@ -757,17 +818,18 @@
       const evMs = new Date(document.getElementById('evD').value).getTime() || Date.now(), remOn = document.getElementById('evRO').checked, remMs = new Date(document.getElementById('evRT').value).getTime() || (evMs - 3600000), now = Date.now();
       const key = window._eev?.syncKey || `evt_${now}_${Math.floor(Math.random()*9000+1000)}`;
       const rec = { syncKey: key, title, eventTimeMs: evMs, notes: document.getElementById('evN').value.trim(), sourceRoom: window._eev?.sourceRoom || '', reminderEnabled: remOn, reminderTimeMs: remOn ? remMs : 0, createdAtMs: window._eev?.createdAtMs || now, updatedAtMs: now };
+      const prev = store.events.find(e => e.syncKey === key); if (prev) rec.updatedAtMs = Math.max(now, (prev.updatedAtMs || 0) + 1);
       const idx = store.events.findIndex(e => e.syncKey === key); if (idx >= 0) store.events[idx] = rec; else store.events.push(rec);
       store.events.sort((a,b) => a.eventTimeMs - b.eventTimeMs); ui.selectedDayKey = toDayKey(evMs); persist(); closeModal(); render();
-      if (ics) downloadIcsForEvent(rec); else showToast(isSyncReady() ? '📅 저장 및 부부 달력 동기화 완료!' : '📅 저장되었습니다!');
-      if (isSyncReady()) pushEventToCloud(rec, false).catch(() => {});
+      if (ics) downloadIcsForEvent(rec); else showToast(isSyncReady() ? '📅 저장했습니다. 부부 달력에 자동으로 보냅니다.' : '📅 저장되었습니다!');
+      if (isSyncReady()) syncFamilyCalendar(true);
     }
-    async function delEv(k) { const t = store.events.find(e => e.syncKey === k); store.events = store.events.filter(e => e.syncKey !== k); persist(); closeModal(); render(); showToast('삭제되었습니다.'); if (t && isSyncReady()) pushEventToCloud(t, true).catch(() => {}); }
+    async function delEv(k) { const t = store.events.find(e => e.syncKey === k); store.events = store.events.filter(e => e.syncKey !== k); if (t && isSyncReady()) (store.pendingDeletes ||= {})[k] = Math.max(Date.now(), (t.updatedAtMs || 0) + 1); persist(); closeModal(); render(); showToast('삭제되었습니다.'); if (t && isSyncReady()) syncFamilyCalendar(true); }
 
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.8</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.11</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
       return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--ink);color:#fff;padding:8px 12px;font-size:12px;font-weight:800"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
@@ -775,7 +837,7 @@
       const evDays = new Set(store.events.map(e => toDayKey(e.eventTimeMs))), fDow = new Date(ui.calYear, ui.calMonth, 1).getDay(), dim = new Date(ui.calYear, ui.calMonth + 1, 0).getDate(), tk = toDayKey(Date.now());
       const cells = [...Array(fDow).fill(null), ...Array.from({length:dim}, (_,i)=>i+1)];
       const shown = ui.showAllEvents ? store.events : store.events.filter(e => toDayKey(e.eventTimeMs) === ui.selectedDayKey);
-      return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub">${isSyncReady()?'☁️ 아내 갤럭시와 연동 중':'일정 관리 · 아이폰 알림'}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing?'동기화...':'🔄 동기화'}</button><button class="topbar-btn gold" onclick="addEvDay()">+ 추가</button></div></div><div class="content"><div class="card"><div class="row-between" style="margin-bottom:8px"><button class="btn btn-outline btn-sm" onclick="shiftM(-1)">◀</button><strong>${ui.calYear}년 ${ui.calMonth+1}월</strong><button class="btn btn-outline btn-sm" onclick="shiftM(1)">▶</button></div><div class="cal-grid" style="font-size:12px;font-weight:700;color:var(--muted)"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal-grid">${cells.map(d=>{if(!d)return'<div></div>';const k=`${ui.calYear}-${String(ui.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const cls=(!ui.showAllEvents&&ui.selectedDayKey===k)?'selected':(k===tk?'today':'');return`<div class="cal-cell ${cls}" onclick="ui.selectedDayKey='${k}';ui.showAllEvents=false;render()"><span>${d}</span>${evDays.has(k)?'<span class="cal-dot"></span>':''}</div>`;}).join('')}</div></div><div class="row"><button class="chip ${!ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=false;render()">선택일 (${ui.selectedDayKey})</button><button class="chip ${ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>${shown.map(ev=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row-between"><strong>${esc(ev.title)}</strong><button class="btn btn-outline btn-sm" onclick='openEventEditor(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>수정·메모</button></div><div style="color:var(--teal-dark);font-weight:600;font-size:13px">🗓 ${fmtDateTime(ev.eventTimeMs)}</div>${ev.notes?`<div style="background:var(--bg);padding:8px;border-radius:8px;font-size:13px">${esc(ev.notes)}</div>`:''}<div class="row-between"><span class="badge badge-teal">${ev.reminderEnabled&&ev.reminderTimeMs?'🔔 '+fmtDateTime(ev.reminderTimeMs):'알림 꺼짐'}</span><button class="btn btn-outline btn-sm" onclick='downloadIcsForEvent(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>🍎 아이폰 알림등록</button></div></div>`).join('')||'<div class="card" style="text-align:center">일정이 없습니다</div>'}</div>`;
+      return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub" id="calSyncSub">${calSyncText()}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing?'동기화...':'🔄 동기화'}</button><button class="topbar-btn gold" onclick="addEvDay()">+ 추가</button></div></div><div class="content"><div class="card"><div class="row-between" style="margin-bottom:8px"><button class="btn btn-outline btn-sm" onclick="shiftM(-1)">◀</button><strong>${ui.calYear}년 ${ui.calMonth+1}월</strong><button class="btn btn-outline btn-sm" onclick="shiftM(1)">▶</button></div><div class="cal-grid" style="font-size:12px;font-weight:700;color:var(--muted)"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal-grid">${cells.map(d=>{if(!d)return'<div></div>';const k=`${ui.calYear}-${String(ui.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const cls=(!ui.showAllEvents&&ui.selectedDayKey===k)?'selected':(k===tk?'today':'');return`<div class="cal-cell ${cls}" onclick="ui.selectedDayKey='${k}';ui.showAllEvents=false;render()"><span>${d}</span>${evDays.has(k)?'<span class="cal-dot"></span>':''}</div>`;}).join('')}</div></div><div class="row"><button class="chip ${!ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=false;render()">선택일 (${ui.selectedDayKey})</button><button class="chip ${ui.showAllEvents?'active':''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>${shown.map(ev=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row-between"><strong>${esc(ev.title)}</strong><button class="btn btn-outline btn-sm" onclick='openEventEditor(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>수정·메모</button></div><div style="color:var(--teal-dark);font-weight:600;font-size:13px">🗓 ${fmtDateTime(ev.eventTimeMs)}</div>${ev.notes?`<div style="background:var(--bg);padding:8px;border-radius:8px;font-size:13px">${esc(ev.notes)}</div>`:''}<div class="row-between"><span class="badge badge-teal">${ev.reminderEnabled&&ev.reminderTimeMs?'🔔 '+fmtDateTime(ev.reminderTimeMs):'알림 꺼짐'}</span><button class="btn btn-outline btn-sm" onclick='downloadIcsForEvent(${JSON.stringify(ev).replace(/'/g,"&#39;")})'>🍎 아이폰 알림등록</button></div></div>`).join('')||'<div class="card" style="text-align:center">일정이 없습니다</div>'}</div>`;
     }
     function shiftM(d) { ui.calMonth += d; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear--; } if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear++; } render(); }
     function addEvDay() { const [y,m,d] = ui.selectedDayKey.split('-').map(Number), ms = new Date(y,m-1,d,9,0,0,0).getTime(); openEventEditor({ title:'', eventTimeMs:ms, notes:'', reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
@@ -849,7 +911,7 @@
     function copyChatGptHelperPrompt() {
       copyText('지금까지 내가 올려온 와츠앱 스페인어 단톡방들의 분위기, 자주 나오는 사람·선생님 역할, 아이 학교(San Roberto) 및 생활 배경, 그리고 내가 선호하는 한국어 번역 말투와 주의할 점을 다른 AI 번역 앱에 그대로 붙여넣을 수 있도록 한 페이지로 정리해 줘.', '📋 기존 ChatGPT에 붙여넣을 정리 질문이 복사되었습니다!');
     }
-    function saveSync(go) { store.settings.syncUrl = document.getElementById('sUrl').value.trim().replace(/\/+$/,''); store.settings.familyCode = document.getElementById('sCode').value.trim(); persist(); if (go) syncFamilyCalendar(false); else showToast('저장되었습니다.'); }
+    function saveSync(go) { store.settings.syncUrl = document.getElementById('sUrl').value.trim().replace(/\/+$/,''); store.settings.familyCode = document.getElementById('sCode').value.trim(); persist(); if (go) syncFamilyCalendar(false); else showToast('저장되었습니다.'); autoSync(); }
 
     async function runPullToRefresh() {
       try {
@@ -859,6 +921,7 @@
           if (saved.rooms) store.rooms = saved.rooms;
           if (saved.messages) store.messages = saved.messages;
           if (saved.events) store.events = saved.events;
+          if (saved.pendingDeletes) store.pendingDeletes = saved.pendingDeletes;
         }
       } catch {}
       if (isSyncReady()) {
