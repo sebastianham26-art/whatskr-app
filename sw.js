@@ -1,4 +1,4 @@
-const CACHE_NAME = 'whatskr-pwa-v1.15.0';
+const CACHE_NAME = 'whatskr-pwa-v1.16.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon.svg'];
 
 self.addEventListener('install', (event) => {
