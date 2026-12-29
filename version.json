@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.8.0.apk",
-  "releaseNotes": "와츠앱 메시지 자동 쌓기 강화: 한꺼번에 온 메시지 누락 방지, 앱이 멈춘 동안 온 메시지 따라잡기, 번역 실패 자동 재시도 (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 11,
+  "versionName": "1.10.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.10.0.apk",
+  "releaseNotes": "대화 화면을 와츠앱처럼 변경, 한국어로 쓴 답장이 내 말풍선으로 보이고 스페인어 번역을 바로 복사(갤럭시), ChatGPT에서 하던 지난 번역과 말투 가져오기(갤럭시), 종료된 OpenAI 모델을 새 모델로 자동 교체, 와츠앱 메시지 자동 쌓기 강화 (기존 API 키·대화·달력 100% 유지)"
 }
