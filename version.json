@@ -1,6 +1,6 @@
 {
-  "versionCode": 16,
-  "versionName": "1.15.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.15.0.apk",
-  "releaseNotes": "번역 메뉴 추가: 사진을 찍거나 불러와 한글로 번역, 한글을 정중·친근 스페인어로 번역(발음·뉘앙스·복사). 기록은 48시간 뒤 자동 삭제 (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 17,
+  "versionName": "1.16.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.16.0.apk",
+  "releaseNotes": "배우자가 일정이나 메모를 추가·수정하면 알림을 드립니다. 일정마다 신규(빨강)·수정(주황) 표시와 바뀐 내용, 메모에는 새로 들어온 줄을 노란색으로 표시 (기존 API 키·대화·달력 100% 유지)"
 }

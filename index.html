@@ -16,7 +16,7 @@
       --gold: #FFDA1A; --gold-soft: #FFF9D6;
       --ink: #111111; --bg: #F5F5F5; --card: #FFFFFF; --border: #DFDFDF;
       --text: #111111; --muted: #484848; --ios: #0058A3;
-      --urgent-bg: #FFF9D6; --urgent-text: #111111; --danger: #CC0008; --news: #D32F2F;
+      --urgent-bg: #FFF9D6; --urgent-text: #111111; --danger: #CC0008; --news: #D32F2F; --changed: #B45309; --fresh: #FFF176;
       --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -126,6 +126,12 @@
     .cal-cell.selected { background: var(--ink); color: var(--gold); font-weight: 900; }
     .cal-cell.has-news { box-shadow: inset 0 0 0 1.5px var(--news); }
     .cal-cell.has-news .cal-dot, .cal-cell.selected.has-news .cal-dot { background: var(--news); width: 7px; height: 7px; }
+    .news-tag.changed { background: var(--changed); }
+    mark { background: var(--fresh); color: inherit; }
+    .old-text { font-size: 13px; color: var(--muted); }
+    .memo-news { background: var(--bg); padding: 10px 16px; font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+    .cal-cell.only-changed { box-shadow: inset 0 0 0 1.5px var(--changed) !important; }
+    .cal-cell.only-changed .cal-dot, .cal-cell.selected.only-changed .cal-dot { background: var(--changed) !important; }
     .news-tag { display: inline-block; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: var(--news); color: #fff; font-size: 11px; font-weight: 800; }
     .nav-icon { position: relative; }
     .nav-badge { position: absolute; top: -5px; left: 60%; min-width: 17px; padding: 0 4px; border-radius: 999px; background: var(--news); color: #fff; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; }
@@ -211,7 +217,7 @@
       </svg>
       <h1>와츠번역 · ISR</h1>
       <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.15 · ISR 공식 로고 × IKEA UX</span>
+      <span class="ver-pill">v1.16 · ISR 공식 로고 × IKEA UX</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -235,15 +241,15 @@
     <!-- GALAXY SECTION -->
     <div id="panelGalaxy" class="hidden">
       <div class="p-card">
-        <h2>📱 갤럭시용 앱 다운로드 (v1.15.0)</h2>
+        <h2>📱 갤럭시용 앱 다운로드 (v1.16.0)</h2>
         <p class="muted" style="margin:0 0 12px;">v1.7부터는 앱 안의 <strong>[⚙️ 설정 → 🔄 앱 업데이트]</strong> 단추만 누르면 바로 새 버전을 받아 업그레이드됩니다! 기존 API 키·대화·달력은 100% 유지됩니다.</p>
-        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.15.0.apk" download="WhatsKR-v1.15.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.15.0.apk · 1.2MB)</a>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.16.0.apk" download="WhatsKR-v1.16.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.16.0.apk · 1.2MB)</a>
         <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
       </div>
       <div class="p-card">
         <h2>1단계: 갤럭시에 설치 / 업데이트하기</h2>
         <ol>
-          <li>위 버튼을 눌러 <code>WhatsKR-v1.15.0.apk</code> 파일을 받습니다.</li>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.16.0.apk</code> 파일을 받습니다.</li>
           <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치(업데이트)</strong>합니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
         </ol>
@@ -301,8 +307,8 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-    const APP_VERSION_CODE = 15;
-    const APP_VERSION_NAME = '1.15.0';
+    const APP_VERSION_CODE = 17;
+    const APP_VERSION_NAME = '1.16.0';
     const UPDATE_JSON_URL = './version.json';
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
     function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
@@ -352,7 +358,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed)); } catch {}
       }
     }
-    const ui = { tab: 'chats', activeRoomId: null, selectedDayKey: toDayKey(Date.now()), showAllEvents: false, seenNow: {}, memoKey: null, quickPage: null, quickDraft: '', drafts: {}, syncing: false, testingAi: false, aiTestMsg: '', checkingUpdate: false, updatingApp: false, remoteVer: null, updateMsg: '' };
+    const ui = { tab: 'chats', activeRoomId: null, selectedDayKey: toDayKey(Date.now()), showAllEvents: false, memoKey: null, quickPage: null, quickDraft: '', drafts: {}, syncing: false, testingAi: false, aiTestMsg: '', checkingUpdate: false, updatingApp: false, remoteVer: null, updateMsg: '' };
 
     function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2600); }
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -691,12 +697,14 @@
     }
     const cloudRecordOf = (ev) => ({ syncKey: ev.syncKey, title: ev.title, eventTimeMs: ev.eventTimeMs, notes: ev.notes || '', sourceRoom: ev.sourceRoom || '', createdAtMs: ev.createdAtMs || Date.now(), updatedAtMs: ev.updatedAtMs || Date.now(), deleted: false });
 
+    const versionOf = (e) => ({ title: e.title, eventTimeMs: e.eventTimeMs, notes: e.notes || '' });
+    const sameVersion = (a, b) => !!a && !!b && a.title === b.title && a.eventTimeMs === b.eventTimeMs && a.notes === b.notes;
     /* Merges the shared calendar into this phone (newest change wins) and returns what to send. No awaits, so nothing the user does can slip in between. */
     function mergeRemoteEvents(remoteMap) {
       /* Everything is "new" on the very first download, so nothing is marked. Versions before 1.14 kept no calTarget. */
       const target = familyUrl(), first = store.calTarget ? store.calTarget !== target : !store.events.some(e => e.syncKey !== 'seed_school_trip_1');
       store.calTarget = target;
-      const pushes = [], nextEvents = [], seen = new Set(), pending = store.pendingDeletes || (store.pendingDeletes = {});
+      const pushes = [], nextEvents = [], arrived = [], seen = new Set(), pending = store.pendingDeletes || (store.pendingDeletes = {});
       for (const [k, at] of Object.entries(pending)) {
         const r = remoteMap[k];
         if (!r || r.deleted || (r.updatedAtMs || 0) > at) delete pending[k];
@@ -708,14 +716,23 @@
         const r = remoteMap[ev.syncKey], mine = ev.updatedAtMs || 0, theirs = r ? (r.updatedAtMs || 0) : -1;
         if (!r || mine > theirs) { pushes.push(cloudRecordOf(ev)); nextEvents.push(ev); }
         else if (r.deleted) continue;
-        else if (theirs > mine) nextEvents.push({ ...ev, news: first || ev.news === 'added' ? ev.news : (r.title !== ev.title || r.eventTimeMs !== ev.eventTimeMs || (r.notes || '') !== (ev.notes || '') ? 'changed' : ev.news), title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderTimeMs: ev.reminderTimeMs ? ev.reminderTimeMs + r.eventTimeMs - ev.eventTimeMs : 0, updatedAtMs: r.updatedAtMs });
+        else if (theirs > mine) {
+          /* Several changes in a row are shown as one, against what the user last saw */
+          const now = versionOf(r), was = versionOf(ev), before = ev.news === 'changed' ? ev.before : was;
+          const news = first || ev.news === 'added' || sameVersion(now, was) ? ev.news : sameVersion(now, before) ? undefined : 'changed';
+          if (!first && news && !sameVersion(now, was)) arrived.push({ title: r.title, news });
+          nextEvents.push({ ...ev, news, before: news === 'changed' ? before : undefined, title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderTimeMs: ev.reminderTimeMs ? ev.reminderTimeMs + r.eventTimeMs - ev.eventTimeMs : 0, updatedAtMs: r.updatedAtMs });
+        }
         else nextEvents.push(ev);
       }
       for (const [k, r] of Object.entries(remoteMap)) {
-        if (!seen.has(k) && !(k in pending) && r && !r.deleted && r.title) nextEvents.push({ syncKey: r.syncKey || k, news: first ? undefined : 'added', title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderEnabled: true, reminderTimeMs: r.eventTimeMs - 3600000, createdAtMs: r.createdAtMs || Date.now(), updatedAtMs: r.updatedAtMs || Date.now() });
+        if (seen.has(k) || k in pending || !r || r.deleted || !r.title) continue;
+        if (!first) arrived.push({ title: r.title, news: 'added' });
+        nextEvents.push({ syncKey: r.syncKey || k, news: first ? undefined : 'added', title: r.title, eventTimeMs: r.eventTimeMs, notes: r.notes || '', sourceRoom: r.sourceRoom || '', reminderEnabled: true, reminderTimeMs: r.eventTimeMs - 3600000, createdAtMs: r.createdAtMs || Date.now(), updatedAtMs: r.updatedAtMs || Date.now() });
       }
       nextEvents.sort((a, b) => a.eventTimeMs - b.eventTimeMs);
       store.events = nextEvents; persist();
+      if (arrived.length) showToast(`📅 ${arrived[0].news === 'changed' ? '일정 수정' : '신규 일정'}: ${arrived[0].title}${arrived.length > 1 ? ` 외 ${arrived.length - 1}개` : ''}`);
       return pushes;
     }
 
@@ -821,6 +838,18 @@
       }
       return hunks;
     }
+    /* Lines the other phone added and removed; a changed line is one of each. Blank lines are left out. */
+    function textChanges(old, now) {
+      const a = old === '' ? [] : old.split('\n'), hunks = diffLines(a, now === '' ? [] : now.split('\n')), full = (t) => t.trim();
+      return { added: hunks.flatMap(h => h.lines).filter(full), removed: hunks.flatMap(h => a.slice(h.start, h.end)).filter(full) };
+    }
+    const markLines = (text, fresh) => text.split('\n').map(t => t.trim() && fresh.includes(t) ? `<mark>${esc(t)}</mark>` : esc(t)).join('\n');
+    const oldText = (label, t) => `<div class="old-text">${label}: <s>${esc(t)}</s></div>`;
+    const memoTitle = (m) => m.text.split('\n').map(t => t.trim()).find(Boolean) || '내용 없음';
+    const tagOf = (news) => !news ? '' : `<span class="news-tag ${news === 'changed' ? 'changed' : ''}">${news === 'changed' ? '수정' : '신규'}</span>`;
+    const newsBorder = (news) => news ? `border:2px solid var(--${news === 'changed' ? 'changed' : 'news'});` : '';
+    const memoNews = (m) => !m || !m.unseen ? '' : m.seenText == null ? 'added' : 'changed';
+
     /* Joins two edits of one text line by line; where both changed the same place, both versions stay. */
     function mergeText(base, mine, theirs) {
       if (mine === theirs || theirs === base) return mine;
@@ -875,9 +904,9 @@
       if (!row.deleted) row.history.push({ counts, text: row.text });
       return { key, rec: { ...rec, counts } };
     }
-    function mergeMemo(key, remote, markNews) {
+    function mergeMemo(key, remote, markNews, arrived) {
       const rows = memoStore.rows, row = rows[key], news = markNews && !(ui.tab === 'memo' && ui.memoKey === key), rc = (remote && remote.counts) || {}, rtext = (remote && remote.text) || '';
-      const adopt = () => { rows[key] = { text: rtext, createdAtMs: remote.createdAtMs || Date.now(), updatedAtMs: remote.updatedAtMs || Date.now(), unseen: news, deleted: false, history: [...(row ? row.history : []), { counts: rc, text: rtext }] }; };
+      const adopt = () => { rows[key] = { text: rtext, createdAtMs: remote.createdAtMs || Date.now(), updatedAtMs: remote.updatedAtMs || Date.now(), unseen: news, deleted: false, history: [...(row ? row.history : []), { counts: rc, text: rtext }] }; if (news) arrived.push(key); };
       if (!row) { if (remote && !remote.deleted) adopt(); return null; }
       if (!remote) { if (row.deleted) { delete rows[key]; return null; } return prepareMemo(key, {}); }
       if (row.deleted) {
@@ -892,11 +921,25 @@
       }
       if (base && sameCounts(base.counts, rc)) return row.text === rtext ? null : prepareMemo(key, rc);
       const text = mergeText(base ? base.text : '', row.text, rtext);
-      row.unseen = row.unseen || (news && text !== row.text);
+      if (news && text !== row.text) {
+        /* Several changes in a row are shown as one, against what the user last saw */
+        const seenText = row.unseen ? row.seenText : row.text;
+        row.unseen = text !== seenText;
+        if (row.unseen && seenText != null) row.seenText = seenText; else delete row.seenText;
+        if (row.unseen) arrived.push(key);
+      }
       row.text = text;
       row.updatedAtMs = Math.max(row.updatedAtMs, remote.updatedAtMs || 0);
       row.history.push({ counts: rc, text: rtext });
       return text === rtext ? null : prepareMemo(key, rc);
+    }
+    /* A memo arrives while it is still being typed, so it is announced once and not at every word */
+    const memoToastAt = {};
+    function toastMemo(keys) {
+      const now = Date.now(), key = keys.find(k => now - (memoToastAt[k] || 0) > 120000 && memoStore.rows[k]);
+      if (!key) return;
+      const row = memoStore.rows[key]; memoToastAt[key] = now;
+      showToast(`📝 ${memoNews(row) === 'changed' ? '메모 수정' : '신규 메모'}: ${memoTitle(row)}`);
     }
     const memoSync = { running: false, again: false, timer: null, retryMs: 5000, lastOkMs: 0, failed: false };
     /* Sends about a second after typing starts, and keeps doing so while typing goes on. */
@@ -911,8 +954,8 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const remotes = (await res.json()) || {}, markNews = memoStore.target === familyUrl();
         memoStore.target = familyUrl();
-        const pushes = [...new Set([...Object.keys(memoStore.rows), ...Object.keys(remotes)])].map(k => mergeMemo(k, remotes[k], markNews)).filter(Boolean);
-        persistMemos(); memosChanged();
+        const arrived = [], pushes = [...new Set([...Object.keys(memoStore.rows), ...Object.keys(remotes)])].map(k => mergeMemo(k, remotes[k], markNews, arrived)).filter(Boolean);
+        persistMemos(); memosChanged(); toastMemo(arrived);
         for (const { key, rec } of pushes) {
           const put = await fetch(`${base}/${key}.json`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec) });
           if (!put.ok) throw new Error(`HTTP ${put.status}`);
@@ -932,13 +975,15 @@
     }
 
     /* Editor: what the other phone adds appears once typing pauses, so no syllable being typed is broken. */
-    const memoEd = { shown: '', typedAt: 0, existed: false, timer: null };
+    const memoEd = { shown: '', typedAt: 0, existed: false, timer: null, news: '', fresh: [], removed: [] };
     function openMemo(key) {
       ui.memoKey = key || `memo_${Date.now()}_${Math.floor(Math.random() * 9000 + 1000)}`;
       const row = memoStore.rows[ui.memoKey];
-      if (row && row.unseen) { row.unseen = false; persistMemos(); }
-      Object.assign(memoEd, { shown: row ? row.text : '', typedAt: 0, existed: !!row });
-      render();
+      /* What the other phone wrote stays listed above the text until this memo is closed */
+      const news = memoNews(row), c = news === 'changed' ? textChanges(row.seenText, row.text) : { added: [], removed: [] };
+      if (news) { row.unseen = false; delete row.seenText; persistMemos(); }
+      Object.assign(memoEd, { shown: row ? row.text : '', typedAt: 0, existed: !!row, news, fresh: c.added, removed: c.removed });
+      render(); showMemoNews();
       const ta = document.getElementById('memoText'); ta.value = memoEd.shown; if (!row) ta.focus();
     }
     function closeMemo() { ui.memoKey = null; clearTimeout(memoEd.timer); render(); }
@@ -958,8 +1003,18 @@
       const rest = memoEd.typedAt + 1200 - Date.now();
       if (rest > 0) { memoEd.timer = setTimeout(refreshMemoEditor, rest); return; }
       const old = ta.value, cur = ta.selectionEnd, focused = document.activeElement === ta, top = ta.scrollTop;
-      ta.value = memoEd.shown = row.text; ta.scrollTop = top;
+      const c = textChanges(old, row.text);
+      memoEd.fresh.push(...c.added); memoEd.removed.push(...c.removed.filter(t => !memoEd.fresh.includes(t)));
+      ta.value = memoEd.shown = row.text; ta.scrollTop = top; showMemoNews();
       if (focused) { const at = movedCursor(old, row.text, cur); ta.setSelectionRange(at, at); }
+    }
+    /* A text box cannot colour single lines, so the new ones are listed above it */
+    function showMemoNews() {
+      const el = document.getElementById('memoNews'); if (!el) return;
+      const lines = memoEd.shown.split('\n'), fresh = [...new Set(memoEd.fresh)].filter(t => lines.includes(t)), gone = memoEd.removed.slice(-3);
+      const isNew = memoEd.news === 'added';
+      el.classList.toggle('hidden', !isNew && !fresh.length && !gone.length);
+      el.innerHTML = `${tagOf(isNew ? 'added' : 'changed')}<div style="min-width:0;max-height:26vh;overflow:auto;white-space:pre-wrap">${isNew ? '<div>배우자가 새로 쓴 메모입니다.</div>' : ''}${fresh.length ? `<div>새로 들어온 내용</div>${fresh.map(t => `<div><mark>${esc(t)}</mark></div>`).join('')}` : ''}${gone.map(t => oldText('지워진 내용', t)).join('')}</div>`;
     }
     function movedCursor(a, b, cur) {
       let head = 0, tail = 0;
@@ -974,9 +1029,9 @@
     }
     function memosChanged() { updateBadges(); if (ui.tab !== 'memo' || !document.body.classList.contains('in-app')) return; if (ui.memoKey) refreshMemoEditor(); else render(); }
     function renderMemo() {
-      if (ui.memoKey) return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" aria-label="메모 목록으로" onclick="closeMemo()">←</button><div style="min-width:0"><div class="topbar-title">메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div></div><div class="topbar-actions"><button class="topbar-btn" onclick="shareTxt(document.getElementById('memoText').value)">보내기</button><button class="topbar-btn" onclick="deleteOpenMemo()">삭제</button></div></div><textarea id="memoText" class="memo-text ${store.settings.largeFont ? 'large' : ''}" maxlength="${MEMO_MAX}" placeholder="자유롭게 적어 보세요. 쓰는 대로 저장됩니다." oninput="onMemoInput(this)"></textarea>`;
+      if (ui.memoKey) return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" aria-label="메모 목록으로" onclick="closeMemo()">←</button><div style="min-width:0"><div class="topbar-title">메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div></div><div class="topbar-actions"><button class="topbar-btn" onclick="shareTxt(document.getElementById('memoText').value)">보내기</button><button class="topbar-btn" onclick="deleteOpenMemo()">삭제</button></div></div><div id="memoNews" class="memo-news hidden"></div><textarea id="memoText" class="memo-text ${store.settings.largeFont ? 'large' : ''}" maxlength="${MEMO_MAX}" placeholder="자유롭게 적어 보세요. 쓰는 대로 저장됩니다." oninput="onMemoInput(this)"></textarea>`;
       const list = memoList();
-      return `<div class="topbar"><div><div class="topbar-title">📝 부부 공유 메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div><button class="topbar-btn gold" onclick="openMemo()">+ 새 메모</button></div><div class="content">${list.map(m => { const lines = m.text.split('\n').map(t => t.trim()).filter(Boolean); return `<div class="card" style="cursor:pointer" data-k="${esc(m.key)}" onclick="openMemo(this.dataset.k)"><div class="row-between"><strong style="font-size:${store.settings.largeFont ? 19 : 16}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(lines[0] || '내용 없음')}</strong>${m.unseen ? '<span class="news-tag">새 내용</span>' : ''}</div>${lines.length > 1 ? `<div class="memo-body" ${store.settings.largeFont ? 'style="font-size:17px"' : ''}>${esc(lines.slice(1, 4).join('\n'))}</div>` : ''}<div class="muted">${fmtDateTime(m.updatedAtMs)}</div></div>`; }).join('') || '<div class="card" style="text-align:center;padding:28px 16px"><strong style="font-size:16px">아직 메모가 없습니다</strong><div class="muted" style="margin:8px 0 14px;font-size:14px">쓰는 대로 저장되고, 부부 두 사람의 앱에 함께 나타납니다.</div><button class="btn btn-primary" onclick="openMemo()">첫 메모 쓰기</button></div>'}<div class="muted">비밀번호나 카드 번호는 여기에 적지 마세요.</div></div>`;
+      return `<div class="topbar"><div><div class="topbar-title">📝 부부 공유 메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div><button class="topbar-btn gold" onclick="openMemo()">+ 새 메모</button></div><div class="content">${list.map(m => { const lines = m.text.split('\n').map(t => t.trim()).filter(Boolean), news = memoNews(m), c = news === 'changed' ? textChanges(m.seenText, m.text) : null, more = c ? Math.max(0, c.added.length - 3) + Math.max(0, c.removed.length - 2) : 0; return `<div class="card" style="cursor:pointer;${newsBorder(news)}" data-k="${esc(m.key)}" onclick="openMemo(this.dataset.k)"><div class="row-between"><strong style="font-size:${store.settings.largeFont ? 19 : 16}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(lines[0] || '내용 없음')}</strong>${tagOf(news)}</div>${c ? c.added.slice(0, 3).map(t => `<div style="font-size:14px"><mark>새로 들어온 내용: ${esc(t)}</mark></div>`).join('') + c.removed.slice(0, 2).map(t => oldText('지워진 내용', t)).join('') + (more ? `<div class="muted">그 외 ${more}줄</div>` : '') : lines.length > 1 ? `<div class="memo-body" ${store.settings.largeFont ? 'style="font-size:17px"' : ''}>${esc(lines.slice(1, 4).join('\n'))}</div>` : ''}<div class="muted">${fmtDateTime(m.updatedAtMs)}</div></div>`; }).join('') || '<div class="card" style="text-align:center;padding:28px 16px"><strong style="font-size:16px">아직 메모가 없습니다</strong><div class="muted" style="margin:8px 0 14px;font-size:14px">쓰는 대로 저장되고, 부부 두 사람의 앱에 함께 나타납니다.</div><button class="btn btn-primary" onclick="openMemo()">첫 메모 쓰기</button></div>'}<div class="muted">비밀번호나 카드 번호는 여기에 적지 마세요.</div></div>`;
     }
 
     function downloadIcsForEvent(ev) {
@@ -1118,7 +1173,7 @@
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.15</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.16</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
       return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>m.mine?renderMine(m):`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--ink);color:#fff;padding:8px 12px;font-size:12px;font-weight:800"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div><div class="reply-bar"><textarea id="replyDraft" rows="1" placeholder="한국어로 답장 쓰기" oninput="ui.drafts[ui.activeRoomId]=this.value;fitReply(this)">${esc(ui.drafts[roomId]||'')}</textarea><button class="btn btn-primary" onclick="sendMyReply()">번역</button></div>`;
     }
@@ -1147,31 +1202,41 @@
       return `${a.getMonth()+1}월 ${a.getDate()}일 ~ ${a.getMonth() === b.getMonth() ? '' : `${b.getMonth()+1}월 `}${b.getDate()}일`;
     }
     const evByKey = (k) => store.events.find(e => e.syncKey === k);
-    const newsTag = (ev) => { const n = ev.news || ui.seenNow[ev.syncKey]; return n ? `<span class="news-tag">${n === 'changed' ? '변경됨' : '새 일정'}</span>` : ''; };
-    /* Counted as seen, but still labelled until the calendar is left */
-    function markSeen(list) { const fresh = list.filter(e => e.news); if (!fresh.length) return; fresh.forEach(e => { ui.seenNow[e.syncKey] = e.news; delete e.news; }); persist(); }
+    const newsTag = (ev) => tagOf(ev.news);
+    /* Labels stay until the user confirms them, so it is clear which events are new and which were changed */
+    function markSeen(list) { list.forEach(e => { delete e.news; delete e.before; }); persist(); render(); }
+    function newsLine(ev) {
+      const b = ev.news === 'changed' && ev.before; if (!b) return fmtDateTime(ev.eventTimeMs);
+      if (b.eventTimeMs !== ev.eventTimeMs) return `시간: ${fmtDateTime(b.eventTimeMs)} → ${fmtDateTime(ev.eventTimeMs)}`;
+      if (b.title !== ev.title) return `제목: ${b.title} → ${ev.title}`;
+      const c = textChanges(b.notes, ev.notes || ''); return c.added.length ? `추가: ${c.added[0]}` : `삭제: ${c.removed[0] || ''}`;
+    }
+    function eventCard(ev) {
+      const b = ev.news === 'changed' ? ev.before : null, c = b ? textChanges(b.notes, ev.notes || '') : { added: [], removed: [] }, mk = (on, t) => on ? `<mark>${t}</mark>` : t;
+      const titled = b && b.title !== ev.title, moved = b && b.eventTimeMs !== ev.eventTimeMs, k = esc(ev.syncKey);
+      return `<div class="card" style="display:flex;flex-direction:column;gap:6px;${newsBorder(ev.news)}"><div class="row-between">${newsTag(ev)}<strong style="flex:1">${mk(titled, esc(ev.title))}</strong><button class="btn btn-outline btn-sm" data-k="${k}" onclick="openEv(this.dataset.k)">수정·메모</button></div>${titled ? oldText('이전 제목', b.title) : ''}<div style="color:var(--teal-dark);font-weight:600;font-size:13px">${mk(moved, '🗓 ' + fmtDateTime(ev.eventTimeMs))}</div>${moved ? oldText('이전 시간', fmtDateTime(b.eventTimeMs)) : ''}${ev.notes ? `<div style="background:var(--bg);padding:8px;border-radius:8px;font-size:13px;white-space:pre-wrap">${markLines(ev.notes, c.added)}</div>` : ''}${c.removed.map(t => oldText('지워진 내용', t)).join('')}<div class="row-between"><span class="badge badge-teal">${ev.reminderEnabled && ev.reminderTimeMs ? '🔔 ' + fmtDateTime(ev.reminderTimeMs) : '알림 꺼짐'}</span><button class="btn btn-outline btn-sm" data-k="${k}" onclick="downloadIcsForEvent(evByKey(this.dataset.k))">🍎 아이폰 알림등록</button></div>${ev.news ? `<button class="btn btn-primary btn-block" data-k="${k}" onclick="markSeen([evByKey(this.dataset.k)])">확인했어요</button>` : ''}</div>`;
+    }
     function setCalView(v) { store.settings.calView = v; persist(); render(); }
     function pickDay(k, v) { ui.selectedDayKey = k; ui.showAllEvents = false; if (v) store.settings.calView = v; persist(); render(); }
-    function openEv(k) { const ev = evByKey(k); if (!ev) return; markSeen([ev]); render(); openEventEditor(ev); }
-    function openNews(k) { const ev = evByKey(k); if (!ev) return; markSeen([ev]); pickDay(toDayKey(ev.eventTimeMs), calView() === 'week' ? 'day' : null); }
+    function openEv(k) { const ev = evByKey(k); if (ev) openEventEditor(ev); }
+    function openNews(k) { const ev = evByKey(k); if (ev) pickDay(toDayKey(ev.eventTimeMs), calView() === 'week' ? 'day' : null); }
     function renderCalendar() {
       const v = calView(), sel = ui.selectedDayKey, tk = toDayKey(Date.now()), all = v === 'month' && ui.showAllEvents, byDay = {};
       const shown = all ? store.events : store.events.filter(e => toDayKey(e.eventTimeMs) === sel);
-      if (v !== 'week' && !all) markSeen(shown);
       store.events.forEach(e => (byDay[toDayKey(e.eventTimeMs)] ||= []).push(e));
       const unseen = store.events.filter(e => e.news);
-      const newsCard = !unseen.length ? '' : `<div class="card" style="border:1.5px solid var(--news)"><div class="row-between"><strong>새로 들어온 일정 ${unseen.length}개</strong><button class="btn btn-outline btn-sm" onclick="markSeen(store.events);render()">모두 확인</button></div>${unseen.slice(0, 5).map(e => `<div class="row" style="padding:8px 0;cursor:pointer" data-k="${esc(e.syncKey)}" onclick="openNews(this.dataset.k)">${newsTag(e)}<div style="min-width:0"><strong>${esc(e.title)}</strong><div class="muted">${fmtDateTime(e.eventTimeMs)}</div></div></div>`).join('')}${unseen.length > 5 ? `<div class="muted">그 외 ${unseen.length - 5}개</div>` : ''}</div>`;
+      const newsCard = !unseen.length ? '' : `<div class="card" style="border:1.5px solid var(--news)"><div class="row-between"><strong>일정 소식: 신규 ${unseen.filter(e => e.news !== 'changed').length}개, 수정 ${unseen.filter(e => e.news === 'changed').length}개</strong><button class="btn btn-outline btn-sm" onclick="markSeen(store.events)">모두 확인</button></div>${unseen.slice(0, 5).map(e => `<div class="row" style="padding:8px 0;cursor:pointer" data-k="${esc(e.syncKey)}" onclick="openNews(this.dataset.k)">${newsTag(e)}<div style="min-width:0"><strong>${esc(e.title)}</strong><div class="muted">${esc(newsLine(e))}</div></div></div>`).join('')}${unseen.length > 5 ? `<div class="muted">그 외 ${unseen.length - 5}개</div>` : ''}</div>`;
       const seg = `<div class="view-seg">${[['month', '월간'], ['week', '주간'], ['day', '일간']].map(([id, label]) => `<button class="${v === id ? 'active' : ''}" onclick="setCalView('${id}')">${label}</button>`).join('')}</div>`;
       const bar = `<div class="row-between"><button class="btn btn-outline btn-sm" aria-label="이전" onclick="pickDay(movePeriod(ui.selectedDayKey,-1))">◀</button><strong>${periodTitle(sel)}</strong><div class="row"><button class="btn btn-outline btn-sm" onclick="pickDay(toDayKey(Date.now()))">오늘</button><button class="btn btn-outline btn-sm" aria-label="다음" onclick="pickDay(movePeriod(ui.selectedDayKey,1))">▶</button></div></div>`;
       let body = '';
       if (v === 'month') {
         const f = dayOf(sel); f.setDate(1);
         const cells = [...Array(f.getDay()).fill(null), ...Array.from({ length: new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate() }, (_, i) => i + 1)];
-        body = `<div class="cal-grid" style="font-size:12px;font-weight:700;color:var(--muted);margin-top:8px">${WEEKDAYS.map((w, i) => `<span style="${WEEKDAY_COLOR[i] || ''}">${w}</span>`).join('')}</div><div class="cal-grid">${cells.map(d => { if (!d) return '<div></div>'; const k = sel.slice(0, 8) + String(d).padStart(2, '0'), evs = byDay[k] || []; return `<div class="cal-cell ${!all && sel === k ? 'selected' : (k === tk ? 'today' : '')} ${evs.some(e => e.news) ? 'has-news' : ''}" onclick="pickDay('${k}')"><span>${d}</span>${evs.length ? '<span class="cal-dot"></span>' : ''}</div>`; }).join('')}</div>`;
+        body = `<div class="cal-grid" style="font-size:12px;font-weight:700;color:var(--muted);margin-top:8px">${WEEKDAYS.map((w, i) => `<span style="${WEEKDAY_COLOR[i] || ''}">${w}</span>`).join('')}</div><div class="cal-grid">${cells.map(d => { if (!d) return '<div></div>'; const k = sel.slice(0, 8) + String(d).padStart(2, '0'), evs = byDay[k] || []; return `<div class="cal-cell ${!all && sel === k ? 'selected' : (k === tk ? 'today' : '')} ${evs.some(e => e.news) ? 'has-news' : ''} ${evs.some(e => e.news) && evs.every(e => !e.news || e.news === 'changed') ? 'only-changed' : ''}" onclick="pickDay('${k}')"><span>${d}</span>${evs.length ? '<span class="cal-dot"></span>' : ''}</div>`; }).join('')}</div>`;
       } else if (v === 'week') {
-        body = `<div style="margin-top:8px">${weekOf(sel).map((k, i) => `<div class="week-row" onclick="pickDay('${k}','day')"><div class="week-day ${k === tk ? 'today' : ''}"><span style="${WEEKDAY_COLOR[i] || ''}">${WEEKDAYS[i]}</span><b>${dayOf(k).getDate()}</b></div><div class="week-events">${(byDay[k] || []).map(e => `<div class="week-ev" data-k="${esc(e.syncKey)}" onclick="event.stopPropagation();openEv(this.dataset.k)"><time>${fmtTime(e.eventTimeMs)}</time><span>${esc(e.title)}</span>${newsTag(e)}</div>`).join('') || '<span class="muted">일정 없음</span>'}</div></div>`).join('')}</div>`;
+        body = `<div style="margin-top:8px">${weekOf(sel).map((k, i) => `<div class="week-row" onclick="pickDay('${k}','day')"><div class="week-day ${k === tk ? 'today' : ''}"><span style="${WEEKDAY_COLOR[i] || ''}">${WEEKDAYS[i]}</span><b>${dayOf(k).getDate()}</b></div><div class="week-events">${(byDay[k] || []).map(e => `<div class="week-ev" data-k="${esc(e.syncKey)}" onclick="event.stopPropagation();evByKey(this.dataset.k).news?openNews(this.dataset.k):openEv(this.dataset.k)"><time>${fmtTime(e.eventTimeMs)}</time><span>${esc(e.title)}</span>${newsTag(e)}</div>`).join('') || '<span class="muted">일정 없음</span>'}</div></div>`).join('')}</div>`;
       }
-      const list = v === 'week' ? '' : `${v === 'month' ? `<div class="row"><button class="chip ${!all ? 'active' : ''}" onclick="ui.showAllEvents=false;render()">${dayTitle(sel)}</button><button class="chip ${all ? 'active' : ''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>` : ''}${shown.map(ev => `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row-between"><strong style="flex:1">${esc(ev.title)}</strong>${newsTag(ev)}<button class="btn btn-outline btn-sm" data-k="${esc(ev.syncKey)}" onclick="openEv(this.dataset.k)">수정·메모</button></div><div style="color:var(--teal-dark);font-weight:600;font-size:13px">🗓 ${fmtDateTime(ev.eventTimeMs)}</div>${ev.notes ? `<div style="background:var(--bg);padding:8px;border-radius:8px;font-size:13px;white-space:pre-wrap">${esc(ev.notes)}</div>` : ''}<div class="row-between"><span class="badge badge-teal">${ev.reminderEnabled && ev.reminderTimeMs ? '🔔 ' + fmtDateTime(ev.reminderTimeMs) : '알림 꺼짐'}</span><button class="btn btn-outline btn-sm" data-k="${esc(ev.syncKey)}" onclick="downloadIcsForEvent(evByKey(this.dataset.k))">🍎 아이폰 알림등록</button></div></div>`).join('') || '<div class="card" style="text-align:center">일정이 없습니다</div>'}`;
+      const list = v === 'week' ? '' : `${v === 'month' ? `<div class="row"><button class="chip ${!all ? 'active' : ''}" onclick="ui.showAllEvents=false;render()">${dayTitle(sel)}</button><button class="chip ${all ? 'active' : ''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>` : ''}${shown.map(eventCard).join('') || '<div class="card" style="text-align:center">일정이 없습니다</div>'}`;
       return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub" id="calSyncSub">${calSyncText()}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing ? '동기화...' : '🔄 동기화'}</button><button class="topbar-btn gold" onclick="addEvDay()">+ 추가</button></div></div><div class="content">${newsCard}<div class="card">${seg}${bar}${body}</div>${list}</div>`;
     }
     function addEvDay() { const [y,m,d] = ui.selectedDayKey.split('-').map(Number), ms = new Date(y,m-1,d,9,0,0,0).getTime(); openEventEditor({ title:'', eventTimeMs:ms, notes:'', reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
@@ -1545,7 +1610,7 @@
       };
     })();
 
-    function goTab(t) { if (ui.tab === 'calendar' && t !== 'calendar') ui.seenNow = {}; if (t !== 'memo' || ui.tab === 'memo') ui.memoKey = null; if (ui.tab === 'translate') ui.quickPage = null; ui.tab = t; render(); }
+    function goTab(t) { if (t !== 'memo' || ui.tab === 'memo') ui.memoKey = null; if (ui.tab === 'translate') ui.quickPage = null; ui.tab = t; render(); }
     const newsCounts = () => ({ calendar: store.events.filter(e => e.news).length, memo: memoList().filter(m => m.unseen).length });
     function updateBadges() {
       const counts = newsCounts();
