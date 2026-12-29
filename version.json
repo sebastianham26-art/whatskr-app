@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "1.16.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.16.0.apk",
-  "releaseNotes": "배우자가 일정이나 메모를 추가·수정하면 알림을 드립니다. 일정마다 신규(빨강)·수정(주황) 표시와 바뀐 내용, 메모에는 새로 들어온 줄을 노란색으로 표시 (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 18,
+  "versionName": "1.17.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.17.0.apk",
+  "releaseNotes": "앱이 꺼져 있거나 화면이 꺼져 있어도 배우자의 일정·메모가 들어오면 바로 알림이 울립니다. 아이폰은 [알림 켜기]를 한 번 눌러 주세요 (기존 API 키·대화·달력 100% 유지)"
 }
