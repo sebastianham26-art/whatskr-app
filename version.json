@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.7.0.apk",
-  "releaseNotes": "ISR 공식 로고 + IKEA 스타일 미니멀 UX + 앱 내 원클릭 [🔄 앱 업데이트] 단추 추가! (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 9,
+  "versionName": "1.8.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.8.0.apk",
+  "releaseNotes": "와츠앱 메시지 자동 쌓기 강화: 한꺼번에 온 메시지 누락 방지, 앱이 멈춘 동안 온 메시지 따라잡기, 번역 실패 자동 재시도 (기존 API 키·대화·달력 100% 유지)"
 }
