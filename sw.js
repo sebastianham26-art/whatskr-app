@@ -1,4 +1,4 @@
-const CACHE_NAME = 'whatskr-pwa-v1.16.0';
+const CACHE_NAME = 'whatskr-pwa-v1.17.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -49,4 +49,29 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
+});
+
+/* Alerts sent by the other phone; iOS takes the permission away if a push shows nothing. */
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data.json(); } catch (e) {}
+  event.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window' });
+    await self.registration.showNotification(d.title || '일정이나 메모가 바뀌었습니다', {
+      body: d.body || '', tag: d.tag || 'family', renotify: true, icon: './icon-180.png', data: { open: d.open || '' },
+      silent: open.some((c) => c.visibilityState === 'visible')
+    });
+    if (navigator.setAppBadge) await navigator.setAppBadge().catch(() => {});
+  })());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  const target = (event.notification.data && event.notification.data.open) || '';
+  event.notification.close();
+  event.waitUntil((async () => {
+    const app = (await self.clients.matchAll({ type: 'window' })).find((c) => c.url.startsWith(self.registration.scope));
+    if (!app) return self.clients.openWindow(`./index.html?open=${encodeURIComponent(target)}#app`);
+    await app.focus();
+    app.postMessage({ type: 'OPEN', open: target });
+  })());
 });

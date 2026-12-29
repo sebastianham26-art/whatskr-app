@@ -217,7 +217,7 @@
       </svg>
       <h1>와츠번역 · ISR</h1>
       <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.16 · ISR 공식 로고 × IKEA UX</span>
+      <span class="ver-pill">v1.17 · ISR 공식 로고 × IKEA UX</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -241,15 +241,15 @@
     <!-- GALAXY SECTION -->
     <div id="panelGalaxy" class="hidden">
       <div class="p-card">
-        <h2>📱 갤럭시용 앱 다운로드 (v1.16.0)</h2>
+        <h2>📱 갤럭시용 앱 다운로드 (v1.17.0)</h2>
         <p class="muted" style="margin:0 0 12px;">v1.7부터는 앱 안의 <strong>[⚙️ 설정 → 🔄 앱 업데이트]</strong> 단추만 누르면 바로 새 버전을 받아 업그레이드됩니다! 기존 API 키·대화·달력은 100% 유지됩니다.</p>
-        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.16.0.apk" download="WhatsKR-v1.16.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.16.0.apk · 1.2MB)</a>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.17.0.apk" download="WhatsKR-v1.17.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.17.0.apk · 1.2MB)</a>
         <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
       </div>
       <div class="p-card">
         <h2>1단계: 갤럭시에 설치 / 업데이트하기</h2>
         <ol>
-          <li>위 버튼을 눌러 <code>WhatsKR-v1.16.0.apk</code> 파일을 받습니다.</li>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.17.0.apk</code> 파일을 받습니다.</li>
           <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치(업데이트)</strong>합니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
         </ol>
@@ -307,8 +307,8 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-    const APP_VERSION_CODE = 17;
-    const APP_VERSION_NAME = '1.16.0';
+    const APP_VERSION_CODE = 18;
+    const APP_VERSION_NAME = '1.17.0';
     const UPDATE_JSON_URL = './version.json';
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
     function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
@@ -795,10 +795,88 @@
         });
       }
       syncFamilyCalendar(true);
+      refreshPush();
     }
     document.addEventListener('visibilitychange', autoSync);
     window.addEventListener('pageshow', (e) => { if (e.persisted) autoSync(); });
     window.addEventListener('online', autoSync);
+
+    /* Alerts while this web app is closed. The Galaxy that made the change sends them to Apple's push service,
+       using the address (subs) and signing key (key) kept in the family's shared store under push/. */
+    const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const unb64u = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    const pushOn = () => !!store.settings.pushOn && pushSupported() && Notification.permission === 'granted';
+    async function pushStore(path, method = 'GET', body) {
+      const res = await fetch(`${familyUrl()}/push${path}.json`, { method, cache: 'no-store', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+    async function pushKey() {
+      let key = await pushStore('/key');
+      if (!key || !key.pub || !key.priv) {
+        const jwk = await crypto.subtle.exportKey('jwk', (await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign'])).privateKey);
+        const raw = new Uint8Array([4, ...unb64u(jwk.x), ...unb64u(jwk.y)]);
+        await pushStore('/key', 'PUT', { pub: b64u(raw), priv: jwk.d });
+        /* Read back: if the other phone made one at the same moment, both must use the same */
+        key = await pushStore('/key');
+      }
+      return key.pub;
+    }
+    async function registerPush() {
+      const pub = await pushKey(), reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (sub && sub.options && sub.options.applicationServerKey && b64u(sub.options.applicationServerKey) !== pub) { await sub.unsubscribe(); sub = null; }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(pub) });
+      const { endpoint, keys } = sub.toJSON();
+      await pushStore(`/subs/${memoStore.phoneId}`, 'PUT', { endpoint, p256dh: keys.p256dh, auth: keys.auth, updatedAtMs: Date.now() });
+      persistMemos();
+    }
+    async function enablePush() {
+      if (!isSyncReady()) return showToast('먼저 설정에서 부부 공유를 연결해 주세요.');
+      if (await Notification.requestPermission() !== 'granted') { render(); return showToast('아이폰 설정 > 알림 > 와츠번역에서 알림을 허용해 주세요.'); }
+      ui.pushBusy = true; render();
+      try { await registerPush(); store.settings.pushOn = true; pushCheckedFor = familyUrl(); persist(); showToast('🔔 앱이 닫혀 있어도 알려 드립니다.'); }
+      catch (e) { showToast(`❌ 알림을 켜지 못했습니다: ${e.message}`); }
+      ui.pushBusy = false; render();
+    }
+    async function disablePush() {
+      store.settings.pushOn = false; pushCheckedFor = ''; persist(); render();
+      try { await pushStore(`/subs/${memoStore.phoneId}`, 'DELETE'); } catch {}
+      try { await (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe(); } catch {}
+    }
+    /* Apple can replace the address, and the family code can change, so it is checked once each time the app opens */
+    let pushCheckedFor = '';
+    function refreshPush() {
+      if (!pushOn() || !isSyncReady() || pushCheckedFor === familyUrl()) return;
+      const target = pushCheckedFor = familyUrl();
+      registerPush().catch(() => { if (pushCheckedFor === target) pushCheckedFor = ''; });
+    }
+    function pushCard(offer) {
+      if (offer && (pushOn() || !pushSupported() || !isSyncReady() || store.settings.pushLater || Notification.permission === 'denied')) return '';
+      const on = pushOn(), text = !pushSupported() ? '아이폰에서는 사파리의 공유 버튼 > [홈 화면에 추가]로 설치한 앱에서만 켤 수 있습니다. (iOS 16.4 이상)'
+        : Notification.permission === 'denied' ? '알림이 차단되어 있습니다. 아이폰 설정 > 알림 > 와츠번역에서 허용해 주세요.'
+        : on ? '배우자가 갤럭시 앱에서 일정이나 메모를 추가·수정하면 이 앱이 닫혀 있어도 울립니다.' : '배우자가 일정이나 메모를 추가·수정하면 이 앱이 닫혀 있어도 알려 드립니다.';
+      const button = !pushSupported() || Notification.permission === 'denied' ? '' : on ? '<button class="btn btn-outline" onclick="disablePush()">알림 끄기</button>' : `<button class="btn btn-primary" style="flex:1" ${ui.pushBusy ? 'disabled' : ''} onclick="enablePush()">${ui.pushBusy ? '켜는 중...' : '알림 켜기'}</button>`;
+      return `<div class="card" style="display:flex;flex-direction:column;gap:8px"><strong>🔔 부부 일정·메모 알림</strong><div class="muted">${text}</div>${button ? `<div class="row">${button}${offer ? '<button class="btn btn-outline" onclick="store.settings.pushLater=true;persist();render()">나중에</button>' : ''}</div>` : ''}</div>`;
+    }
+    /* A tapped alert names what to open: "event:<key>" or "memo:<key>". It may have to be fetched first. */
+    async function openFromAlert(target) {
+      const at = (target || '').indexOf(':'); if (at < 0) return;
+      const kind = target.slice(0, at), key = target.slice(at + 1);
+      goTab(kind === 'memo' ? 'memo' : 'calendar');
+      const there = () => kind === 'memo' ? memoStore.rows[key] && !memoStore.rows[key].deleted : evByKey(key), stay = [ui.tab, ui.memoKey].join();
+      for (let i = 0; i < 40; i++) {
+        /* The alert means the shared store has moved on, so give the newest version a moment to arrive */
+        const fresh = !isSyncReady() || Math.min(calSync.lastOkMs, memoSync.lastOkMs) >= openFromAlert.at || i > 20;
+        if ([ui.tab, ui.memoKey].join() !== stay) return;
+        if (fresh && there()) return kind === 'memo' ? openMemo(key) : openNews(key);
+        await new Promise(done => setTimeout(done, 250));
+      }
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'OPEN') { openFromAlert.at = Date.now(); autoSync(); openFromAlert(e.data.open); }
+    });
 
     /* Shared memos. Same rules as MemoSync.kt and TextMerge.kt in the Android app. */
     const MEMO_KEY = 'whatskr_memos_v1', MEMO_MAX = 50000;
@@ -1031,7 +1109,7 @@
     function renderMemo() {
       if (ui.memoKey) return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" aria-label="메모 목록으로" onclick="closeMemo()">←</button><div style="min-width:0"><div class="topbar-title">메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div></div><div class="topbar-actions"><button class="topbar-btn" onclick="shareTxt(document.getElementById('memoText').value)">보내기</button><button class="topbar-btn" onclick="deleteOpenMemo()">삭제</button></div></div><div id="memoNews" class="memo-news hidden"></div><textarea id="memoText" class="memo-text ${store.settings.largeFont ? 'large' : ''}" maxlength="${MEMO_MAX}" placeholder="자유롭게 적어 보세요. 쓰는 대로 저장됩니다." oninput="onMemoInput(this)"></textarea>`;
       const list = memoList();
-      return `<div class="topbar"><div><div class="topbar-title">📝 부부 공유 메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div><button class="topbar-btn gold" onclick="openMemo()">+ 새 메모</button></div><div class="content">${list.map(m => { const lines = m.text.split('\n').map(t => t.trim()).filter(Boolean), news = memoNews(m), c = news === 'changed' ? textChanges(m.seenText, m.text) : null, more = c ? Math.max(0, c.added.length - 3) + Math.max(0, c.removed.length - 2) : 0; return `<div class="card" style="cursor:pointer;${newsBorder(news)}" data-k="${esc(m.key)}" onclick="openMemo(this.dataset.k)"><div class="row-between"><strong style="font-size:${store.settings.largeFont ? 19 : 16}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(lines[0] || '내용 없음')}</strong>${tagOf(news)}</div>${c ? c.added.slice(0, 3).map(t => `<div style="font-size:14px"><mark>새로 들어온 내용: ${esc(t)}</mark></div>`).join('') + c.removed.slice(0, 2).map(t => oldText('지워진 내용', t)).join('') + (more ? `<div class="muted">그 외 ${more}줄</div>` : '') : lines.length > 1 ? `<div class="memo-body" ${store.settings.largeFont ? 'style="font-size:17px"' : ''}>${esc(lines.slice(1, 4).join('\n'))}</div>` : ''}<div class="muted">${fmtDateTime(m.updatedAtMs)}</div></div>`; }).join('') || '<div class="card" style="text-align:center;padding:28px 16px"><strong style="font-size:16px">아직 메모가 없습니다</strong><div class="muted" style="margin:8px 0 14px;font-size:14px">쓰는 대로 저장되고, 부부 두 사람의 앱에 함께 나타납니다.</div><button class="btn btn-primary" onclick="openMemo()">첫 메모 쓰기</button></div>'}<div class="muted">비밀번호나 카드 번호는 여기에 적지 마세요.</div></div>`;
+      return `<div class="topbar"><div><div class="topbar-title">📝 부부 공유 메모</div><div class="topbar-sub" id="memoSub">${memoStatusText()}</div></div><button class="topbar-btn gold" onclick="openMemo()">+ 새 메모</button></div><div class="content">${pushCard(true)}${list.map(m => { const lines = m.text.split('\n').map(t => t.trim()).filter(Boolean), news = memoNews(m), c = news === 'changed' ? textChanges(m.seenText, m.text) : null, more = c ? Math.max(0, c.added.length - 3) + Math.max(0, c.removed.length - 2) : 0; return `<div class="card" style="cursor:pointer;${newsBorder(news)}" data-k="${esc(m.key)}" onclick="openMemo(this.dataset.k)"><div class="row-between"><strong style="font-size:${store.settings.largeFont ? 19 : 16}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(lines[0] || '내용 없음')}</strong>${tagOf(news)}</div>${c ? c.added.slice(0, 3).map(t => `<div style="font-size:14px"><mark>새로 들어온 내용: ${esc(t)}</mark></div>`).join('') + c.removed.slice(0, 2).map(t => oldText('지워진 내용', t)).join('') + (more ? `<div class="muted">그 외 ${more}줄</div>` : '') : lines.length > 1 ? `<div class="memo-body" ${store.settings.largeFont ? 'style="font-size:17px"' : ''}>${esc(lines.slice(1, 4).join('\n'))}</div>` : ''}<div class="muted">${fmtDateTime(m.updatedAtMs)}</div></div>`; }).join('') || '<div class="card" style="text-align:center;padding:28px 16px"><strong style="font-size:16px">아직 메모가 없습니다</strong><div class="muted" style="margin:8px 0 14px;font-size:14px">쓰는 대로 저장되고, 부부 두 사람의 앱에 함께 나타납니다.</div><button class="btn btn-primary" onclick="openMemo()">첫 메모 쓰기</button></div>'}<div class="muted">비밀번호나 카드 번호는 여기에 적지 마세요.</div></div>`;
     }
 
     function downloadIcsForEvent(ev) {
@@ -1173,7 +1251,7 @@
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.16</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.17</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
       return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>m.mine?renderMine(m):`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--ink);color:#fff;padding:8px 12px;font-size:12px;font-weight:800"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div><div class="reply-bar"><textarea id="replyDraft" rows="1" placeholder="한국어로 답장 쓰기" oninput="ui.drafts[ui.activeRoomId]=this.value;fitReply(this)">${esc(ui.drafts[roomId]||'')}</textarea><button class="btn btn-primary" onclick="sendMyReply()">번역</button></div>`;
     }
@@ -1237,12 +1315,12 @@
         body = `<div style="margin-top:8px">${weekOf(sel).map((k, i) => `<div class="week-row" onclick="pickDay('${k}','day')"><div class="week-day ${k === tk ? 'today' : ''}"><span style="${WEEKDAY_COLOR[i] || ''}">${WEEKDAYS[i]}</span><b>${dayOf(k).getDate()}</b></div><div class="week-events">${(byDay[k] || []).map(e => `<div class="week-ev" data-k="${esc(e.syncKey)}" onclick="event.stopPropagation();evByKey(this.dataset.k).news?openNews(this.dataset.k):openEv(this.dataset.k)"><time>${fmtTime(e.eventTimeMs)}</time><span>${esc(e.title)}</span>${newsTag(e)}</div>`).join('') || '<span class="muted">일정 없음</span>'}</div></div>`).join('')}</div>`;
       }
       const list = v === 'week' ? '' : `${v === 'month' ? `<div class="row"><button class="chip ${!all ? 'active' : ''}" onclick="ui.showAllEvents=false;render()">${dayTitle(sel)}</button><button class="chip ${all ? 'active' : ''}" onclick="ui.showAllEvents=true;render()">전체 (${store.events.length})</button></div>` : ''}${shown.map(eventCard).join('') || '<div class="card" style="text-align:center">일정이 없습니다</div>'}`;
-      return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub" id="calSyncSub">${calSyncText()}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing ? '동기화...' : '🔄 동기화'}</button><button class="topbar-btn gold" onclick="addEvDay()">+ 추가</button></div></div><div class="content">${newsCard}<div class="card">${seg}${bar}${body}</div>${list}</div>`;
+      return `<div class="topbar"><div><div class="topbar-title">📅 부부 공유 일정표</div><div class="topbar-sub" id="calSyncSub">${calSyncText()}</div></div><div class="topbar-actions"><button class="topbar-btn" onclick="syncFamilyCalendar(false)">${ui.syncing ? '동기화...' : '🔄 동기화'}</button><button class="topbar-btn gold" onclick="addEvDay()">+ 추가</button></div></div><div class="content">${newsCard}${pushCard(true)}<div class="card">${seg}${bar}${body}</div>${list}</div>`;
     }
     function addEvDay() { const [y,m,d] = ui.selectedDayKey.split('-').map(Number), ms = new Date(y,m-1,d,9,0,0,0).getTime(); openEventEditor({ title:'', eventTimeMs:ms, notes:'', reminderEnabled:true, reminderTimeMs:ms-3600000 }); }
     function renderSettings() {
       const s = store.settings, isOai = isUsingOpenAi(), rv = ui.remoteVer, hasNewer = rv && rv.versionCode > APP_VERSION_CODE;
-      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · ISR v${APP_VERSION_NAME}</div></div><div class="content"><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><div class="row-between"><strong style="color:var(--ink)">🔄 앱 업데이트</strong><span class="badge badge-teal">현재 v${APP_VERSION_NAME}</span></div><div class="muted">평소에는 파일을 수시로 받지 않으며, 아래 [앱 업데이트] 단추를 누를 때만 새 버전을 받아 기존 API 키·대화·달력을 유지한 채 업그레이드합니다.</div>${hasNewer?`<div class="p-tip" style="margin:0"><strong>🆕 새 버전 발견: v${esc(rv.versionName)}</strong>${rv.releaseNotes?`<div style="margin-top:3px">${esc(rv.releaseNotes)}</div>`:''}</div>`:''}<div class="row"><button class="btn ${hasNewer?'btn-gold':'btn-dark'}" style="flex:1" ${ui.checkingUpdate||ui.updatingApp?'disabled':''} onclick="${hasNewer?'applyAppUpdate()':'checkAppUpdate()'}">${ui.checkingUpdate?'확인 중...':(ui.updatingApp?'업데이트 받는 중...':(hasNewer?`⬇️ v${esc(rv.versionName)} 받아서 업그레이드`:'🔄 앱 업데이트 확인'))}</button>${!hasNewer?`<button class="btn btn-outline btn-sm" ${ui.updatingApp?'disabled':''} onclick="applyAppUpdate()">최신 다시받기</button>`:''}</div>${ui.updateMsg?`<div class="p-tip" style="margin:0">${esc(ui.updateMsg)}</div>`:''}</div><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--ink)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--ink)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--ink)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||OPENAI_FAST)}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||OPENAI_SMART)}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto(ISR) 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto(ISR) 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">☁️ 부부 공유 달력·메모 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
+      return `<div class="topbar"><div class="topbar-title">⚙️ 설정 · ISR v${APP_VERSION_NAME}</div></div><div class="content"><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><div class="row-between"><strong style="color:var(--ink)">🔄 앱 업데이트</strong><span class="badge badge-teal">현재 v${APP_VERSION_NAME}</span></div><div class="muted">평소에는 파일을 수시로 받지 않으며, 아래 [앱 업데이트] 단추를 누를 때만 새 버전을 받아 기존 API 키·대화·달력을 유지한 채 업그레이드합니다.</div>${hasNewer?`<div class="p-tip" style="margin:0"><strong>🆕 새 버전 발견: v${esc(rv.versionName)}</strong>${rv.releaseNotes?`<div style="margin-top:3px">${esc(rv.releaseNotes)}</div>`:''}</div>`:''}<div class="row"><button class="btn ${hasNewer?'btn-gold':'btn-dark'}" style="flex:1" ${ui.checkingUpdate||ui.updatingApp?'disabled':''} onclick="${hasNewer?'applyAppUpdate()':'checkAppUpdate()'}">${ui.checkingUpdate?'확인 중...':(ui.updatingApp?'업데이트 받는 중...':(hasNewer?`⬇️ v${esc(rv.versionName)} 받아서 업그레이드`:'🔄 앱 업데이트 확인'))}</button>${!hasNewer?`<button class="btn btn-outline btn-sm" ${ui.updatingApp?'disabled':''} onclick="applyAppUpdate()">최신 다시받기</button>`:''}</div>${ui.updateMsg?`<div class="p-tip" style="margin:0">${esc(ui.updateMsg)}</div>`:''}</div><div class="card" style="display:flex;flex-direction:column;gap:9px"><div class="row-between"><strong style="color:var(--ink)">🤖 AI 엔진 선택 (Claude · ChatGPT)</strong><span class="badge badge-gold">${isOai?'ChatGPT 사용':'Claude 사용'}</span></div><div class="muted">두 API 키를 모두 저장해 두고 버튼 한 번으로 전환해서 쓸 수 있습니다.</div><div class="seg-row"><button class="seg-btn ${!isOai?'active':''}" onclick="setAiProvider('claude')">${!isOai?'✓ ':''}🟣 Claude</button><button class="seg-btn ${isOai?'active':''}" onclick="setAiProvider('openai')">${isOai?'✓ ':''}🟢 ChatGPT</button></div><label class="switch-row"><span>데모 모드 (API 키 없이 체험)</span><input type="checkbox" ${s.demoMode?'checked':''} onchange="store.settings.demoMode=this.checked;persist();render()"/></label><strong style="font-size:12.5px;color:var(--ink)">🟣 Claude API 정보</strong><input id="sKey" type="password" class="input" value="${esc(s.apiKey)}" placeholder="Anthropic Claude API 키 (sk-ant-...)" /><div class="row"><input id="sCFast" class="input" value="${esc(s.fastModel||'claude-haiku-5-5')}" placeholder="번역 모델" /><input id="sCSmart" class="input" value="${esc(s.smartModel||'claude-sonnet-5-5')}" placeholder="요약/사진 모델" /></div><strong style="font-size:12.5px;color:var(--ink)">🟢 ChatGPT (OpenAI) API 정보</strong><input id="sOKey" type="password" class="input" value="${esc(s.openaiApiKey||'')}" placeholder="OpenAI API 키 (sk-...)" /><div class="row"><input id="sOFast" class="input" value="${esc(s.openaiFastModel||OPENAI_FAST)}" placeholder="GPT 번역 모델" /><input id="sOSmart" class="input" value="${esc(s.openaiSmartModel||OPENAI_SMART)}" placeholder="GPT 요약/사진 모델" /></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveAiAll()">💾 전체 저장</button><button class="btn btn-outline" style="flex:1" onclick="testActiveAi()">${ui.testingAi?'테스트 중...':'🔗 연결 테스트'}</button></div>${ui.aiTestMsg?`<div class="p-tip" style="margin:0">${esc(ui.aiTestMsg)}</div>`:''}</div><div class="card gold-border" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">📝 우리 단톡방 배경·분위기 메모</strong><div class="muted">기존 ChatGPT가 알던 단톡방 분위기, San Roberto(ISR) 학교·선생님 정보, 선호 말투를 적어두면 Claude·ChatGPT 모두 매번 참고해 번역합니다.</div><textarea id="sMemo" class="textarea" rows="4" placeholder="예: 몬테레이 San Roberto(ISR) 학교 학부모방. 담임 선생님, 아이 정보, 정중하고 따뜻한 엄마 말투로 번역해 줘.">${esc(s.chatContextMemo||'')}</textarea><div class="row"><button class="btn btn-dark" style="flex:1" onclick="saveContextMemo()">💾 메모 저장</button><button class="btn btn-outline btn-sm" style="flex:1.1" onclick="copyChatGptHelperPrompt()">📋 ChatGPT 질문 복사</button></div></div><div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="color:var(--ink)">☁️ 부부 공유 달력·메모 (아이폰 ↔ 갤럭시)</strong><input id="sUrl" class="input" value="${esc(s.syncUrl)}" placeholder="https://whatskr-family-default-rtdb.firebaseio.com" /><input id="sCode" class="input" value="${esc(s.familyCode)}" placeholder="가족 코드" /><div class="row"><button class="btn btn-primary" style="flex:1" onclick="saveSync(false)">저장</button><button class="btn btn-outline" style="flex:1" onclick="saveSync(true)">🔄 저장 후 동기화</button></div></div>${pushCard(false)}<div class="card" style="display:flex;flex-direction:column;gap:8px"><label class="switch-row"><span>큰 글씨 모드</span><input type="checkbox" ${s.largeFont?'checked':''} onchange="store.settings.largeFont=this.checked;persist();render()"/></label><button class="btn btn-outline btn-block" onclick="openDownloadPortal()">📲 갤럭시/아이폰 통합 다운로드 화면 보기</button></div></div>`;
     }
     async function checkAppUpdate() {
       ui.checkingUpdate = true; ui.updateMsg = '🔍 새 버전이 있는지 확인 중...'; render();
@@ -1613,7 +1691,8 @@
     function goTab(t) { if (t !== 'memo' || ui.tab === 'memo') ui.memoKey = null; if (ui.tab === 'translate') ui.quickPage = null; ui.tab = t; render(); }
     const newsCounts = () => ({ calendar: store.events.filter(e => e.news).length, memo: memoList().filter(m => m.unseen).length });
     function updateBadges() {
-      const counts = newsCounts();
+      const counts = newsCounts(), total = counts.calendar + counts.memo;
+      if (pushOn() && navigator.setAppBadge) (total ? navigator.setAppBadge(total) : navigator.clearAppBadge()).catch(() => {});
       for (const t of ['calendar', 'memo']) { const el = document.getElementById('badge_' + t); if (el) { el.textContent = counts[t] > 99 ? '99+' : counts[t]; el.classList.toggle('hidden', !counts[t]); } }
     }
     function render() {
@@ -1645,7 +1724,11 @@
       else if (isAnd) document.getElementById('detectedHint').textContent = '📱 안드로이드 자동 감지됨';
 
       if (isStandalone || hash === '#app') {
+        const open = new URLSearchParams(location.search).get('open');
+        openFromAlert.at = Date.now();
         openWebApp();
+        /* Once only: reloading later must not jump there again */
+        if (open) { history.replaceState(null, '', './index.html#app'); openFromAlert(open); }
       } else {
         document.getElementById('portalView').classList.remove('hidden');
         if (hash === '#iphone') selectOS('iphone');
