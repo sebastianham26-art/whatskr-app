@@ -166,7 +166,7 @@
       </svg>
       <h1>와츠번역 · ISR</h1>
       <p>Claude · ChatGPT 선택 번역 · 원클릭 앱 업데이트 · 부부 공유 달력</p>
-      <span class="ver-pill">v1.11 · ISR 공식 로고 × IKEA UX</span>
+      <span class="ver-pill">v1.12 · ISR 공식 로고 × IKEA UX</span>
     </div>
 
     <div class="row-between" style="padding:0 4px;">
@@ -190,15 +190,15 @@
     <!-- GALAXY SECTION -->
     <div id="panelGalaxy" class="hidden">
       <div class="p-card">
-        <h2>📱 갤럭시용 앱 다운로드 (v1.11.0)</h2>
+        <h2>📱 갤럭시용 앱 다운로드 (v1.12.0)</h2>
         <p class="muted" style="margin:0 0 12px;">v1.7부터는 앱 안의 <strong>[⚙️ 설정 → 🔄 앱 업데이트]</strong> 단추만 누르면 바로 새 버전을 받아 업그레이드됩니다! 기존 API 키·대화·달력은 100% 유지됩니다.</p>
-        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.11.0.apk" download="WhatsKR-v1.11.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.11.0.apk · 1.2MB)</a>
+        <a class="p-btn p-btn-galaxy" href="./WhatsKR-v1.12.0.apk" download="WhatsKR-v1.12.0.apk">⬇️ 갤럭시 앱 다운로드 (WhatsKR-v1.12.0.apk · 1.2MB)</a>
         <div class="p-warn"><strong>※ 카톡 안에서 다운로드가 안 되면?</strong> 오른쪽 위 점 3개(⋮) → <strong>다른 브라우저(크롬/삼성 인터넷)로 열기</strong>를 누르세요!</div>
       </div>
       <div class="p-card">
         <h2>1단계: 갤럭시에 설치 / 업데이트하기</h2>
         <ol>
-          <li>위 버튼을 눌러 <code>WhatsKR-v1.11.0.apk</code> 파일을 받습니다.</li>
+          <li>위 버튼을 눌러 <code>WhatsKR-v1.12.0.apk</code> 파일을 받습니다.</li>
           <li>다운로드 완료 후 <strong>열기</strong>(또는 <strong>내 파일 → 다운로드</strong>)에서 파일을 눌러 <strong>설치(업데이트)</strong>합니다.</li>
           <li>"출처를 알 수 없는 앱" 안내가 뜨면 <strong>설정 → 허용</strong>을 켜고 설치합니다.</li>
         </ol>
@@ -254,8 +254,8 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-    const APP_VERSION_CODE = 12;
-    const APP_VERSION_NAME = '1.11.0';
+    const APP_VERSION_CODE = 13;
+    const APP_VERSION_NAME = '1.12.0';
     const UPDATE_JSON_URL = './version.json';
     const STORAGE_KEY = 'whatskr_ios_pwa_v1_3';
     function defaultTomorrowMs(h = 8, m = 0) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d.getTime(); }
@@ -829,7 +829,7 @@
     const SR_MINI_SVG = `<svg class="sr-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="34" fill="#FFFFFF"/><rect x="0" y="0" width="180" height="16" fill="#003256"/><rect x="0" y="164" width="180" height="16" fill="#FDC300"/><g transform="translate(49,29) scale(2.82)"><path fill="#FDC300" d="M20.163,0.11c-4.82,2.007-8.034,6.152-8.034,10.71c0,5.201,4.171,6.592,4.171,11.15c0,3.759-1.416,6.089-4.094,8.728c4.526-1.462,8.188-4.281,8.188-9.037c0-6.102-5.699-7.397-5.021-12.668C15.876,5.09,17.178,2.675,20.163,0.11z"/><path fill="#003256" d="M20.318,13.319c3.108,2.326,4.418,5.164,4.171,9.037c-0.236,3.707-1.723,6.209-4.867,8.188c-0.2,2.545,0.129,4.151,1.313,6.412c1.772,3.381,4.012,5.125,7.725,6.012c-2.98-1.886-4.448-3.855-5.407-7.248c-0.429-1.517-0.535-2.441-0.464-4.017c3.591-1.953,5.338-5.03,5.176-9.115C27.779,17.905,24.88,14.391,20.318,13.319z"/><path fill="#003256" d="M6.18,32.937c0-0.726,0.588-1.313,1.314-1.313h7.415c0.726,0,1.314,0.588,1.314,1.313c0,0.726-0.588,1.314-1.314,1.314H7.493C6.768,34.251,6.18,33.662,6.18,32.937z"/><path fill="#003256" d="M2.781,37.108c0-0.726,0.588-1.314,1.314-1.314h10.814c0.725,0,1.314,0.589,1.314,1.314c0,0.726-0.589,1.313-1.314,1.313H4.095C3.369,38.422,2.781,37.834,2.781,37.108z"/><path fill="#003256" d="M0,41.28c0-0.726,0.588-1.314,1.314-1.314h13.594c0.726,0,1.314,0.589,1.314,1.314c0,0.726-0.588,1.314-1.314,1.314H1.314C0.588,42.593,0,42.005,0,41.28z"/></g></svg>`;
 
     function renderChats() {
-      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.11</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
+      if (!ui.activeRoomId) return `<div class="topbar"><div class="row">${SR_MINI_SVG}<div><div class="topbar-title">와츠번역 v1.12</div><div class="topbar-sub">${isLiveApi()?`ISR · ${activeProviderLabel()} 연결됨`:'ISR · 데모 모드'}</div></div></div><div class="topbar-actions"><button class="topbar-btn gold" onclick="openPasteDialog()">+ 대화 추가</button></div></div><div class="content">${store.rooms.map(r=>`<div class="card row" style="cursor:pointer" onclick="ui.activeRoomId='${esc(r.roomId)}'; render()"><div style="width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800">${esc(r.roomId.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="row-between"><strong>${esc(r.roomId)}</strong><span class="muted">${fmtTime(r.lastTimestampMs)}</span></div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.lastPreview)}</div></div></div>`).join('')}</div>`;
       const roomId = ui.activeRoomId, msgs = store.messages.filter(m => m.roomId === roomId);
       return `<div class="topbar"><div class="row" style="min-width:0"><button class="topbar-btn" onclick="ui.activeRoomId=null; render()">←</button><div class="topbar-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(roomId)}</div></div><button class="topbar-btn gold" onclick="openSummaryModal('${esc(roomId)}')">⭐ 핵심 요약</button></div><div class="row-between" style="background:#fff;padding:8px 12px;border-bottom:1px solid var(--border)"><div class="row"><button class="chip ${store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=true;persist();render()">원문+한국어</button><button class="chip ${!store.settings.showOriginal?'active':''}" onclick="store.settings.showOriginal=false;persist();render()">한국어만</button></div><button class="btn btn-outline btn-sm" onclick="openPasteDialog()">+ 대화·사진</button></div><div class="content ${store.settings.largeFont?'large-font':''}">${msgs.map(m=>`<div><div class="row-between" style="padding:0 4px 3px"><strong style="font-size:12px">${esc(m.sender)} ${m.mediaType==='IMAGE'?'<span class="badge badge-teal">🖼️ 사진</span>':''}</strong><span class="muted">${fmtDateTime(m.timestampMs)}</span></div><div class="msg-bubble ${m.mediaType==='IMAGE'?'image':''}">${m.mediaType==='IMAGE'?(m.imageDataUrl?`<div onclick="openImageTranslateModal('${m.id}')" style="cursor:pointer"><img src="${m.imageDataUrl}" class="chat-photo"/><div class="row-between" style="background:var(--ink);color:#fff;padding:8px 12px;font-size:12px;font-weight:800"><span>${m.imageTranslation?'✅ 대화에 번역 기록됨 · 크게 보기':'✨ 눌러서 한국어 번역하기'}</span><span style="color:var(--gold)" onclick="event.stopPropagation();openImagePasteModal('${m.id}')">📋 사진 교체</span></div></div>`:`<div class="card soft" style="margin:10px;display:flex;flex-direction:column;gap:8px"><strong style="color:var(--teal-dark)">🖼️ 이 위치에 사진이 올라왔어요</strong><div class="muted" style="color:var(--text)">와츠앱에서 이 사진을 [복사]한 뒤 아래 버튼을 누르면 대화 흐름에 맞춰 바로 번역·기록됩니다.</div><button class="btn btn-dark btn-block btn-sm" onclick="pastePhotoDirectlyForMessage('${m.id}')">📋 복사한 사진 여기에 붙여넣기</button><button class="btn btn-outline btn-block btn-sm" onclick="openImagePasteModal('${m.id}')">👆 길게 눌러 붙여넣기 · 사진 보관함</button></div>`):''}<div class="msg-ko">${esc(m.translatedText||m.rawText)}</div>${store.settings.showOriginal&&m.rawText!==m.translatedText?`<div class="msg-es">ES ${esc(m.rawText)}</div>`:''}</div></div>`).join('')}</div>`;
     }
