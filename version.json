@@ -1,6 +1,6 @@
 {
-  "versionCode": 19,
-  "versionName": "1.18.0",
-  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.18.0.apk",
-  "releaseNotes": "와츠앱 음성 메시지를 공유 → 와츠번역으로 보내면 받아쓴 원문과 한글 번역, 발음을 보여 줍니다. 받아쓰기에는 OpenAI API 키가 필요합니다 (기존 API 키·대화·달력 100% 유지)"
+  "versionCode": 20,
+  "versionName": "1.19.0",
+  "apkUrl": "https://sebastianham26-art.github.io/whatskr-app/WhatsKR-v1.19.0.apk",
+  "releaseNotes": "대화 말풍선의 스페인어 설명(줄임말·현지 표현 풀이)을 말풍선마다 보기·감추기, 설정에서 기본값 선택(갤럭시) (기존 API 키·대화·달력 100% 유지)"
 }
